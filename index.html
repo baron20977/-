@@ -45,6 +45,7 @@
 
     <!-- مكتبتا html2canvas و jsPDF لتصدير PDF وصورة PNG بخفة وثبات -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <style>
@@ -239,12 +240,14 @@
         }
         .ar-root-sign {
             display: inline-flex;
-            align-items: center;
-            position: relative;
-            font-size: 1.25em;
-            line-height: 1;
-            transform: scaleX(-1);
+            align-items: stretch;
+            width: 0.72em;
             margin-left: -1px;
+        }
+        .ar-root-sign svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
         .ar-root-idx {
             font-size: 0.62em;
@@ -1793,7 +1796,7 @@
             if (!r && !c) return '١';
             if (idx === '0' || !r) return c || r;
             const idxHtml = idx === '3' ? '<span class="ar-root-idx">٣</span>' : '';
-            return `<span class="ar-math-wrap" style="gap:2px;">${c ? `<span>${c}</span>` : ''}<span class="ar-root">${idxHtml}<span class="ar-root-sign">√</span><span class="ar-root-body">${r}</span></span></span>`;
+            return `<span class="ar-math-wrap" style="gap:2px;">${c ? `<span>${c}</span>` : ''}<span class="ar-root">${idxHtml}<span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">${r}</span></span></span>`;
         }
 
         function renderArabicOp(op) {
@@ -1909,8 +1912,8 @@
                 if (isArMath) {
                     let arExpr = escapeHtml(toArabicDigitsStr((d.expr || '').trim()));
                     arExpr = arExpr.replace(/\^([٠-٩a-zA-Z0-9+-]+)/g, '<sup>$1</sup>');
-                    arExpr = arExpr.replace(/∛([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-idx">٣</span><span class="ar-root-sign">√</span><span class="ar-root-body">$1</span></span>');
-                    arExpr = arExpr.replace(/√([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-sign">√</span><span class="ar-root-body">$1</span></span>');
+                    arExpr = arExpr.replace(/∛([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-idx">٣</span><span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">$1</span></span>');
+                    arExpr = arExpr.replace(/√([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">$1</span></span>');
                     return `<div class="my-1.5 text-center" style="font-size: ${pointFontPx}px;"><span class="ar-math-wrap">${arExpr}</span></div>`;
                 }
                 const tex = simpleMathToTex(d.expr);
@@ -3225,8 +3228,41 @@
                 await new Promise(r => setTimeout(r, 150));
 
                 const isMobile = window.innerWidth < 900 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                const captureScale = isMobile ? 1.5 : 2;
+                const captureScale = isMobile ? 2 : 2;
 
+                // ضمان عدم تقطيع الحروف العربية أبداً (استخدام محرك المتصفح الأصلي عبر html-to-image أولاً)
+                clone.style.letterSpacing = '0px';
+                clone.style.wordSpacing = 'normal';
+
+                if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
+                    try {
+                        const opts = {
+                            pixelRatio: captureScale,
+                            backgroundColor: '#ffffff',
+                            width: baseWidth,
+                            height: clone.scrollHeight,
+                            cacheBust: false,
+                            style: {
+                                transform: 'none',
+                                margin: '0',
+                                letterSpacing: '0px',
+                                fontVariantLigatures: 'normal'
+                            }
+                        };
+                        // تمريرة تهيئة سريعة على الآيفون لضمان تحميل الخطوط العربية 100%
+                        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                            await window.htmlToImage.toCanvas(clone, opts);
+                        }
+                        const canvas = await window.htmlToImage.toCanvas(clone, opts);
+                        if (canvas && canvas.width > 0 && canvas.height > 0) {
+                            return canvas;
+                        }
+                    } catch (htiErr) {
+                        console.warn('html-to-image fallback to html2canvas:', htiErr);
+                    }
+                }
+
+                // بديل احتياطي عبر html2canvas مع إصلاح تباعد الحروف العربية
                 const canvas = await html2canvas(clone, {
                     scale: captureScale,
                     useCORS: true,
@@ -3234,7 +3270,12 @@
                     width: baseWidth,
                     windowWidth: baseWidth,
                     scrollX: 0,
-                    scrollY: 0
+                    scrollY: 0,
+                    onclone: (doc) => {
+                        const styleEl = doc.createElement('style');
+                        styleEl.textContent = '* { letter-spacing: 0px !important; word-spacing: normal !important; font-variant-ligatures: normal !important; }';
+                        doc.head.appendChild(styleEl);
+                    }
                 });
 
                 return canvas;
