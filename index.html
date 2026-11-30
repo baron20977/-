@@ -284,6 +284,122 @@
             border-radius: 0;
         }
 
+        /* قوالب رياضيات المرحلة الابتدائية العراقية */
+        .prim-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 64px;
+            height: 27px;
+            border: 1.7px solid #000000;
+            background: #ffffff;
+            padding: 0 8px;
+            font-weight: 700;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+        .prim-box-sm {
+            min-width: 48px;
+            height: 25px;
+            padding: 0 5px;
+        }
+        .prim-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border: 1.8px solid #000000;
+            border-radius: 9999px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+        .prim-vop-card {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 10px;
+            direction: rtl;
+        }
+        .prim-vop-stack {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            direction: ltr;
+            line-height: 1.35;
+            font-weight: 700;
+        }
+        .prim-vop-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            width: 100%;
+        }
+        .prim-vop-bot {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 2px;
+            min-width: 100%;
+            text-align: right;
+            display: inline-block;
+        }
+        .prim-pattern-table {
+            border-collapse: collapse;
+            margin: 6px auto;
+            direction: rtl;
+        }
+        .prim-pattern-table td {
+            border: 1.7px solid #000000;
+            min-width: 76px;
+            height: 30px;
+            padding: 2px 10px;
+            text-align: center;
+            font-weight: 700;
+            background: #ffffff;
+        }
+        .prim-u-digit {
+            border-bottom: 2.5px solid #000000;
+            padding-bottom: 1px;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        /* سماكة خط النقاط لوضوح الطباعة والاستنساخ */
+        .exam-sheet.pt-weight-normal .exam-points-list {
+            font-weight: 400;
+        }
+        .exam-sheet.pt-weight-semibold .exam-points-list {
+            font-weight: 600;
+        }
+        .exam-sheet.pt-weight-bold .exam-points-list {
+            font-weight: 700;
+        }
+
+        /* وضع ضغط المسافات لاحتواء الأسئلة الطويلة داخل ورقة A4 واحدة */
+        .exam-sheet.compact-spacing {
+            padding: 22px 32px !important;
+            line-height: 1.42 !important;
+        }
+        .exam-sheet.compact-spacing .sheet-inner.with-border-simple,
+        .exam-sheet.compact-spacing .sheet-inner.with-border-double,
+        .exam-sheet.compact-spacing .sheet-inner.with-border-ornate-classic,
+        .exam-sheet.compact-spacing .sheet-inner.with-border-ornate-islamic {
+            padding: 14px 18px !important;
+        }
+        .exam-sheet.compact-spacing .exam-q-block {
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+        }
+        .exam-sheet.compact-spacing .branch-item {
+            margin-top: 6px !important;
+        }
+        .exam-sheet.compact-spacing .exam-points-list {
+            margin-top: 2px !important;
+        }
+        .exam-sheet.compact-spacing .exam-points-list > div {
+            margin-top: 2px !important;
+        }
+
         .exam-q-block {
             break-inside: avoid;
             page-break-inside: avoid;
@@ -672,6 +788,22 @@
                             <option value="ab">نموذج (أ) أعلى + نموذج (ب) أسفل ✂️</option>
                         </select>
                     </label>
+
+                    <label class="flex items-center justify-between bg-emerald-50/70 px-3 py-2 rounded-xl border border-emerald-200 cursor-pointer">
+                        <span class="text-xs font-bold text-emerald-950">🖋️ سماكة خط النقاط</span>
+                        <select id="set-pointWeight" onchange="updateSetting('pointWeight', this.value)"
+                            class="rounded-lg border border-emerald-300 bg-white px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none">
+                            <option value="semibold">واضح للطباعة (موصى به)</option>
+                            <option value="bold">عريض جداً للاستنساخ</option>
+                            <option value="normal">عادي (ناعم)</option>
+                        </select>
+                    </label>
+
+                    <label class="flex items-center justify-between bg-teal-50/70 px-3 py-2 rounded-xl border border-teal-200 cursor-pointer">
+                        <span class="text-xs font-bold text-teal-950">📄 ضغط المسافات لورقة واحدة</span>
+                        <input type="checkbox" id="set-compactSpacing" onchange="updateSetting('compactSpacing', this.checked)"
+                            class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
+                    </label>
                 </div>
             </div>
 
@@ -754,6 +886,21 @@
                         class="px-3.5 py-2 text-xs font-bold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-sm flex items-center gap-1.5 transition active:scale-95">
                         <span>+ إضافة سؤال</span>
                     </button>
+                </div>
+
+                <!-- قائمة هياكل الامتحانات الجاهزة الشاملة (اختيارية ومرتبة) -->
+                <div class="bg-gradient-to-l from-indigo-50 to-teal-50 border border-indigo-200/80 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-2 shadow-2xs">
+                    <span class="text-xs font-extrabold text-indigo-950 shrink-0">⚡ هيكل امتحان جاهز (اختياري):</span>
+                    <select id="exam-skeleton-select" onchange="if(this.value){ requestLoadExamSkeleton(this.value); this.value=''; }"
+                        class="flex-1 min-w-[210px] rounded-xl border border-indigo-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
+                        <option value="">-- اختر مادة لتحميل هيكلها الرسمي فوراً --</option>
+                        <option value="math_primary">📐 رياضيات المرحلة الابتدائية (نموذج 6 أسئلة جاهزة للتعديل)</option>
+                        <option value="english">🇬🇧 اللغة الإنكليزية (Q1–Q5 متوسط / إعدادي — يقلب الورقة تلقائياً)</option>
+                        <option value="arabic">📖 اللغة العربية (قواعد، أدب ونصوص، إنشاء)</option>
+                        <option value="science">🔬 المواد العلمية (علوم / فيزياء / كيمياء / أحياء)</option>
+                        <option value="islamic">🕌 التربية الإسلامية (تلاوة، حفظ، معاني، حديث، أبحاث)</option>
+                        <option value="humanities">🌍 المواد الإنسانية (اجتماعيات / تاريخ / جغرافية)</option>
+                    </select>
                 </div>
 
                 <div id="questions-editor-list" class="space-y-3.5"></div>
@@ -1106,6 +1253,125 @@
                 ]
             },
 
+            // 1.2 رياضيات المرحلة الابتدائية العراقية (9 قوالب جاهزة)
+            prim_vertical_ops: {
+                category: 'ابتدائية',
+                title: 'عمليات عمودية (جمع / طرح / ضرب — 1 إلى 3 بصف واحد)',
+                badge: 'ابتدائية',
+                defaults: {
+                    top1: '9000000', op1: '−', bot1: '6949035',
+                    top2: '', op2: '+', bot2: '',
+                    top3: '', op3: '×', bot3: ''
+                },
+                fields: [
+                    { key: 'top1', label: 'العملية 1 — العدد العلوي', placeholder: '9000000', dir: 'ltr' },
+                    { key: 'op1', label: 'العملية 1 — الإشارة', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }, { v: '×', t: '× ضرب' }] },
+                    { key: 'bot1', label: 'العملية 1 — العدد السفلي', placeholder: '6949035', dir: 'ltr', full: true },
+                    { key: 'top2', label: 'العملية 2 — العدد العلوي (اختياري)', placeholder: 'اتركه فارغاً لعملية واحدة', dir: 'ltr' },
+                    { key: 'op2', label: 'العملية 2 — الإشارة', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }, { v: '×', t: '× ضرب' }] },
+                    { key: 'bot2', label: 'العملية 2 — العدد السفلي (اختياري)', placeholder: '556085', dir: 'ltr', full: true },
+                    { key: 'top3', label: 'العملية 3 — العدد العلوي (اختياري)', placeholder: '26', dir: 'ltr' },
+                    { key: 'op3', label: 'العملية 3 — الإشارة', type: 'select', options: [{ v: '×', t: '× ضرب' }, { v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }] },
+                    { key: 'bot3', label: 'العملية 3 — العدد السفلي (اختياري)', placeholder: '10', dir: 'ltr', full: true }
+                ]
+            },
+            prim_open_sentence: {
+                category: 'ابتدائية',
+                title: 'الجملة العددية المفتوحة (مربع فارغ □)',
+                badge: 'ابتدائية',
+                defaults: { num1: '8000', op: '−', num2: '', result: '5000' },
+                fields: [
+                    { key: 'num1', label: 'العدد الأول (اتركه فارغاً ليصبح مربعاً □)', placeholder: '8000', dir: 'ltr' },
+                    { key: 'op', label: 'العملية', type: 'select', options: [{ v: '−', t: '− طرح' }, { v: '+', t: '+ جمع' }, { v: '×', t: '× ضرب' }, { v: '÷', t: '÷ قسمة' }] },
+                    { key: 'num2', label: 'العدد الثاني (اتركه فارغاً ليصبح مربعاً □)', placeholder: 'فارغ = مربع □', dir: 'ltr' },
+                    { key: 'result', label: 'الناتج (اتركه فارغاً ليصبح مربعاً □)', placeholder: '5000', dir: 'ltr' }
+                ]
+            },
+            prim_compare: {
+                category: 'ابتدائية',
+                title: 'المقارنة بين عددين (دائرة ◯)',
+                badge: 'ابتدائية',
+                defaults: { a1: '17061', b1: '18016', a2: '', b2: '' },
+                fields: [
+                    { key: 'a1', label: 'المقارنة 1 — العدد الأول', placeholder: '17061', dir: 'ltr' },
+                    { key: 'b1', label: 'المقارنة 1 — العدد الثاني', placeholder: '18016', dir: 'ltr' },
+                    { key: 'a2', label: 'المقارنة 2 — العدد الأول (اختياري)', placeholder: 'اتركه فارغاً لمقارنة واحدة', dir: 'ltr' },
+                    { key: 'b2', label: 'المقارنة 2 — العدد الثاني (اختياري)', placeholder: '', dir: 'ltr' }
+                ]
+            },
+            prim_pattern_table: {
+                category: 'ابتدائية',
+                title: 'إكمال النمط (جدول مربعات + وصف النمط)',
+                badge: 'ابتدائية',
+                defaults: { cells: '30000 ,  , 50000 ,  , 70000 , ', desc: 'تزداد الأعداد بمقدار ............. في كل مرة' },
+                fields: [
+                    { key: 'cells', label: 'خانات الجدول (افصل بينها بفاصلة , واترك الخانة المطلوبة فارغة)', placeholder: '30000 ,  , 50000 ,  , 70000 , ', dir: 'ltr', full: true },
+                    { key: 'desc', label: 'جملة وصف النمط أسفل الجدول (اختياري)', placeholder: 'تزداد الأعداد بمقدار ............. في كل مرة', dir: 'rtl', full: true }
+                ]
+            },
+            prim_expanded_form: {
+                category: 'ابتدائية',
+                title: 'الصورة التحليلية للعدد (مربعات + □)',
+                badge: 'ابتدائية',
+                defaults: { num: '5469151', boxes: '' },
+                fields: [
+                    { key: 'num', label: 'العدد المطلوب كتابته بالصورة التحليلية', placeholder: '5469151', dir: 'ltr' },
+                    { key: 'boxes', label: 'عدد المربعات (اتركه فارغاً ليتطابق مع عدد المراتب تلقائياً)', placeholder: 'تلقائي', dir: 'ltr' }
+                ]
+            },
+            prim_place_value: {
+                category: 'ابتدائية',
+                title: 'القيمة المكانية واسم المرتبة (رقم تحته خط)',
+                badge: 'ابتدائية',
+                defaults: { num: '5610212', posFromRight: '7', mode: 'both' },
+                fields: [
+                    { key: 'num', label: 'العدد كاملاً', placeholder: '5610212', dir: 'ltr' },
+                    { key: 'posFromRight', label: 'ترتيب الرقم الذي تحته خط (من اليمين: 1=آحاد، 2=عشرات...)', placeholder: '7', dir: 'ltr' },
+                    { key: 'mode', label: 'صيغة المطلوب بجانب العدد', type: 'select', full: true, options: [
+                        { v: 'both', t: 'يقع في مرتبة □ وقيمته المكانية □' },
+                        { v: 'value', t: 'قيمته المكانية □' },
+                        { v: 'place', t: 'يقع في مرتبة □' }
+                    ]}
+                ]
+            },
+            prim_round_digital: {
+                category: 'ابتدائية',
+                title: 'التقريب (≈ □) أو الصورة الرقمية (= □)',
+                badge: 'ابتدائية',
+                defaults: { sign: '≈', items: '6921\n35650\n840421' },
+                fields: [
+                    { key: 'sign', label: 'العلامة قبل المربع', type: 'select', options: [
+                        { v: '≈', t: '≈ (للتقريب)' },
+                        { v: '=', t: '= (للصورة الرقمية / الجمع)' }
+                    ]},
+                    { key: 'items', label: 'اكتب كل فقرة بسطر (مثال: ثلاثة ملايين أو 840421 — تُرقّم تلقائياً إذا أكثر من سطر)', type: 'textarea', placeholder: '6921\n35650\n840421', dir: 'rtl', full: true }
+                ]
+            },
+            prim_pattern_rows: {
+                category: 'ابتدائية',
+                title: 'نمط الجمع / الطرح بالصفوف ([ ] + [ ] = [ ])',
+                badge: 'ابتدائية',
+                defaults: { op: '+', rows: '5000 , 7000\n5 , 7\n , \n , ' },
+                fields: [
+                    { key: 'op', label: 'العملية', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }, { v: '×', t: '× ضرب' }] },
+                    { key: 'rows', label: 'الصفوف (كل صف بسطر بصيغة: الأول , الثاني — اتركه فارغاً لمربعات فارغة)', type: 'textarea', placeholder: '5000 , 7000\n5 , 7\n , \n , ', dir: 'ltr', full: true }
+                ]
+            },
+            prim_order_nums: {
+                category: 'ابتدائية',
+                title: 'ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)',
+                badge: 'ابتدائية',
+                defaults: { nums: '14769 , 14896 , 14894', showLines: 'yes' },
+                fields: [
+                    { key: 'nums', label: 'الأعداد مفصولة بفاصلة (,)', placeholder: '14769 , 14896 , 14894', dir: 'ltr', full: true },
+                    { key: 'showLines', label: 'خطوط الإجابة للطالب', type: 'select', full: true, options: [
+                        { v: 'yes', t: 'إظهار خطوط الإجابة أسفل الأعداد' },
+                        { v: 'inline', t: 'إظهار خطوط الإجابة بجانب الأعداد' },
+                        { v: 'no', t: 'عرض الأعداد فقط بدون خطوط' }
+                    ]}
+                ]
+            },
+
             // 1.5 المصفوفات (9 أنواع بالعربي للمرحلة الإعدادية)
             mat_row: {
                 category: 'مصفوفات',
@@ -1302,7 +1568,9 @@
                     borderStyle: 'none',
                     showDividers: true,
                     mathStyle: 'en',
-                    splitMode: 'none'
+                    splitMode: 'none',
+                    pointWeight: 'semibold',
+                    compactSpacing: false
                 },
                 freeEditMode: false,
                 freeEditHtml: '',
@@ -1383,6 +1651,7 @@
 
         let state = loadState();
         let pendingResetType = null;
+        let pendingSkeletonKey = null;
         let manualZoomOffset = 0;
         let saveTimer = null;
 
@@ -1811,6 +2080,170 @@
             const t = block.type;
             const isArMath = state.settings.mathStyle === 'ar';
 
+            // عرض قوالب رياضيات المرحلة الابتدائية العراقية (بأرقام عربية هندية واضحة)
+            const pFmt = (s) => isEnglish() ? String(s || '') : toArabicDigitsStr(s || '');
+
+            if (t === 'prim_vertical_ops') {
+                const ops = [];
+                for (let k = 1; k <= 3; k++) {
+                    const top = (d['top' + k] || '').trim();
+                    const bot = (d['bot' + k] || '').trim();
+                    const op = d['op' + k] || '+';
+                    if (top || bot) ops.push({ top, bot, op });
+                }
+                if (ops.length === 0) return '';
+                const numbered = ops.length > 1;
+                const cardsHtml = ops.map((item, idx) => `
+                    <div class="prim-vop-card">
+                        ${numbered ? `<span class="font-extrabold">${pFmt(idx + 1)}-</span>` : ''}
+                        <div class="prim-vop-stack">
+                            <div class="prim-vop-row">
+                                <span>${escapeHtml(pFmt(item.top))}</span>
+                                <span style="visibility:hidden; width:14px;">${escapeHtml(item.op)}</span>
+                            </div>
+                            <div class="prim-vop-row">
+                                <span class="prim-vop-bot">${escapeHtml(pFmt(item.bot))}</span>
+                                <span style="width:14px; text-align:center;">${escapeHtml(item.op)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                return `<div class="my-2.5 flex flex-wrap items-start justify-around gap-6 px-4" dir="rtl" style="font-size: ${pointFontPx}px;">${cardsHtml}</div>`;
+            }
+
+            if (t === 'prim_open_sentence') {
+                const n1 = (d.num1 || '').trim();
+                const n2 = (d.num2 || '').trim();
+                const res = (d.result || '').trim();
+                const op = d.op || '−';
+                const part = (v) => v ? `<span>${escapeHtml(pFmt(v))}</span>` : `<span class="prim-box"></span>`;
+                return `
+                    <div class="my-2 text-center" dir="rtl" style="font-size: ${pointFontPx}px;">
+                        <span class="ar-math-wrap" style="gap:10px;">
+                            ${part(n1)}
+                            <span>${escapeHtml(op)}</span>
+                            ${part(n2)}
+                            <span>=</span>
+                            ${part(res)}
+                        </span>
+                    </div>`;
+            }
+
+            if (t === 'prim_compare') {
+                const pairs = [];
+                if ((d.a1 || '').trim() || (d.b1 || '').trim()) pairs.push([d.a1, d.b1]);
+                if ((d.a2 || '').trim() || (d.b2 || '').trim()) pairs.push([d.a2, d.b2]);
+                const pairsHtml = pairs.map((p, idx) => `
+                    <span class="ar-math-wrap" style="gap:6px;">
+                        ${pairs.length > 1 ? `<span class="ml-1">${pFmt(idx + 1)}-</span>` : ''}
+                        <span>${escapeHtml(pFmt((p[0] || '').trim()))}</span>
+                        <span class="prim-circle"></span>
+                        <span>${escapeHtml(pFmt((p[1] || '').trim()))}</span>
+                    </span>
+                `).join('');
+                return `<div class="my-2 flex flex-wrap items-center justify-around gap-6" dir="rtl" style="font-size: ${pointFontPx}px;">${pairsHtml}</div>`;
+            }
+
+            if (t === 'prim_pattern_table') {
+                const rawCells = (d.cells || '').split(/[,،]/);
+                const tds = rawCells.map(c => `<td>${escapeHtml(pFmt(c.trim()))}</td>`).join('');
+                const desc = (d.desc || '').trim();
+                return `
+                    <div class="my-2 text-center" dir="rtl" style="font-size: ${pointFontPx}px;">
+                        <table class="prim-pattern-table"><tbody><tr>${tds}</tr></tbody></table>
+                        ${desc ? `<div class="mt-2 font-bold text-right pr-4">${escapeHtml(pFmt(desc))}</div>` : ''}
+                    </div>`;
+            }
+
+            if (t === 'prim_expanded_form') {
+                const numStr = (d.num || '').trim();
+                const digitCount = numStr.replace(/[^0-9٠-٩]/g, '').length || 4;
+                const customBoxes = parseInt(String(d.boxes || '').replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))), 10);
+                const count = (!isNaN(customBoxes) && customBoxes > 0 && customBoxes <= 12) ? customBoxes : Math.min(10, Math.max(2, digitCount));
+                const boxesHtml = Array.from({ length: count }, () => '<span class="prim-box prim-box-sm"></span>').join(' <span>+</span> ');
+                return `
+                    <div class="my-2 text-center" dir="rtl" style="font-size: ${pointFontPx}px;">
+                        <span class="ar-math-wrap flex-wrap" style="gap:6px;">
+                            <span>${escapeHtml(pFmt(numStr))}</span>
+                            <span>=</span>
+                            ${boxesHtml}
+                        </span>
+                    </div>`;
+            }
+
+            if (t === 'prim_place_value') {
+                const numStr = (d.num || '').trim();
+                const posFromRight = parseInt(String(d.posFromRight || '1').replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))), 10) || 1;
+                const chars = Array.from(pFmt(numStr));
+                const targetIdx = chars.length - posFromRight;
+                const renderedNum = chars.map((ch, i) => i === targetIdx ? `<span class="prim-u-digit">${escapeHtml(ch)}</span>` : escapeHtml(ch)).join('');
+                let suffix = '';
+                if (d.mode === 'value') {
+                    suffix = `<span>قيمته المكانية</span> <span class="prim-box" style="min-width:85px;"></span>`;
+                } else if (d.mode === 'place') {
+                    suffix = `<span>يقع في مرتبة</span> <span class="prim-box" style="min-width:95px;"></span>`;
+                } else {
+                    suffix = `<span>يقع في مرتبة</span> <span class="prim-box" style="min-width:90px;"></span> <span>وقيمته المكانية</span> <span class="prim-box" style="min-width:85px;"></span>`;
+                }
+                return `
+                    <div class="my-2 text-right pr-4" dir="rtl" style="font-size: ${pointFontPx}px;">
+                        <span class="ar-math-wrap flex-wrap" style="gap:8px; justify-content:flex-start;">
+                            <span dir="ltr" style="letter-spacing:1px;">${renderedNum}</span>
+                            ${suffix}
+                        </span>
+                    </div>`;
+            }
+
+            if (t === 'prim_round_digital') {
+                const sign = d.sign || '≈';
+                const lines = (d.items || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                if (lines.length === 0) return '';
+                const numbered = lines.length > 1;
+                const rowsHtml = lines.map((ln, idx) => `
+                    <div class="flex items-center gap-2 my-1">
+                        ${numbered ? `<span class="font-extrabold min-w-[24px]">${pFmt(idx + 1)}-</span>` : ''}
+                        <span class="font-bold">${escapeHtml(pFmt(ln))}</span>
+                        <span class="font-extrabold">${escapeHtml(sign)}</span>
+                        <span class="prim-box" style="min-width:90px;"></span>
+                    </div>
+                `).join('');
+                return `<div class="my-2 pr-5 flex flex-col items-start" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
+            if (t === 'prim_pattern_rows') {
+                const op = d.op || '+';
+                const rawLines = (d.rows || '').split(/\r?\n/);
+                const rowsHtml = rawLines.map(ln => {
+                    const parts = ln.split(/[,،]/);
+                    const c1 = (parts[0] || '').trim();
+                    const c2 = (parts[1] || '').trim();
+                    return `
+                        <div class="flex items-center justify-center gap-2 my-1">
+                            <span class="prim-box" style="min-width:74px;">${escapeHtml(pFmt(c1))}</span>
+                            <span class="font-extrabold">${escapeHtml(op)}</span>
+                            <span class="prim-box" style="min-width:74px;">${escapeHtml(pFmt(c2))}</span>
+                            <span class="font-extrabold">=</span>
+                            <span class="prim-box" style="min-width:78px;"></span>
+                        </div>`;
+                }).join('');
+                return `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
+            if (t === 'prim_order_nums') {
+                const items = (d.nums || '').split(/[,،]/).map(x => x.trim()).filter(Boolean);
+                if (items.length === 0) return '';
+                const numsHtml = items.map(x => `<span>${escapeHtml(pFmt(x))}</span>`).join(' <span class="mx-1">،</span> ');
+                const linesHtml = items.map(() => `<span>___________</span>`).join(' <span class="mx-1">،</span> ');
+                if (d.showLines === 'inline') {
+                    return `<div class="my-2 text-right pr-5 font-bold" dir="rtl" style="font-size: ${pointFontPx}px;">${numsHtml} &nbsp;&nbsp;&nbsp; ${linesHtml}</div>`;
+                }
+                return `
+                    <div class="my-2 text-center font-bold space-y-2" dir="rtl" style="font-size: ${pointFontPx}px;">
+                        <div>${numsHtml}</div>
+                        ${d.showLines !== 'no' ? `<div class="pt-1">${linesHtml}</div>` : ''}
+                    </div>`;
+            }
+
             // عرض المصفوفات التسعة (عربي أو إنكليزي)
             if (t.startsWith('mat_')) {
                 const rawRows = (d.rows || '').trim().split(/\r?\n/).map(r => r.trim()).filter(Boolean);
@@ -2039,6 +2472,8 @@
             document.getElementById('set-showDividers').checked = !!s.showDividers;
             if (document.getElementById('set-mathStyle')) document.getElementById('set-mathStyle').value = s.mathStyle || 'en';
             if (document.getElementById('set-splitMode')) document.getElementById('set-splitMode').value = s.splitMode || 'none';
+            if (document.getElementById('set-pointWeight')) document.getElementById('set-pointWeight').value = s.pointWeight || 'semibold';
+            if (document.getElementById('set-compactSpacing')) document.getElementById('set-compactSpacing').checked = !!s.compactSpacing;
 
             document.querySelectorAll('.fontsize-btn').forEach(btn => {
                 const active = btn.dataset.fontsize === s.fontSize;
@@ -2381,6 +2816,7 @@
                         if (!def) return '';
                         const badgeColors = {
                             'رياضيات': 'bg-indigo-100 text-indigo-800',
+                            'ابتدائية': 'bg-teal-100 text-teal-900',
                             'مصفوفات': 'bg-purple-100 text-purple-800',
                             'كيمياء': 'bg-emerald-100 text-emerald-800',
                             'فيزياء': 'bg-amber-100 text-amber-900'
@@ -2616,6 +3052,17 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (9 قوالب جاهزة)">
+                            <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — 1 إلى 3 بصف واحد)</option>
+                            <option value="prim_open_sentence">2. الجملة العددية المفتوحة (مربع فارغ □)</option>
+                            <option value="prim_compare">3. المقارنة بين عددين (دائرة ◯)</option>
+                            <option value="prim_pattern_table">4. إكمال النمط (جدول مربعات + وصف النمط)</option>
+                            <option value="prim_expanded_form">5. الصورة التحليلية للعدد (مربعات + □)</option>
+                            <option value="prim_place_value">6. القيمة المكانية واسم المرتبة (رقم تحته خط)</option>
+                            <option value="prim_round_digital">7. التقريب (≈ □) أو الصورة الرقمية (= □)</option>
+                            <option value="prim_pattern_rows">8. نمط الجمع / الطرح بالصفوف ([ ] + [ ] = [ ])</option>
+                            <option value="prim_order_nums">9. ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)</option>
+                        </optgroup>
                         <optgroup label="📐 الرياضيات (أول متوسط — سادس إعدادي)">
                             <option value="math_frac">كسر اعتيادي / معادلة كسرية</option>
                             <option value="math_two_fracs">كسران بينهما عملية (+ / - / × / ÷)</option>
@@ -2821,7 +3268,7 @@
                         <span class="inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(p.text)}</span>
                     </span>`;
                 }).join('');
-                return `<div class="${padCls} mt-1.5 flex flex-wrap items-baseline" style="font-size: ${pointFontPx}px;">${items}</div>`;
+                return `<div class="exam-points-list ${padCls} mt-1.5 flex flex-wrap items-baseline" style="font-size: ${pointFontPx}px;">${items}</div>`;
             }
 
             if (qType === 'mcq') {
@@ -2850,7 +3297,7 @@
                         </div>
                     `;
                 }).join('');
-                return `<div class="${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
+                return `<div class="exam-points-list ${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
             }
 
             if (qType === 'truefalse') {
@@ -2867,7 +3314,7 @@
                         </div>
                     `;
                 }).join('');
-                return `<div class="${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
+                return `<div class="exam-points-list ${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
             }
 
             const rows = valid.map((p, idx) => {
@@ -2880,7 +3327,7 @@
                 `;
             }).join('');
 
-            return `<div class="${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
+            return `<div class="exam-points-list ${padCls} mt-1" style="font-size: ${pointFontPx}px;">${rows}</div>`;
         }
 
         function hasTargetContent(t) {
@@ -2914,6 +3361,9 @@
 
             if (s.paperSize === 'a4-compact') sheet.classList.add('size-a4-compact');
             else if (s.paperSize === 'a5') sheet.classList.add('size-a5');
+
+            sheet.classList.add('pt-weight-' + (s.pointWeight || 'semibold'));
+            if (s.compactSpacing) sheet.classList.add('compact-spacing');
 
             const fontClassMap = {
                 'Amiri': 'font-amiri',
@@ -3045,7 +3495,7 @@
                         const branchIndent = bIdx > 0 ? (en ? 'pl-8' : 'pr-8') : '';
 
                         return `
-                            <div class="${bIdx > 0 ? 'mt-3.5 ' + branchIndent : ''}">
+                            <div class="${bIdx > 0 ? 'branch-item mt-3.5 ' + branchIndent : ''}">
                                 <div class="flex items-start justify-between gap-4" style="font-size: ${sz.title}px;">
                                     <div class="flex-1 font-bold leading-snug">
                                         <span>${branchPrefix}</span>
@@ -3456,7 +3906,365 @@
             modal.classList.remove('flex');
         }
 
+        // =========================================================
+        // هياكل الامتحانات الجاهزة الشاملة (6 هياكل تغطي كل المواد والمراحل)
+        // =========================================================
+        function mkPt(text, options = []) {
+            return { id: uid('pt'), text, options };
+        }
+        function mkBlk(type, data) {
+            return { id: uid('blk'), type, data: { ...TEMPLATE_DEFS[type].defaults, ...data } };
+        }
+        function mkQ(overrides) {
+            return { ...createEmptyQuestion(), ...overrides };
+        }
+        function mkBr(overrides) {
+            return { ...createEmptyBranch(), ...overrides };
+        }
+
+        function buildExamSkeleton(key) {
+            if (key === 'math_primary') {
+                return {
+                    lang: 'ar', mathStyle: 'ar', subject: 'الرياضيات',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'رياضيات المرحلة الابتدائية (6 أسئلة)',
+                    questions: [
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'اكتب العدد بالصورة الرقمية:', marks: '10', blocks: [mkBlk('prim_round_digital', { sign: '=', items: 'ثلاثة ملايين' })] }),
+                                mkBr({ text: 'استعمل الكلمة المناسبة ( مؤكد / ممكن / مستحيل ) وصف الحدث: يأتي يوم الاثنين بعد يوم الأحد.', marks: '10' })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'جد ناتج ما يأتي:', instruction: 'الإجابة لاثنين فقط', marks: '20',
+                            blocks: [mkBlk('prim_vertical_ops', {
+                                top1: '23805', op1: '+', bot1: '42481',
+                                top2: '9000000', op2: '−', bot2: '6949035',
+                                top3: '36', op3: '×', bot3: '4'
+                            })]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'حل الجملة العددية المفتوحة:', marks: '10', blocks: [mkBlk('prim_open_sentence', { num1: '8000', op: '−', num2: '', result: '5000' })] }),
+                                mkBr({ text: 'قارن بين العددين:', marks: '10', blocks: [mkBlk('prim_compare', { a1: '17061', b1: '18016', a2: '', b2: '' })] })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'أكمل النمط وصفه:', marks: '10', blocks: [mkBlk('prim_pattern_table', { cells: '30000 ,  , 50000 ,  , 70000 , ', desc: 'تزداد الأعداد بمقدار ............. في كل مرة' })] }),
+                                mkBr({ text: 'رتب الأعداد من الأصغر إلى الأكبر تصاعدياً:', marks: '10', blocks: [mkBlk('prim_order_nums', { nums: '14769 , 14896 , 14894', showLines: 'yes' })] })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'اكتب العدد بالصورة التحليلية:', marks: '10', blocks: [mkBlk('prim_expanded_form', { num: '5469151', boxes: '' })] }),
+                                mkBr({ text: 'اكتب اسم مرتبة الرقم الذي تحته خط وحدد قيمته المكانية:', marks: '10', blocks: [mkBlk('prim_place_value', { num: '5610212', posFromRight: '7', mode: 'both' })] })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'قرّب الأعداد الآتية إلى أقرب ألف:', instruction: 'الإجابة لاثنين فقط', marks: '20',
+                            blocks: [mkBlk('prim_round_digital', { sign: '≈', items: '6921\n35650\n840421' })]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'english') {
+                return {
+                    lang: 'en', subject: 'English',
+                    note: 'Note: Answer all the questions.',
+                    label: 'اللغة الإنكليزية (Q1–Q5)',
+                    questions: [
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'Reading Comprehension: Read the following passage carefully and answer (5) of the questions below:',
+                                    marks: '10',
+                                    points: [mkPt('.................................................. ?'), mkPt('.................................................. ?'), mkPt('.................................................. ?')]
+                                }),
+                                mkBr({
+                                    text: 'Textbook Passages: Answer or complete (5) of the following from your textbook:',
+                                    marks: '10',
+                                    points: [mkPt('.................................................. .'), mkPt('.................................................. .'), mkPt('.................................................. .')]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'Grammar and Functions: Do as required:', instruction: 'Answer 5 only', marks: '10',
+                                    points: [mkPt('.................................................. . (Question)'), mkPt('.................................................. . (Negative)'), mkPt('.................................................. . (Correct)')]
+                                }),
+                                mkBr({
+                                    qType: 'mcq', mcqDisplay: 'inline',
+                                    text: 'Choose the correct answer between brackets:', instruction: 'Answer 5 only', marks: '10',
+                                    points: [mkPt('Ali ............. to school every day.', ['go', 'goes', 'going']), mkPt('She has lived here ............. 2020.', ['since', 'for', 'in'])]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    qType: 'blanks',
+                                    text: 'Vocabulary: Fill in the blanks with the suitable words from the list below:', marks: '10',
+                                    points: [mkPt('The ............. is very useful.'), mkPt('We should ............. our environment.')]
+                                }),
+                                mkBr({
+                                    text: 'Spelling: Write the missing words:', marks: '10', pointsLayout: 'horizontal',
+                                    points: [mkPt('big , bigger ; happy , .......'), mkPt('go , went ; see , .......'), mkPt('Iraq , Iraqi ; France , .......')]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'Story Time / Literature Focus: Answer the following questions:', instruction: 'Answer 4 only', marks: '20',
+                            points: [mkPt('Who is the main character of the story?'), mkPt('What is the moral lesson of the story?'), mkPt('.................................................. ?')]
+                        }),
+                        mkQ({
+                            text: 'Writing: Choose either (A) or (B):', marks: '20', pointsNumbering: 'letters',
+                            points: [mkPt('Write a paragraph about ............................... .'), mkPt('Write an e-mail to your friend about ............................... .')]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'arabic') {
+                return {
+                    lang: 'ar', subject: 'اللغة العربية',
+                    note: 'ملاحظة: الإجابة عن جميع الأسئلة.',
+                    label: 'اللغة العربية',
+                    questions: [
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'قواعد اللغة العربية: اقرأ النص الآتي ثم أجب عن الأسئلة التي تليه:', marks: '20',
+                                    points: [mkPt('استخرج ............................... .'), mkPt('بيّن نوع ............................... .'), mkPt('أعرب ما تحته خط إعراباً مفصلاً.')]
+                                }),
+                                mkBr({
+                                    text: 'مثّل لما يأتي بجمل مفيدة:', instruction: 'لثلاث فقط', marks: '10', pointsLayout: 'horizontal',
+                                    points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'هاتِ ما يأتي مع الضبط بالشكل:', marks: '10',
+                                    points: [mkPt('............................... .'), mkPt('............................... .')]
+                                }),
+                                mkBr({
+                                    qType: 'mcq', mcqDisplay: 'inline',
+                                    text: 'اختر الإجابة الصحيحة من بين الأقواس:', marks: '10',
+                                    points: [mkPt('............................... .', ['الخيار الأول', 'الخيار الثاني', 'الخيار الثالث']), mkPt('............................... .', ['الخيار الأول', 'الخيار الثاني', 'الخيار الثالث'])]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'الأدب والنصوص: أجب عن الأسئلة الآتية:', marks: '15',
+                                    points: [mkPt('تحدث عن حياة الشاعر ............... وأهم مؤلفاته.'), mkPt('ما أبرز خصائص أسلوبه الشعري؟')]
+                                }),
+                                mkBr({
+                                    text: 'اكتب أربعة أبيات مما تحفظ للشاعر ( ............... ) مضبوطة بالشكل:', marks: '15'
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'الإنشاء: اكتب في أحد الموضوعين الآتيين:', marks: '20',
+                            points: [mkPt('الموضوع الأول: ............................... .'), mkPt('الموضوع الثاني: ............................... .')]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'science') {
+                return {
+                    lang: 'ar', subject: 'العلوم',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'المواد العلمية (علوم / فيزياء / كيمياء / أحياء)',
+                    questions: [
+                        mkQ({
+                            text: 'عرّف خمساً مما يأتي:', marks: '20', pointsLayout: 'horizontal',
+                            points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                        }),
+                        mkQ({
+                            text: 'علل ما يأتي:', instruction: 'لأربع فقط', marks: '20',
+                            points: [mkPt('............................... ؟'), mkPt('............................... ؟'), mkPt('............................... ؟'), mkPt('............................... ؟'), mkPt('............................... ؟')]
+                        }),
+                        mkQ({
+                            qType: 'blanks',
+                            text: 'املأ الفراغات الآتية بما يناسبها:', instruction: 'لأربع فقط', marks: '20',
+                            points: [mkPt('............... هو ............... .'), mkPt('يقاس ............... بوحدة ............... .'), mkPt('تتكون ............... من ............... .'), mkPt('............................... ............... .')]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'قارن بين ( ............... ) و ( ............... ):', marks: '10' }),
+                                mkBr({
+                                    qType: 'truefalse', tfBrackets: true,
+                                    text: 'ضع كلمة ( صح ) أمام العبارة الصحيحة وكلمة ( خطأ ) أمام العبارة الخاطئة:', marks: '10',
+                                    points: [mkPt('............................... .'), mkPt('............................... .'), mkPt('............................... .')]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'أكمل المعادلة / حل المسألة الآتية:', marks: '10' }),
+                                mkBr({ text: 'ارسم مع التأشير على الأجزاء ( ............... ):', marks: '10' })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'ما وظيفة أو أهمية أربع مما يأتي:', marks: '20', pointsLayout: 'horizontal',
+                            points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'islamic') {
+                return {
+                    lang: 'ar', subject: 'التربية الإسلامية',
+                    note: 'ملاحظة: الإجابة عن جميع الأسئلة.',
+                    label: 'التربية الإسلامية',
+                    questions: [
+                        mkQ({ text: 'أحكام التلاوة: استخرج أحكام التلاوة من الآية الكريمة الآتية مع ذكر السبب:', marks: '10', points: [mkPt('قال تعالى: ﴿ .................................................. ﴾')] }),
+                        mkQ({ text: 'الحفظ: اكتب مما تحفظ من سورة ( ............... ) من قوله تعالى ( ............... ) إلى قوله تعالى ( ............... ):', marks: '20' }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    text: 'أعطِ معاني خمس من المفردات الآتية:', marks: '10', pointsLayout: 'horizontal',
+                                    points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                                }),
+                                mkBr({
+                                    text: 'التفسير والفهم: أجب عن الأسئلة الآتية:', marks: '15',
+                                    points: [mkPt('............................... ؟'), mkPt('............................... ؟')]
+                                })
+                            ]
+                        }),
+                        mkQ({ text: 'الحديث الشريف: اكتب حديثاً نبوياً شريفاً في ( ............... ) ثم اذكر أهم ما يرشد إليه الحديث:', marks: '20' }),
+                        mkQ({
+                            text: 'الأبحاث والتهذيب: أجب عن فرعين فقط مما يأتي:', marks: '25',
+                            branches: [
+                                mkBr({ text: '............................... ؟', marks: '12.5' }),
+                                mkBr({ text: '............................... ؟', marks: '12.5' }),
+                                mkBr({ text: '............................... ؟', marks: '12.5' })
+                            ]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'humanities') {
+                return {
+                    lang: 'ar', subject: 'الاجتماعيات',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'المواد الإنسانية (اجتماعيات / تاريخ / جغرافية)',
+                    questions: [
+                        mkQ({
+                            text: 'عرّف خمساً مما يأتي:', marks: '20', pointsLayout: 'horizontal',
+                            points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                        }),
+                        mkQ({
+                            text: 'علل ما يأتي:', instruction: 'لأربع فقط', marks: '20',
+                            points: [mkPt('............................... ؟'), mkPt('............................... ؟'), mkPt('............................... ؟'), mkPt('............................... ؟')]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({
+                                    qType: 'blanks',
+                                    text: 'املأ الفراغات الآتية بما يناسبها:', marks: '10',
+                                    points: [mkPt('يقع ............... في ............... .'), mkPt('يعد ............... من أهم ............... .'), mkPt('............................... ............... .')]
+                                }),
+                                mkBr({
+                                    qType: 'truefalse', tfBrackets: true,
+                                    text: 'ضع كلمة ( صح ) أمام العبارة الصحيحة وكلمة ( خطأ ) أمام العبارة الخاطئة:', marks: '10',
+                                    points: [mkPt('............................... .'), mkPt('............................... .'), mkPt('............................... .')]
+                                })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'عدّد أو قارن بين ما يأتي:', instruction: 'لاثنين فقط', marks: '20',
+                            points: [mkPt('عدّد أهم ............................... .'), mkPt('قارن بين ............... و ............... .'), mkPt('ما نتائج ............................... ؟')]
+                        }),
+                        mkQ({
+                            branches: [
+                                mkBr({ text: 'ارسم خريطة العراق موضحاً عليها ( ............... ):', marks: '10' }),
+                                mkBr({ text: 'تحدث باختصار عن ............................... :', marks: '10' })
+                            ]
+                        }),
+                        mkQ({
+                            text: 'انسب الأحداث أو المواقع الآتية إلى أصحابها / أماكنها:', marks: '20',
+                            points: [mkPt('...............'), mkPt('...............'), mkPt('...............'), mkPt('...............')]
+                        })
+                    ]
+                };
+            }
+
+            return null;
+        }
+
+        function applyExamSkeleton(key) {
+            const sk = buildExamSkeleton(key);
+            if (!sk) return;
+
+            state.freeEditMode = false;
+            state.freeEditHtml = '';
+            state.questions = sk.questions;
+
+            if (sk.lang === 'en') {
+                state.settings.examLang = 'en';
+                state.settings.numerals = 'western';
+                state.settings.fontFamily = 'English';
+            } else {
+                state.settings.examLang = 'ar';
+                state.settings.numerals = 'arabic';
+                if (state.settings.fontFamily === 'English') state.settings.fontFamily = 'Tajawal';
+                if (sk.mathStyle) state.settings.mathStyle = sk.mathStyle;
+            }
+
+            if (sk.subject) {
+                state.header.subject = sk.subject;
+                const subInp = document.querySelector('.header-input[data-header="subject"]');
+                if (subInp) subInp.value = sk.subject;
+            }
+            if (sk.note && !state.header.note.trim()) {
+                state.header.note = sk.note;
+                const noteInp = document.querySelector('.header-input[data-header="note"]');
+                if (noteInp) noteInp.value = sk.note;
+            }
+
+            syncSettingsUI();
+            saveState();
+            renderEditor();
+            renderSheet();
+            showToast(`تم تحميل هيكل (${sk.label}) بنجاح! يمكنك التعديل أو الحذف بحرية.`, 'success', 4000);
+        }
+
+        function requestLoadExamSkeleton(key) {
+            if (!key) return;
+            const hasExisting = state.questions.some(q =>
+                hasTargetContent(q) || (q.branches && q.branches.some(b => hasTargetContent(b)))
+            );
+            if (!hasExisting) {
+                applyExamSkeleton(key);
+                return;
+            }
+            pendingResetType = 'skeleton';
+            pendingSkeletonKey = key;
+            const modal = document.getElementById('reset-modal');
+            document.getElementById('modal-title').textContent = 'تحميل هيكل امتحان جاهز';
+            document.getElementById('modal-desc').textContent =
+                'يوجد لديك أسئلة مكتوبة حالياً. هل تريد استبدالها بالهيكل الجاهز المختار؟ (سيتم الاحتفاظ ببيانات المدرسة والمدير والمدرس).';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
         document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (pendingResetType === 'skeleton' && pendingSkeletonKey) {
+                applyExamSkeleton(pendingSkeletonKey);
+                pendingSkeletonKey = null;
+                closeResetModal();
+                return;
+            }
             if (pendingResetType === 'questions') {
                 state.questions = [createEmptyQuestion()];
                 state.freeEditMode = false;
