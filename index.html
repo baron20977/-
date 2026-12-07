@@ -318,30 +318,189 @@
         .prim-vop-card {
             display: inline-flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 8px;
             direction: rtl;
         }
-        .prim-vop-stack {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-end;
+        /* جدول المراتب الثابت لضمان وقوع كل رقم تحت الرقم المقابل له بالضبط */
+        .prim-vop-table {
+            border-collapse: collapse;
             direction: ltr;
-            line-height: 1.35;
             font-weight: 700;
+            line-height: 1.35;
         }
-        .prim-vop-row {
+        .prim-vop-table td {
+            width: 0.92em;
+            min-width: 0.92em;
+            text-align: center;
+            padding: 0 1px 2px;
+            vertical-align: middle;
+        }
+        .prim-vop-table td.prim-vop-line {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 3px;
+        }
+        .prim-vop-table td.prim-vop-op {
+            width: 1.35em;
+            min-width: 1.35em;
+            text-align: center;
+            font-weight: 800;
+            padding: 0 3px 2px;
+        }
+
+        /* قوالب الزوايا الهندسية (قائمة / حادة / منفرجة / مستقيمة) */
+        .prim-angles-grid {
+            display: grid;
+            gap: 12px 10px;
+            direction: rtl;
+            align-items: end;
+            justify-items: center;
+            width: 100%;
+            margin: 8px 0;
+        }
+        .prim-angle-card {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            gap: 8px;
             width: 100%;
         }
-        .prim-vop-bot {
+        .prim-angle-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+        }
+        .prim-angle-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            border: 1.4px solid #000000;
+            font-size: 0.78em;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .prim-angle-line {
+            margin-top: 6px;
+            width: 78%;
+            max-width: 115px;
+            border-bottom: 1.6px dotted #000000;
+            height: 16px;
+        }
+
+        /* القسمة الطويلة العراقية (من اليمين لليسار) */
+        .prim-ldiv-card {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            direction: rtl;
+        }
+        .prim-ldiv-box {
+            display: inline-flex;
+            align-items: stretch;
+            direction: rtl;
+            font-weight: 700;
+            margin-top: 14px;
+        }
+        .prim-ldiv-dividend {
+            border-top: 2px solid #000000;
+            border-left: 2px solid #000000;
+            padding: 3px 14px 4px 12px;
+            min-width: 58px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .prim-ldiv-divisor {
             border-bottom: 2px solid #000000;
-            padding-bottom: 2px;
-            min-width: 100%;
-            text-align: right;
-            display: inline-block;
+            padding: 2px 12px 3px 14px;
+            min-width: 40px;
+            text-align: center;
+            align-self: flex-start;
+        }
+
+        /* قوالب الإنكليزي للابتدائية (الأعلام + المطابقة + صندوق الكلمات) */
+        .en-flags-grid {
+            display: grid;
+            gap: 12px 8px;
+            direction: ltr;
+            align-items: start;
+            justify-items: center;
+            width: 100%;
+            margin: 8px 0;
+        }
+        .en-flag-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+        }
+        .en-flag-frame {
+            width: 86px;
+            height: 56px;
+            border: 1.3px solid #334155;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .en-flag-frame svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .en-flag-word {
+            margin-top: 6px;
+            text-align: center;
+            direction: ltr;
+            font-weight: 800;
+            white-space: nowrap;
+            line-height: 1.25;
+            letter-spacing: 0.4px;
+        }
+        .en-match-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        .en-match-table th,
+        .en-match-table td {
+            border: 1.4px solid #000000;
+            padding: 5px 10px;
+            vertical-align: top;
+            width: 50%;
+        }
+        .en-match-table th {
+            background: #f1f5f9;
+            font-weight: 800;
+            text-align: center;
+        }
+        .en-match-item {
+            padding: 2px 0;
+            font-weight: 600;
+        }
+        .en-word-box {
+            border: 1.5px solid #000000;
+            border-radius: 6px;
+            padding: 5px 12px;
+            margin: 6px auto 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 8px 18px;
+            direction: ltr;
+            font-weight: 800;
+            background: #f8fafc;
+            max-width: 96%;
         }
         .prim-pattern-table {
             border-collapse: collapse;
@@ -894,7 +1053,8 @@
                     <select id="exam-skeleton-select" onchange="if(this.value){ requestLoadExamSkeleton(this.value); this.value=''; }"
                         class="flex-1 min-w-[210px] rounded-xl border border-indigo-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر مادة لتحميل هيكلها الرسمي فوراً --</option>
-                        <option value="math_primary">📐 رياضيات المرحلة الابتدائية (نموذج 6 أسئلة جاهزة للتعديل)</option>
+                        <option value="math_primary">📐 رياضيات المرحلة الابتدائية (شامل: عمليات عمودية + كسور متعددة + زوايا + قسمة طويلة...)</option>
+                        <option value="english_primary5">🇬🇧 إنكليزي الخامس الابتدائي (شامل: قطعة Yes/No + اختيارات + مطابقة + أعلام دول + صندوق كلمات + تنقيط)</option>
                         <option value="english">🇬🇧 اللغة الإنكليزية (Q1–Q5 متوسط / إعدادي — يقلب الورقة تلقائياً)</option>
                         <option value="arabic">📖 اللغة العربية (قواعد، أدب ونصوص، إنشاء)</option>
                         <option value="science">🔬 المواد العلمية (علوم / فيزياء / كيمياء / أحياء)</option>
@@ -1372,6 +1532,101 @@
                 ]
             },
 
+            prim_multi_fracs: {
+                category: 'ابتدائية',
+                title: 'عمليات على عدة كسور (2 إلى 8 كسور معاً: + / − / × / ÷)',
+                badge: 'ابتدائية',
+                defaults: {
+                    fracs: [
+                        { num: '1', den: '2', op: '+' },
+                        { num: '2', den: '3', op: '×' },
+                        { num: '4', den: '5', op: '÷' },
+                        { num: '5', den: '6', op: '' }
+                    ]
+                },
+                fields: [
+                    { key: 'fracs', label: 'الكسور والعمليات بينها (يمكنك إضافة أكثر من 4 كسور بضغطة زر)', type: 'frac_list', full: true }
+                ]
+            },
+            prim_angles: {
+                category: 'ابتدائية',
+                title: 'تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)',
+                badge: 'ابتدائية',
+                defaults: { a1: 'right', a2: 'acute', a3: 'obtuse', a4: 'straight', showLines: 'yes' },
+                fields: [
+                    { key: 'a1', label: 'الزاوية (١)', type: 'select', options: [
+                        { v: 'right', t: 'قائمة (٩٠°)' }, { v: 'acute', t: 'حادة' }, { v: 'obtuse', t: 'منفرجة' }, { v: 'straight', t: 'مستقيمة (١٨٠°)' }, { v: 'none', t: 'إخفاء' }
+                    ]},
+                    { key: 'a2', label: 'الزاوية (٢)', type: 'select', options: [
+                        { v: 'acute', t: 'حادة' }, { v: 'right', t: 'قائمة (٩٠°)' }, { v: 'obtuse', t: 'منفرجة' }, { v: 'straight', t: 'مستقيمة (١٨٠°)' }, { v: 'none', t: 'إخفاء' }
+                    ]},
+                    { key: 'a3', label: 'الزاوية (٣)', type: 'select', options: [
+                        { v: 'obtuse', t: 'منفرجة' }, { v: 'right', t: 'قائمة (٩٠°)' }, { v: 'acute', t: 'حادة' }, { v: 'straight', t: 'مستقيمة (١٨٠°)' }, { v: 'none', t: 'إخفاء' }
+                    ]},
+                    { key: 'a4', label: 'الزاوية (٤)', type: 'select', options: [
+                        { v: 'straight', t: 'مستقيمة (١٨٠°)' }, { v: 'right', t: 'قائمة (٩٠°)' }, { v: 'acute', t: 'حادة' }, { v: 'obtuse', t: 'منفرجة' }, { v: 'none', t: 'إخفاء' }
+                    ]},
+                    { key: 'showLines', label: 'خطوط الإجابة أسفل كل زاوية', type: 'select', full: true, options: [
+                        { v: 'yes', t: 'إظهار خط إجابة تحت كل زاوية' }, { v: 'no', t: 'بدون خطوط إجابة' }
+                    ]}
+                ]
+            },
+            prim_long_div: {
+                category: 'ابتدائية',
+                title: 'القسمة الطويلة (الخطوة العراقية — 1 إلى 3 بصف واحد)',
+                badge: 'ابتدائية',
+                defaults: { d1: '125', v1: '5', d2: '612', v2: '3', d3: '9000', v3: '9' },
+                fields: [
+                    { key: 'd1', label: 'القسمة 1 — المقسوم (العدد الكبير)', placeholder: '125', dir: 'ltr' },
+                    { key: 'v1', label: 'القسمة 1 — المقسوم عليه', placeholder: '5', dir: 'ltr' },
+                    { key: 'd2', label: 'القسمة 2 — المقسوم (اختياري)', placeholder: '612', dir: 'ltr' },
+                    { key: 'v2', label: 'القسمة 2 — المقسوم عليه (اختياري)', placeholder: '3', dir: 'ltr' },
+                    { key: 'd3', label: 'القسمة 3 — المقسوم (اختياري)', placeholder: '9000', dir: 'ltr' },
+                    { key: 'v3', label: 'القسمة 3 — المقسوم عليه (اختياري)', placeholder: '9', dir: 'ltr' }
+                ]
+            },
+
+            // 1.3 قوالب اللغة الإنكليزية (ابتدائي / متوسط)
+            en_flags_missing: {
+                category: 'إنكليزي',
+                title: 'أعلام الدول العربية والعالمية + الحروف الناقصة (بميزانية دقيقة)',
+                badge: 'إنكليزي',
+                defaults: {
+                    items: [
+                        { flag: 'iraq', word: 'Ir_q' },
+                        { flag: 'turkey', word: 'T_rk_y' },
+                        { flag: 'japan', word: 'J_p_n' },
+                        { flag: 'egypt', word: '_gypt' },
+                        { flag: 'england', word: 'Engl_nd' }
+                    ]
+                },
+                fields: [
+                    { key: 'items', label: 'اختر الأعلام وعدّل الحروف الناقصة (العلم يظهر فوق والكلمة تحته بالضبط)', type: 'flag_list', full: true }
+                ]
+            },
+            en_match_table: {
+                category: 'إنكليزي',
+                title: 'جدول المطابقة (List A / List B)',
+                badge: 'إنكليزي',
+                defaults: {
+                    listA: "Where are elephants from?\nAre kangaroos from Australia?\nIs the London Eye a bridge?\nWhere are you from?\nWhat's your name?\nWhat colour is the Iraqi flag?",
+                    listB: "My name is Zaid.\nIt's black, white, red and green.\nI'm from Iraq.\nThailand.\nYes, they are.\nNo, it isn't."
+                },
+                fields: [
+                    { key: 'listA', label: 'List A (كل سؤال بسطر — يُرقّم تلقائياً 1, 2, 3...)', type: 'textarea', placeholder: 'Where are you from?', dir: 'ltr' },
+                    { key: 'listB', label: 'List B (كل إجابة بسطر — تُحرف تلقائياً a, b, c...)', type: 'textarea', placeholder: "I'm from Iraq.", dir: 'ltr' }
+                ]
+            },
+            en_word_box: {
+                category: 'إنكليزي',
+                title: 'صندوق الكلمات المساعدة (Word Box)',
+                badge: 'إنكليزي',
+                defaults: { words: 'Cedar tree , grey wolf , Pad Thai , internet , Kebab , Sari' },
+                fields: [
+                    { key: 'words', label: 'الكلمات داخل الصندوق (افصل بينها بفاصلة ,)', placeholder: 'Cedar tree , grey wolf , Pad Thai , internet', dir: 'ltr', full: true }
+                ]
+            },
+
             // 1.5 المصفوفات (9 أنواع بالعربي للمرحلة الإعدادية)
             mat_row: {
                 category: 'مصفوفات',
@@ -1637,7 +1892,7 @@
                 .map(b => ({
                     id: b.id || uid('blk'),
                     type: b.type,
-                    data: { ...TEMPLATE_DEFS[b.type].defaults, ...(b.data || {}) }
+                    data: { ...JSON.parse(JSON.stringify(TEMPLATE_DEFS[b.type].defaults)), ...(b.data || {}) }
                 }));
         }
 
@@ -2075,6 +2330,234 @@
             return escapeHtml(op || '+');
         }
 
+        // =========================================================
+        // رسوم الزوايا الهندسية (SVG) لرياضيات المرحلة الابتدائية
+        // =========================================================
+        function renderPrimaryAngleSvg(kind) {
+            const arrowDef = `<defs><marker id="angArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 8 5 L 1 8 z" fill="#000"/></marker></defs>`;
+            if (kind === 'right') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" width="112" height="72" viewBox="0 0 112 72">
+                    ${arrowDef}
+                    <line x1="94" y1="60" x2="14" y2="60" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <line x1="94" y1="60" x2="94" y2="10" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <rect x="81" y="47" width="13" height="13" fill="none" stroke="#000" stroke-width="1.6"/>
+                    <circle cx="94" cy="60" r="2.2" fill="#000"/>
+                </svg>`;
+            }
+            if (kind === 'acute') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" width="112" height="72" viewBox="0 0 112 72">
+                    ${arrowDef}
+                    <line x1="94" y1="60" x2="14" y2="60" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <line x1="94" y1="60" x2="26" y2="14" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <path d="M 74 60 A 20 20 0 0 1 77.5 48.8" fill="none" stroke="#000" stroke-width="1.5"/>
+                    <circle cx="94" cy="60" r="2.2" fill="#000"/>
+                </svg>`;
+            }
+            if (kind === 'obtuse') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" width="112" height="72" viewBox="0 0 112 72">
+                    ${arrowDef}
+                    <line x1="60" y1="60" x2="10" y2="60" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <line x1="60" y1="60" x2="100" y2="18" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <path d="M 42 60 A 18 18 0 0 1 72.5 47" fill="none" stroke="#000" stroke-width="1.5"/>
+                    <circle cx="60" cy="60" r="2.2" fill="#000"/>
+                </svg>`;
+            }
+            if (kind === 'straight') {
+                return `<svg xmlns="http://www.w3.org/2000/svg" width="112" height="72" viewBox="0 0 112 72">
+                    ${arrowDef}
+                    <line x1="56" y1="54" x2="10" y2="54" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <line x1="56" y1="54" x2="102" y2="54" stroke="#000" stroke-width="2" marker-end="url(#angArr)"/>
+                    <path d="M 41 54 A 15 15 0 0 1 71 54" fill="none" stroke="#000" stroke-width="1.5"/>
+                    <circle cx="56" cy="54" r="2.8" fill="#000"/>
+                </svg>`;
+            }
+            return '';
+        }
+
+        // =========================================================
+        // مكتبة أعلام الدول العربية والعالمية (SVG نقية تعمل أوفلاين 100%)
+        // =========================================================
+        const COUNTRY_FLAGS = [
+            { id: 'iraq', label: 'العراق (Iraq)', defWord: 'Ir_q' },
+            { id: 'egypt', label: 'مصر (Egypt)', defWord: '_gypt' },
+            { id: 'oman', label: 'عُمان (Oman)', defWord: 'Om_n' },
+            { id: 'lebanon', label: 'لبنان (Lebanon)', defWord: 'L_ban_n' },
+            { id: 'jordan', label: 'الأردن (Jordan)', defWord: 'J_rd_n' },
+            { id: 'saudi', label: 'السعودية (Saudi Arabia)', defWord: 'S_udi' },
+            { id: 'uae', label: 'الإمارات (UAE)', defWord: 'U_E' },
+            { id: 'kuwait', label: 'الكويت (Kuwait)', defWord: 'K_w_it' },
+            { id: 'syria', label: 'سوريا (Syria)', defWord: 'S_ria' },
+            { id: 'palestine', label: 'فلسطين (Palestine)', defWord: 'Pal_st_ne' },
+            { id: 'turkey', label: 'تركيا (Turkey)', defWord: 'T_rk_y' },
+            { id: 'japan', label: 'اليابان (Japan)', defWord: 'J_p_n' },
+            { id: 'england', label: 'إنكلترا / بريطانيا (England)', defWord: 'Engl_nd' },
+            { id: 'france', label: 'فرنسا (France)', defWord: 'Fr_nce' },
+            { id: 'italy', label: 'إيطاليا (Italy)', defWord: 'It_ly' },
+            { id: 'thailand', label: 'تايلند (Thailand)', defWord: 'Th_il_nd' },
+            { id: 'china', label: 'الصين (China)', defWord: 'Ch_n_' },
+            { id: 'india', label: 'الهند (India)', defWord: 'Ind_a' },
+            { id: 'australia', label: 'أستراليا (Australia)', defWord: 'Austr_lia' },
+            { id: 'usa', label: 'أمريكا (USA)', defWord: 'U_A' },
+            { id: 'germany', label: 'ألمانيا (Germany)', defWord: 'G_rm_ny' },
+            { id: 'spain', label: 'إسبانيا (Spain)', defWord: 'Sp_in' },
+            { id: 'brazil', label: 'البرازيل (Brazil)', defWord: 'Br_z_l' }
+        ];
+
+        function renderCountryFlagSvg(flagId) {
+            let inner = '';
+            switch (flagId) {
+                case 'iraq':
+                    inner = `<rect width="90" height="20" fill="#ce1126"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#111111"/><text x="45" y="34" font-size="11" font-weight="800" fill="#007a3d" text-anchor="middle" font-family="Cairo, Tajawal, Arial">الله أكبر</text>`;
+                    break;
+                case 'egypt':
+                    inner = `<rect width="90" height="20" fill="#ce1126"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#111111"/><path d="M45 23 L48 27 L47 36 L45 38 L43 36 L42 27 Z M40 27 L50 27 L49 33 L41 33 Z" fill="#c09300"/>`;
+                    break;
+                case 'oman':
+                    inner = `<rect width="90" height="20" fill="#ffffff"/><rect y="20" width="90" height="20" fill="#db161b"/><rect y="40" width="90" height="20" fill="#008000"/><rect width="26" height="60" fill="#db161b"/><path d="M8 10 L18 20 M18 10 L8 20 M13 8 L13 21" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>`;
+                    break;
+                case 'lebanon':
+                    inner = `<rect width="90" height="15" fill="#ed1c24"/><rect y="15" width="90" height="30" fill="#ffffff"/><rect y="45" width="90" height="15" fill="#ed1c24"/><polygon points="45,18 35,34 41,34 37,40 53,40 49,34 55,34" fill="#00a651"/><rect x="43.5" y="39" width="3" height="4" fill="#00a651"/>`;
+                    break;
+                case 'jordan':
+                    inner = `<rect width="90" height="20" fill="#111111"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#007a3d"/><polygon points="0,0 42,30 0,60" fill="#ce1126"/><polygon points="14,25 15.5,28.5 19,28.5 16.2,30.7 17.2,34 14,32 10.8,34 11.8,30.7 9,28.5 12.5,28.5" fill="#ffffff"/>`;
+                    break;
+                case 'palestine':
+                    inner = `<rect width="90" height="20" fill="#111111"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#007a3d"/><polygon points="0,0 38,30 0,60" fill="#ce1126"/>`;
+                    break;
+                case 'saudi':
+                    inner = `<rect width="90" height="60" fill="#006c35"/><line x1="22" y1="42" x2="68" y2="42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><text x="45" y="31" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Cairo, Arial">لا إله إلا الله</text>`;
+                    break;
+                case 'uae':
+                    inner = `<rect width="90" height="20" fill="#00732f"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#111111"/><rect width="24" height="60" fill="#ff0000"/>`;
+                    break;
+                case 'kuwait':
+                    inner = `<rect width="90" height="20" fill="#007a3d"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#ce1126"/><polygon points="0,0 24,20 24,40 0,60" fill="#111111"/>`;
+                    break;
+                case 'syria':
+                    inner = `<rect width="90" height="20" fill="#ce1126"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#111111"/><polygon points="32,25 33.5,29 37.5,29 34.3,31.3 35.5,35 32,32.7 28.5,35 29.7,31.3 26.5,29 30.5,29" fill="#007a3d"/><polygon points="58,25 59.5,29 63.5,29 60.3,31.3 61.5,35 58,32.7 54.5,35 55.7,31.3 52.5,29 56.5,29" fill="#007a3d"/>`;
+                    break;
+                case 'turkey':
+                    inner = `<rect width="90" height="60" fill="#e30a17"/><circle cx="36" cy="30" r="14" fill="#ffffff"/><circle cx="40" cy="30" r="11.2" fill="#e30a17"/><polygon points="56,23 58,28 63,28 59,31 60.5,36 56,33 51.5,36 53,31 49,28 54,28" fill="#ffffff"/>`;
+                    break;
+                case 'japan':
+                    inner = `<rect width="90" height="60" fill="#ffffff"/><circle cx="45" cy="30" r="16" fill="#bc002d"/>`;
+                    break;
+                case 'england':
+                    inner = `<rect width="90" height="60" fill="#012169"/><path d="M0,0 L90,60 M90,0 L0,60" stroke="#ffffff" stroke-width="11"/><path d="M0,0 L90,60 M90,0 L0,60" stroke="#c8102e" stroke-width="5"/><path d="M45,0 L45,60 M0,30 L90,30" stroke="#ffffff" stroke-width="15"/><path d="M45,0 L45,60 M0,30 L90,30" stroke="#c8102e" stroke-width="9"/>`;
+                    break;
+                case 'france':
+                    inner = `<rect width="30" height="60" fill="#002395"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#ed2939"/>`;
+                    break;
+                case 'italy':
+                    inner = `<rect width="30" height="60" fill="#009246"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#ce2b37"/>`;
+                    break;
+                case 'thailand':
+                    inner = `<rect width="90" height="10" fill="#a51931"/><rect y="10" width="90" height="10" fill="#ffffff"/><rect y="20" width="90" height="20" fill="#2d2a4a"/><rect y="40" width="90" height="10" fill="#ffffff"/><rect y="50" width="90" height="10" fill="#a51931"/>`;
+                    break;
+                case 'china':
+                    inner = `<rect width="90" height="60" fill="#de2910"/><polygon points="18,10 20.5,17 28,17 22,21.5 24,28.5 18,24 12,28.5 14,21.5 8,17 15.5,17" fill="#ffde00"/><circle cx="34" cy="10" r="2.2" fill="#ffde00"/><circle cx="38" cy="16" r="2.2" fill="#ffde00"/><circle cx="38" cy="24" r="2.2" fill="#ffde00"/><circle cx="34" cy="30" r="2.2" fill="#ffde00"/>`;
+                    break;
+                case 'india':
+                    inner = `<rect width="90" height="20" fill="#ff9933"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#138808"/><circle cx="45" cy="30" r="7.5" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="45" cy="30" r="2" fill="#000080"/>`;
+                    break;
+                case 'australia':
+                    inner = `<rect width="90" height="60" fill="#00008b"/><rect width="42" height="28" fill="#012169"/><path d="M0,0 L42,28 M42,0 L0,28" stroke="#ffffff" stroke-width="5"/><path d="M0,0 L42,28 M42,0 L0,28" stroke="#c8102e" stroke-width="2"/><path d="M21,0 L21,28 M0,14 L42,14" stroke="#ffffff" stroke-width="7"/><path d="M21,0 L21,28 M0,14 L42,14" stroke="#c8102e" stroke-width="4"/><circle cx="21" cy="44" r="4.5" fill="#ffffff"/><circle cx="68" cy="18" r="2.6" fill="#ffffff"/><circle cx="76" cy="28" r="2.6" fill="#ffffff"/><circle cx="62" cy="32" r="2.6" fill="#ffffff"/><circle cx="70" cy="45" r="3" fill="#ffffff"/>`;
+                    break;
+                case 'usa':
+                    inner = `<rect width="90" height="60" fill="#ffffff"/>` +
+                        [0,9.2,18.4,27.6,36.8,46,55.2].map(y => `<rect y="${y}" width="90" height="4.8" fill="#b22234"/>`).join('') +
+                        `<rect width="40" height="32" fill="#3c3b6e"/><circle cx="10" cy="8" r="2" fill="#fff"/><circle cx="20" cy="8" r="2" fill="#fff"/><circle cx="30" cy="8" r="2" fill="#fff"/><circle cx="15" cy="16" r="2" fill="#fff"/><circle cx="25" cy="16" r="2" fill="#fff"/><circle cx="10" cy="24" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/><circle cx="30" cy="24" r="2" fill="#fff"/>`;
+                    break;
+                case 'germany':
+                    inner = `<rect width="90" height="20" fill="#111111"/><rect y="20" width="90" height="20" fill="#dd0000"/><rect y="40" width="90" height="20" fill="#ffce00"/>`;
+                    break;
+                case 'spain':
+                    inner = `<rect width="90" height="15" fill="#aa151b"/><rect y="15" width="90" height="30" fill="#f1bf00"/><rect y="45" width="90" height="15" fill="#aa151b"/><rect x="20" y="22" width="12" height="16" rx="2" fill="#aa151b" stroke="#78350f" stroke-width="1"/>`;
+                    break;
+                case 'brazil':
+                    inner = `<rect width="90" height="60" fill="#009c3b"/><polygon points="45,7 80,30 45,53 10,30" fill="#ffdf00"/><circle cx="45" cy="30" r="12" fill="#002776"/><path d="M34 28 Q45 25 56 32" stroke="#ffffff" stroke-width="2.2" fill="none"/>`;
+                    break;
+                default:
+                    inner = `<rect width="90" height="60" fill="#e2e8f0"/><text x="45" y="34" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Flag</text>`;
+            }
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60" preserveAspectRatio="none">${inner}</svg>`;
+        }
+
+        // إدارة قائمة الكسور المتعددة (2 إلى 8 كسور) داخل المحرر
+        function updateFracItem(qId, brId, blkId, fIdx, prop, val) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk || !Array.isArray(blk.data.fracs) || !blk.data.fracs[fIdx]) return;
+            blk.data.fracs[fIdx][prop] = val;
+            saveState();
+            renderSheet();
+        }
+        function addFracItem(qId, brId, blkId) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk) return;
+            if (!Array.isArray(blk.data.fracs)) blk.data.fracs = [];
+            if (blk.data.fracs.length >= 8) { showToast('الحد الأقصى 8 كسور في السطر الواحد.', 'info', 2500); return; }
+            if (blk.data.fracs.length > 0 && !blk.data.fracs[blk.data.fracs.length - 1].op) {
+                blk.data.fracs[blk.data.fracs.length - 1].op = '+';
+            }
+            blk.data.fracs.push({ num: '1', den: '2', op: '' });
+            saveState();
+            renderEditor();
+            renderSheet();
+        }
+        function removeFracItem(qId, brId, blkId, fIdx) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk || !Array.isArray(blk.data.fracs) || blk.data.fracs.length <= 2) return;
+            blk.data.fracs.splice(fIdx, 1);
+            saveState();
+            renderEditor();
+            renderSheet();
+        }
+
+        // إدارة قائمة أعلام الدول والحروف الناقصة داخل المحرر
+        function updateFlagItem(qId, brId, blkId, idx, prop, val) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk || !Array.isArray(blk.data.items) || !blk.data.items[idx]) return;
+            blk.data.items[idx][prop] = val;
+            if (prop === 'flag') {
+                const found = COUNTRY_FLAGS.find(c => c.id === val);
+                if (found) {
+                    blk.data.items[idx].word = found.defWord;
+                    saveState();
+                    renderEditor();
+                    renderSheet();
+                    return;
+                }
+            }
+            saveState();
+            renderSheet();
+        }
+        function addFlagItem(qId, brId, blkId) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk) return;
+            if (!Array.isArray(blk.data.items)) blk.data.items = [];
+            if (blk.data.items.length >= 10) { showToast('الحد الأقصى 10 أعلام في السؤال الواحد.', 'info', 2500); return; }
+            const used = new Set(blk.data.items.map(x => x.flag));
+            const nextCountry = COUNTRY_FLAGS.find(c => !used.has(c.id)) || COUNTRY_FLAGS[0];
+            blk.data.items.push({ flag: nextCountry.id, word: nextCountry.defWord });
+            saveState();
+            renderEditor();
+            renderSheet();
+        }
+        function removeFlagItem(qId, brId, blkId, idx) {
+            const target = getTarget(qId, brId);
+            const blk = target && (target.blocks || []).find(b => b.id === blkId);
+            if (!blk || !Array.isArray(blk.data.items) || blk.data.items.length <= 1) return;
+            blk.data.items.splice(idx, 1);
+            saveState();
+            renderEditor();
+            renderSheet();
+        }
+
         function renderTemplateBlockOnSheet(block, blockIndex, totalChemEqs, pointFontPx) {
             const d = block.data || {};
             const t = block.type;
@@ -2093,22 +2576,115 @@
                 }
                 if (ops.length === 0) return '';
                 const numbered = ops.length > 1;
-                const cardsHtml = ops.map((item, idx) => `
-                    <div class="prim-vop-card">
-                        ${numbered ? `<span class="font-extrabold">${pFmt(idx + 1)}-</span>` : ''}
-                        <div class="prim-vop-stack">
-                            <div class="prim-vop-row">
-                                <span>${escapeHtml(pFmt(item.top))}</span>
-                                <span style="visibility:hidden; width:14px;">${escapeHtml(item.op)}</span>
-                            </div>
-                            <div class="prim-vop-row">
-                                <span class="prim-vop-bot">${escapeHtml(pFmt(item.bot))}</span>
-                                <span style="width:14px; text-align:center;">${escapeHtml(item.op)}</span>
-                            </div>
+                const cardsHtml = ops.map((item, idx) => {
+                    const topChars = Array.from(pFmt(item.top).replace(/\s+/g, ''));
+                    const botChars = Array.from(pFmt(item.bot).replace(/\s+/g, ''));
+                    const maxLen = Math.max(1, topChars.length, botChars.length);
+                    while (topChars.length < maxLen) topChars.unshift('');
+                    while (botChars.length < maxLen) botChars.unshift('');
+
+                    const row1 = topChars.map(ch => `<td>${escapeHtml(ch)}</td>`).join('') + `<td class="prim-vop-op"></td>`;
+                    const row2 = botChars.map(ch => `<td class="prim-vop-line">${escapeHtml(ch)}</td>`).join('') + `<td class="prim-vop-op">${escapeHtml(item.op)}</td>`;
+
+                    return `
+                        <div class="prim-vop-card">
+                            ${numbered ? `<span class="font-extrabold pt-0.5">${pFmt(idx + 1)}-</span>` : ''}
+                            <table class="prim-vop-table">
+                                <tbody>
+                                    <tr>${row1}</tr>
+                                    <tr>${row2}</tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }).join('');
+                return `<div class="my-2.5 flex flex-wrap items-start justify-around gap-6 px-4" dir="rtl" style="font-size: ${pointFontPx}px;">${cardsHtml}</div>`;
+            }
+
+            if (t === 'prim_multi_fracs') {
+                const fracs = Array.isArray(d.fracs) ? d.fracs.filter(f => (f.num || '').trim() || (f.den || '').trim()) : [];
+                if (fracs.length === 0) return '';
+                const partsHtml = fracs.map((f, idx) => {
+                    const num = escapeHtml(pFmt((f.num || '').trim() || '١'));
+                    const den = escapeHtml(pFmt((f.den || '').trim() || '٢'));
+                    const opHtml = (idx < fracs.length - 1)
+                        ? `<span class="mx-1 font-extrabold">${escapeHtml(f.op || '+')}</span>`
+                        : '';
+                    return `<span class="ar-frac"><span class="ar-frac-num">${num}</span><span class="ar-frac-den">${den}</span></span>${opHtml}`;
+                }).join('');
+                return `<div class="my-2.5 text-center" dir="rtl" style="font-size: ${pointFontPx}px;"><span class="ar-math-wrap flex-wrap" style="gap:6px;">${partsHtml}</span></div>`;
+            }
+
+            if (t === 'prim_angles') {
+                const slots = [d.a1, d.a2, d.a3, d.a4].filter(v => v && v !== 'none');
+                if (slots.length === 0) return '';
+                const showLines = d.showLines !== 'no';
+                const cardsHtml = slots.map((kind, idx) => `
+                    <div class="prim-angle-card">
+                        <div class="prim-angle-head">
+                            <span class="prim-angle-num">${pFmt(idx + 1)}</span>
+                            ${renderPrimaryAngleSvg(kind)}
+                        </div>
+                        ${showLines ? `<div class="prim-angle-line"></div>` : ''}
+                    </div>
+                `).join('');
+                return `<div class="prim-angles-grid" style="grid-template-columns: repeat(${slots.length}, minmax(0, 1fr)); font-size: ${pointFontPx}px;">${cardsHtml}</div>`;
+            }
+
+            if (t === 'prim_long_div') {
+                const divs = [];
+                for (let k = 1; k <= 3; k++) {
+                    const dv = (d['d' + k] || '').trim();
+                    const vs = (d['v' + k] || '').trim();
+                    if (dv || vs) divs.push({ dv, vs });
+                }
+                if (divs.length === 0) return '';
+                const numbered = divs.length > 1;
+                const cardsHtml = divs.map((item, idx) => `
+                    <div class="prim-ldiv-card">
+                        ${numbered ? `<span class="font-extrabold mt-4">${pFmt(idx + 1)}-</span>` : ''}
+                        <div class="prim-ldiv-box">
+                            <div class="prim-ldiv-dividend">${escapeHtml(pFmt(item.dv))}</div>
+                            <div class="prim-ldiv-divisor">${escapeHtml(pFmt(item.vs))}</div>
                         </div>
                     </div>
                 `).join('');
                 return `<div class="my-2.5 flex flex-wrap items-start justify-around gap-6 px-4" dir="rtl" style="font-size: ${pointFontPx}px;">${cardsHtml}</div>`;
+            }
+
+            if (t === 'en_flags_missing') {
+                const items = Array.isArray(d.items) ? d.items.filter(x => x && (x.flag || (x.word || '').trim())) : [];
+                if (items.length === 0) return '';
+                const cols = Math.min(items.length, items.length === 6 ? 6 : 5);
+                const cardsHtml = items.map((it, idx) => `
+                    <div class="en-flag-card">
+                        <div class="en-flag-frame">${renderCountryFlagSvg(it.flag || 'iraq')}</div>
+                        <div class="en-flag-word">${idx + 1}. ${escapeHtml((it.word || '').trim())}</div>
+                    </div>
+                `).join('');
+                return `<div class="en-flags-grid" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr)); font-size: ${Math.max(13, pointFontPx - 1)}px;">${cardsHtml}</div>`;
+            }
+
+            if (t === 'en_match_table') {
+                const aLines = (d.listA || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                const bLines = (d.listB || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                const aHtml = aLines.map((ln, i) => `<div class="en-match-item">${i + 1}. ${escapeHtml(ln.replace(/^\d+[\.\-\)]\s*/, ''))}</div>`).join('');
+                const bHtml = bLines.map((ln, i) => `<div class="en-match-item">${String.fromCharCode(97 + i)}. ${escapeHtml(ln.replace(/^[a-zA-Z][\.\-\)]\s*/, ''))}</div>`).join('');
+                return `
+                    <table class="en-match-table" style="font-size: ${Math.max(13, pointFontPx - 1)}px;">
+                        <thead>
+                            <tr><th>List A</th><th>List B</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>${aHtml}</td><td>${bHtml}</td></tr>
+                        </tbody>
+                    </table>`;
+            }
+
+            if (t === 'en_word_box') {
+                const words = (d.words || '').split(/[,،]/).map(w => w.trim()).filter(Boolean);
+                if (words.length === 0) return '';
+                return `<div class="en-word-box" style="font-size: ${Math.max(13, pointFontPx - 1)}px;">${words.map(w => `<span>${escapeHtml(w)}</span>`).join('')}</div>`;
             }
 
             if (t === 'prim_open_sentence') {
@@ -2530,7 +3106,7 @@
             target.blocks.push({
                 id: uid('blk'),
                 type: templateType,
-                data: { ...TEMPLATE_DEFS[templateType].defaults }
+                data: JSON.parse(JSON.stringify(TEMPLATE_DEFS[templateType].defaults))
             });
             saveState();
             renderEditor();
@@ -2817,6 +3393,7 @@
                         const badgeColors = {
                             'رياضيات': 'bg-indigo-100 text-indigo-800',
                             'ابتدائية': 'bg-teal-100 text-teal-900',
+                            'إنكليزي': 'bg-sky-100 text-sky-900',
                             'مصفوفات': 'bg-purple-100 text-purple-800',
                             'كيمياء': 'bg-emerald-100 text-emerald-800',
                             'فيزياء': 'bg-amber-100 text-amber-900'
@@ -2825,6 +3402,72 @@
                         const fieldsHtml = def.fields.map(f => {
                             const val = blk.data[f.key] !== undefined ? blk.data[f.key] : '';
                             const colSpan = f.full ? 'sm:col-span-2' : '';
+                            if (f.type === 'frac_list') {
+                                const fracs = Array.isArray(val) ? val : [];
+                                return `
+                                    <div class="${colSpan} space-y-2">
+                                        <label class="block text-[11px] font-bold text-slate-600">${f.label}</label>
+                                        <div class="space-y-1.5">
+                                            ${fracs.map((fr, fIdx) => `
+                                                <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-lg border border-slate-200">
+                                                    <span class="text-[11px] font-extrabold text-teal-800 px-1">كسر ${fIdx + 1}:</span>
+                                                    <input type="text" dir="ltr" value="${escapeHtml(fr.num || '')}" placeholder="بسط"
+                                                        oninput="updateFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx}, 'num', this.value)"
+                                                        class="w-14 text-center rounded-md border border-slate-300 px-1.5 py-1 text-xs font-bold" />
+                                                    <span class="font-extrabold text-slate-500">/</span>
+                                                    <input type="text" dir="ltr" value="${escapeHtml(fr.den || '')}" placeholder="مقام"
+                                                        oninput="updateFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx}, 'den', this.value)"
+                                                        class="w-14 text-center rounded-md border border-slate-300 px-1.5 py-1 text-xs font-bold" />
+                                                    ${fIdx < fracs.length - 1 ? `
+                                                        <select onchange="updateFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx}, 'op', this.value)"
+                                                            class="rounded-md border border-teal-300 bg-teal-50 px-2 py-1 text-xs font-extrabold text-teal-900">
+                                                            ${['+', '−', '×', '÷', '='].map(opSym => `<option value="${opSym}" ${(fr.op || '+') === opSym ? 'selected' : ''}>${opSym}</option>`).join('')}
+                                                        </select>
+                                                    ` : `<span class="text-[10px] text-slate-400 font-bold">(آخر كسر)</span>`}
+                                                    ${fracs.length > 2 ? `
+                                                        <button type="button" onclick="removeFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx})"
+                                                            class="mr-auto text-rose-500 hover:bg-rose-50 px-1.5 py-0.5 rounded text-xs font-bold">✕</button>
+                                                    ` : ''}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                        <button type="button" onclick="addFracItem('${qId}', ${brArg}, '${blk.id}')"
+                                            class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+                                            + إضافة كسر آخر (حتى 8 كسور)
+                                        </button>
+                                    </div>
+                                `;
+                            }
+                            if (f.type === 'flag_list') {
+                                const items = Array.isArray(val) ? val : [];
+                                return `
+                                    <div class="${colSpan} space-y-2">
+                                        <label class="block text-[11px] font-bold text-slate-600">${f.label}</label>
+                                        <div class="space-y-1.5">
+                                            ${items.map((it, idx) => `
+                                                <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-lg border border-slate-200">
+                                                    <span class="text-[11px] font-extrabold text-sky-900 w-5 text-center">${idx + 1}.</span>
+                                                    <select onchange="updateFlagItem('${qId}', ${brArg}, '${blk.id}', ${idx}, 'flag', this.value)"
+                                                        class="flex-1 min-w-[130px] rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-slate-800">
+                                                        ${COUNTRY_FLAGS.map(cf => `<option value="${cf.id}" ${it.flag === cf.id ? 'selected' : ''}>${escapeHtml(cf.label)}</option>`).join('')}
+                                                    </select>
+                                                    <input type="text" dir="ltr" value="${escapeHtml(it.word || '')}" placeholder="Ir_q"
+                                                        oninput="updateFlagItem('${qId}', ${brArg}, '${blk.id}', ${idx}, 'word', this.value)"
+                                                        class="w-28 text-center rounded-md border border-sky-300 bg-sky-50/40 px-2 py-1 text-xs font-extrabold text-slate-900" />
+                                                    ${items.length > 1 ? `
+                                                        <button type="button" onclick="removeFlagItem('${qId}', ${brArg}, '${blk.id}', ${idx})"
+                                                            class="text-rose-500 hover:bg-rose-50 px-1.5 py-0.5 rounded text-xs font-bold">✕</button>
+                                                    ` : ''}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                        <button type="button" onclick="addFlagItem('${qId}', ${brArg}, '${blk.id}')"
+                                            class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                                            + إضافة علم دولة آخر
+                                        </button>
+                                    </div>
+                                `;
+                            }
                             if (f.type === 'select') {
                                 return `
                                     <div class="${colSpan}">
@@ -3052,16 +3695,24 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
-                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (9 قوالب جاهزة)">
-                            <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — 1 إلى 3 بصف واحد)</option>
-                            <option value="prim_open_sentence">2. الجملة العددية المفتوحة (مربع فارغ □)</option>
-                            <option value="prim_compare">3. المقارنة بين عددين (دائرة ◯)</option>
-                            <option value="prim_pattern_table">4. إكمال النمط (جدول مربعات + وصف النمط)</option>
-                            <option value="prim_expanded_form">5. الصورة التحليلية للعدد (مربعات + □)</option>
-                            <option value="prim_place_value">6. القيمة المكانية واسم المرتبة (رقم تحته خط)</option>
-                            <option value="prim_round_digital">7. التقريب (≈ □) أو الصورة الرقمية (= □)</option>
-                            <option value="prim_pattern_rows">8. نمط الجمع / الطرح بالصفوف ([ ] + [ ] = [ ])</option>
-                            <option value="prim_order_nums">9. ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)</option>
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (12 قالباً جاهزاً)">
+                            <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — بميزانية مراتب دقيقة)</option>
+                            <option value="prim_multi_fracs">2. عمليات على عدة كسور (2 إلى 8 كسور معاً: + / − / × / ÷)</option>
+                            <option value="prim_angles">3. تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)</option>
+                            <option value="prim_long_div">4. القسمة الطويلة العراقية (1 إلى 3 بصف واحد)</option>
+                            <option value="prim_open_sentence">5. الجملة العددية المفتوحة (مربع فارغ □)</option>
+                            <option value="prim_compare">6. المقارنة بين عددين (دائرة ◯)</option>
+                            <option value="prim_pattern_table">7. إكمال النمط (جدول مربعات + وصف النمط)</option>
+                            <option value="prim_expanded_form">8. الصورة التحليلية للعدد (مربعات + □)</option>
+                            <option value="prim_place_value">9. القيمة المكانية واسم المرتبة (رقم تحته خط)</option>
+                            <option value="prim_round_digital">10. التقريب (≈ □) أو الصورة الرقمية (= □)</option>
+                            <option value="prim_pattern_rows">11. نمط الجمع / الطرح بالصفوف ([ ] + [ ] = [ ])</option>
+                            <option value="prim_order_nums">12. ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)</option>
+                        </optgroup>
+                        <optgroup label="🇬🇧 اللغة الإنكليزية (أعلام الدول / مطابقة / صندوق كلمات)">
+                            <option value="en_flags_missing">1. أعلام الدول العربية والعالمية + الحروف الناقصة</option>
+                            <option value="en_match_table">2. جدول المطابقة (List A / List B)</option>
+                            <option value="en_word_box">3. صندوق الكلمات المساعدة (Word Box)</option>
                         </optgroup>
                         <optgroup label="📐 الرياضيات (أول متوسط — سادس إعدادي)">
                             <option value="math_frac">كسر اعتيادي / معادلة كسرية</option>
@@ -3913,7 +4564,7 @@
             return { id: uid('pt'), text, options };
         }
         function mkBlk(type, data) {
-            return { id: uid('blk'), type, data: { ...TEMPLATE_DEFS[type].defaults, ...data } };
+            return { id: uid('blk'), type, data: { ...JSON.parse(JSON.stringify(TEMPLATE_DEFS[type].defaults)), ...(data || {}) } };
         }
         function mkQ(overrides) {
             return { ...createEmptyQuestion(), ...overrides };
@@ -3962,8 +4613,87 @@
                             ]
                         }),
                         mkQ({
-                            text: 'قرّب الأعداد الآتية إلى أقرب ألف:', instruction: 'الإجابة لاثنين فقط', marks: '20',
-                            blocks: [mkBlk('prim_round_digital', { sign: '≈', items: '6921\n35650\n840421' })]
+                            branches: [
+                                mkBr({ text: 'جد ناتج ما يأتي (عمليات على الكسور):', marks: '10', blocks: [mkBlk('prim_multi_fracs', {
+                                    fracs: [
+                                        { num: '1', den: '2', op: '+' },
+                                        { num: '2', den: '3', op: '×' },
+                                        { num: '4', den: '5', op: '÷' },
+                                        { num: '5', den: '6', op: '' }
+                                    ]
+                                })] }),
+                                mkBr({ text: 'صنّف كلاً من الزوايا الآتية إلى (قائمة، حادة، منفرجة، مستقيمة):', marks: '10', blocks: [mkBlk('prim_angles', {
+                                    a1: 'right', a2: 'acute', a3: 'obtuse', a4: 'straight', showLines: 'yes'
+                                })] })
+                            ]
+                        })
+                    ]
+                };
+            }
+
+            if (key === 'english_primary5') {
+                return {
+                    lang: 'en', subject: 'English', grade: 'Fifth Primary',
+                    note: 'In the name of Allah — Monthly Test in English (Unit One)',
+                    label: 'إنكليزي الخامس الابتدائي (6 أسئلة مع الأعلام والمطابقة)',
+                    questions: [
+                        mkQ({
+                            text: 'Read the passage then answer the questions by (Yes) or (No):\nItaly is in Europe. Pandas are from China. Tigers are the national animal of India. The strawberry tree is the national plant of Italy. Lotus flowers are the national plant of India. The national sport of China is table tennis. Cricket is the national sport of Australia. The kangaroo is the national animal of Australia.',
+                            instruction: 'Choose 5', marks: '10',
+                            points: [
+                                mkPt('Italy is in Asia.'),
+                                mkPt('Pandas are from India.'),
+                                mkPt('Tigers are the national animal of India.'),
+                                mkPt('Lotus flowers are the national plant of India.'),
+                                mkPt('The national sport of Italy is table tennis.'),
+                                mkPt('Cricket is the national sport of Australia.')
+                            ]
+                        }),
+                        mkQ({
+                            qType: 'mcq', mcqDisplay: 'inline',
+                            text: 'Choose the correct word between the brackets:', instruction: 'Choose 5', marks: '10',
+                            points: [
+                                mkPt('They ............. from Iraq.', ['are', 'is']),
+                                mkPt('............. is Iraq?', ['What', 'Where']),
+                                mkPt("They are from England. They're ............. .", ['English', 'England']),
+                                mkPt('I want to ............. English.', ['study', 'studying']),
+                                mkPt('Peter ............. from Japan.', ["aren't", "isn't"]),
+                                mkPt('Are they from France? No, they ............. .', ['are', "aren't"])
+                            ]
+                        }),
+                        mkQ({
+                            text: 'Match the questions in List A to their responses in List B:', instruction: 'Choose 5', marks: '10',
+                            blocks: [mkBlk('en_match_table', {})]
+                        }),
+                        mkQ({
+                            text: 'Write the missing letters:', marks: '10',
+                            blocks: [mkBlk('en_flags_missing', {
+                                items: [
+                                    { flag: 'iraq', word: 'Ir_q' },
+                                    { flag: 'turkey', word: 'T_rk_y' },
+                                    { flag: 'japan', word: 'J_p_n' },
+                                    { flag: 'egypt', word: '_gypt' },
+                                    { flag: 'england', word: 'Engl_nd' }
+                                ]
+                            })]
+                        }),
+                        mkQ({
+                            qType: 'blanks',
+                            text: 'Complete the following by using the suitable words from the box:', instruction: 'Choose 5', marks: '10',
+                            blocks: [mkBlk('en_word_box', { words: 'Cedar tree , grey wolf , Pad Thai , internet , Kebab , Sari' })],
+                            points: [
+                                mkPt('The national animal of Turkey is the ............. .'),
+                                mkPt('There is a lot of English on the ............. .'),
+                                mkPt('What is the national food of Turkey? ............. .'),
+                                mkPt('A ............. is a dress that many Indian women wear.'),
+                                mkPt('The ............. is the symbol of Lebanon.'),
+                                mkPt("Thailand's national food is ............. .")
+                            ]
+                        }),
+                        mkQ({
+                            text: 'Re-write the sentence using capital letters and punctuation marks:', marks: '10',
+                            pointsNumbering: 'none',
+                            points: [mkPt('is dima from iraq yes she is')]
                         })
                     ]
                 };
@@ -4225,6 +4955,11 @@
                 state.header.subject = sk.subject;
                 const subInp = document.querySelector('.header-input[data-header="subject"]');
                 if (subInp) subInp.value = sk.subject;
+            }
+            if (sk.grade) {
+                state.header.grade = sk.grade;
+                const grdInp = document.querySelector('.header-input[data-header="grade"]');
+                if (grdInp) grdInp.value = sk.grade;
             }
             if (sk.note && !state.header.note.trim()) {
                 state.header.note = sk.note;
@@ -4652,4 +5387,5 @@
   renderGrid();
 })();
 </script>
+<!-- Iraqi Exam Builder v6.1 -->
 </html>
