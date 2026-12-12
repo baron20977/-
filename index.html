@@ -588,7 +588,8 @@
         .prim-unit-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
         @media (max-width: 640px) { .prim-unit-grid { grid-template-columns: 1fr; } }
 
-        .prim-mixed-num { display: inline-flex; align-items: center; gap: 3px; direction: rtl; vertical-align: middle; }
+        .prim-mixed-num { display: inline-flex; align-items: center; gap: 3px; direction: ltr; vertical-align: middle; }
+        .inline-frac { font-size: 0.82em; line-height: 1.15; margin: 0 2px; }
         .prim-mixed-whole { font-weight: 800; }
         .prim-frac-compare-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 10px 28px; margin: 8px 0; direction: rtl; }
         .prim-frac-compare-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -2241,6 +2242,51 @@
                 .replace(/'/g, '&#039;');
         }
 
+
+        // عرض الكسور داخل نص المسألة نفسها بصورة مكدسة (بسط فوق مقام)
+        // مثال: ١٧ ١/٢ يظهر عدداً كسرياً داخل الجملة، والعدد الصحيح بجهة اليسار
+        function renderTextWithFractions(text) {
+            const raw = String(text || '');
+            if (isEnglish() || !raw.includes('/')) return escapeHtml(raw);
+            const fracHtml = (num, den) => `<span class="ar-frac inline-frac"><span class="ar-frac-num">${escapeHtml(num)}</span><span class="ar-frac-den">${escapeHtml(den)}</span></span>`;
+            const pattern = /(?<![0-9٠-٩\/])(?:([0-9٠-٩]+)\s+)?([0-9٠-٩]+)\s*\/\s*([0-9٠-٩]+)(?![0-9٠-٩]|\/[0-9٠-٩])/g;
+            let out = '';
+            let last = 0;
+            let m;
+            while ((m = pattern.exec(raw)) !== null) {
+                out += escapeHtml(raw.slice(last, m.index));
+                out += m[1]
+                    ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${escapeHtml(m[1])}</span>${fracHtml(m[2], m[3])}</span>`
+                    : fracHtml(m[2], m[3]);
+                last = m.index + m[0].length;
+            }
+            out += escapeHtml(raw.slice(last));
+            return out;
+        }
+
+        // استرجاع النص الأصلي عند التعديل المباشر على الورقة حتى لا تنكسر الكسور المكدسة
+        function inlineEditText(el) {
+            if (!el.querySelector || !el.querySelector('.ar-frac')) return el.innerText.replace(/\r/g, '');
+            const walk = (node) => {
+                if (node.nodeType === 3) return node.textContent;
+                if (node.nodeType !== 1) return '';
+                if (node.classList.contains('prim-mixed-num')) {
+                    const whole = node.querySelector('.prim-mixed-whole');
+                    const num = node.querySelector('.ar-frac-num');
+                    const den = node.querySelector('.ar-frac-den');
+                    return `${whole ? whole.textContent.trim() + ' ' : ''}${num ? num.textContent.trim() : ''}/${den ? den.textContent.trim() : ''}`;
+                }
+                if (node.classList.contains('ar-frac')) {
+                    const num = node.querySelector('.ar-frac-num');
+                    const den = node.querySelector('.ar-frac-den');
+                    return `${num ? num.textContent.trim() : ''}/${den ? den.textContent.trim() : ''}`;
+                }
+                if (node.tagName === 'BR') return '\n';
+                return Array.from(node.childNodes).map(walk).join('');
+            };
+            return Array.from(el.childNodes).map(walk).join('').replace(/\r/g, '');
+        }
+
         function fmtNum(val) {
             const s = String(val);
             if (!isEnglish() && state.settings.numerals === 'arabic') {
@@ -3073,19 +3119,19 @@
                 const digitRow = (num, withOp) => {
                     const chars = Array.from(pFmt(num.padStart(7, ' ')));
                     const cells = labels.map((_, i) => `<td>${escapeHtml(chars[6 - i] || '')}</td>`).join('');
-                    return `<tr>${cells}<td class="prim-place-op">${withOp ? escapeHtml(d.op || '+') : ''}</td></tr>`;
+                    return `<tr><td class="prim-place-op">${withOp ? escapeHtml(d.op || '+') : ''}</td>${cells}</tr>`;
                 };
                 return `
                     <div class="my-2 overflow-x-auto" dir="rtl" style="font-size: ${Math.max(13, pointFontPx - 1)}px;">
                         <table class="prim-place-table">
                             <thead>
-                                <tr><th colspan="3" class="prim-place-group">الوحدات</th><th colspan="3" class="prim-place-group">الألوف</th><th class="prim-place-group">الملايين</th><th></th></tr>
-                                <tr>${labels.map(x => `<th>${x}</th>`).join('')}<th></th></tr>
+                                <tr><th></th><th colspan="3" class="prim-place-group">الوحدات</th><th colspan="3" class="prim-place-group">الألوف</th><th class="prim-place-group">الملايين</th></tr>
+                                <tr><th></th>${labels.map(x => `<th>${x}</th>`).join('')}</tr>
                             </thead>
                             <tbody>
                                 ${digitRow(top, false)}
                                 ${digitRow(bot, true)}
-                                <tr>${labels.map(() => '<td></td>').join('')}<td class="prim-place-op">=</td></tr>
+                                <tr><td class="prim-place-op">=</td>${labels.map(() => '<td></td>').join('')}</tr>
                             </tbody>
                         </table>
                     </div>`;
@@ -4567,7 +4613,7 @@
                                 <div class="flex items-start justify-between gap-4" style="font-size: ${sz.title}px;">
                                     <div class="flex-1 font-bold leading-snug">
                                         <span>${branchPrefix}</span>
-                                        <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="text">${escapeHtml(br.text)}</span>
+                                        <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="text">${renderTextWithFractions(br.text)}</span>
                                         ${br.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="instruction">${escapeHtml(br.instruction.trim())}</span> )</span>` : ''}
                                     </div>
                                     ${brMarks ? `<div class="font-bold shrink-0 whitespace-nowrap inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="marks">${escapeHtml(brMarks)}</div>` : ''}
@@ -4591,7 +4637,7 @@
                             <div class="flex items-start justify-between gap-4" style="font-size: ${sz.title}px;">
                                 <div class="flex-1 font-bold leading-snug">
                                     <span>${qPrefix}${qNumStr} / </span>
-                                    <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="text">${escapeHtml(q.text)}</span>
+                                    <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="text">${renderTextWithFractions(q.text)}</span>
                                     ${q.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="instruction">${escapeHtml(q.instruction.trim())}</span> )</span>` : ''}
                                 </div>
                                 ${qMarks ? `<div class="font-bold shrink-0 whitespace-nowrap inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="marks">${escapeHtml(qMarks)}</div>` : ''}
@@ -5139,7 +5185,7 @@
                             mkBr({ text: 'اكتب عبارة جبرية تمثل (لاثنين فقط) مما يأتي:', marks: '10', points: [mkPt('١٢ مضروباً في ك'), mkPt('أقل من م بعشرين'), mkPt('(ص + ٢٤) مقسوماً على ١٤')] })
                         ] }),
                         mkQ({ branches: [
-                            mkBr({ text: 'وزع مزارع ١٧ ١/٢ لتر من الحليب على علب بالتساوي، فاحتوت كل منها على ١/٤ لتر. ما عدد هذه العلب؟', marks: '10', blocks: [mkBlk('prim_multi_fracs', { fracs: [{ whole: '17', num: '1', den: '2', op: '÷' }, { whole: '', num: '1', den: '4', op: '' }] })] }),
+                            mkBr({ text: 'وزع مزارع ١٧ ١/٢ لتر من الحليب على علب بالتساوي، فاحتوت كل منها على ١/٤ لتر. ما عدد هذه العلب؟', marks: '10' }),
                             mkBr({ text: 'حل المعادلات التالية باستعمال العلاقة بين الجمع والطرح:', marks: '10', points: [mkPt('٤٧ + ب = ١٥٦'), mkPt('٧٦ - ج = ٥٠')] })
                         ] }),
                         mkQ({ branches: [
@@ -5550,7 +5596,7 @@
         function applyInlineEdit(el, isBlur) {
             const kind = el.dataset.editKind;
             if (!kind) return;
-            const rawText = el.innerText.replace(/\r/g, '');
+            const rawText = inlineEditText(el);
 
             if (kind === 'header') {
                 const field = el.dataset.field;
