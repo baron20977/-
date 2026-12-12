@@ -5953,4 +5953,170 @@
 })();
 </script>
 <!-- Iraqi Exam Builder v6.1 -->
+<style id="redesign-experimental">
+/* ===== تصميم زجاجي حديث (Glassmorphism) =====
+   طبقة شكلية فقط فوق واجهة التحرير، لا تمس منطق التطبيق ولا ورقة الامتحان المطبوعة */
+:root{
+  --g-emerald:#0ea47a; --g-teal:#0b6e5d; --g-gold:#e6c878; --g-ink:#06302a;
+  --g-glass:rgba(255,255,255,.52); --g-glass-strong:rgba(255,255,255,.68);
+  --g-border:rgba(255,255,255,.65);
+}
+html{background:#0a2e2a}
+body{
+  font-family:'Cairo','Tajawal','Segoe UI',Tahoma,Arial,sans-serif !important;
+  background:
+    radial-gradient(720px 520px at 88% -8%, rgba(45,212,191,.85), transparent 62%),
+    radial-gradient(640px 480px at -12% 22%, rgba(56,189,248,.70), transparent 60%),
+    radial-gradient(760px 560px at 108% 88%, rgba(230,200,120,.75), transparent 60%),
+    radial-gradient(560px 440px at 18% 112%, rgba(167,139,250,.65), transparent 62%),
+    linear-gradient(150deg,#07332c 0%,#0b4a3e 38%,#0d3a52 72%,#1b2a5e 115%) !important;
+}
+::selection{background:rgba(230,200,120,.45)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.65);background-clip:padding-box}
+
+/* الشريط العلوي: زجاج غامق عائم */
+header{
+  background:linear-gradient(120deg,rgba(4,35,29,.62),rgba(7,51,44,.48) 55%,rgba(15,23,42,.55)) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%); backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:0 18px 44px rgba(2,20,17,.45), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+header button, header a{
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px rgba(2,20,17,.28) !important;
+  transition:transform .16s ease !important;
+}
+header button:hover, header a:hover{transform:translateY(-1.5px)}
+header button:active{transform:scale(.96)}
+header button[onclick="exportPDF()"]{
+  background:linear-gradient(135deg,rgba(255,236,190,.96),rgba(230,200,120,.92) 55%,rgba(201,162,75,.95)) !important;
+  color:#241a05 !important; border:1px solid rgba(255,255,255,.7) !important;
+}
+header button[onclick="exportPNG()"]{
+  background:linear-gradient(135deg,rgba(94,234,212,.88),rgba(14,164,122,.88)) !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+}
+header button[onclick="printSheet()"], header button[onclick^="openResetModal"]{
+  background:rgba(255,255,255,.14) !important; border:1px solid rgba(255,255,255,.32) !important; color:#fff !important;
+}
+header a{background:rgba(255,255,255,.16) !important; border:1px solid rgba(255,255,255,.30) !important}
+#tab-editor-btn,#tab-preview-btn{border-radius:999px !important}
+
+/* لوحة المحرر: شفافة فوق الخلفية الملونة */
+#editor-panel{background:transparent !important; border-inline-start:1px solid rgba(255,255,255,.18) !important}
+#editor-panel > div, #questions-editor-list > div{
+  background:linear-gradient(150deg,var(--g-glass-strong),var(--g-glass)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid var(--g-border) !important;
+  border-radius:26px !important;
+  box-shadow:0 22px 48px rgba(2,26,22,.28), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25) !important;
+}
+#editor-panel h2{color:var(--g-ink) !important; font-size:15px !important; text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#editor-panel label{color:#17473d !important}
+#editor-panel input[type="text"],#editor-panel input[type="number"],#editor-panel textarea,#editor-panel select{
+  border-radius:16px !important; border:1.5px solid rgba(255,255,255,.75) !important;
+  background:rgba(255,255,255,.62) !important;
+  box-shadow:inset 0 2px 6px rgba(6,48,42,.08), 0 2px 8px rgba(6,48,42,.06) !important;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease !important;
+}
+#editor-panel input:focus,#editor-panel textarea:focus,#editor-panel select:focus{
+  background:rgba(255,255,255,.88) !important; border-color:var(--g-emerald) !important;
+  box-shadow:0 0 0 4px rgba(14,164,122,.22), 0 10px 24px rgba(6,48,42,.14) !important; outline:none !important;
+}
+#editor-panel button{
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 8px 18px rgba(6,48,42,.16) !important;
+  transition:transform .15s ease !important;
+}
+#editor-panel button:hover{transform:translateY(-1.5px)}
+#editor-panel button:active{transform:scale(.96)}
+#exam-skeleton-select{
+  border:1.5px solid rgba(230,200,120,.95) !important; border-radius:999px !important;
+  background:linear-gradient(120deg,rgba(255,250,235,.92),rgba(255,238,200,.88)) !important;
+  box-shadow:0 10px 26px rgba(201,162,75,.35), inset 0 1px 0 #fff !important;
+}
+
+/* لوحة المعاينة: الزجاج يمتد والورقة تطفو فوقه */
+#preview-panel{background:transparent !important}
+.exam-sheet{
+  border-radius:10px !important;
+  box-shadow:0 44px 96px rgba(1,14,12,.60), 0 0 0 1px rgba(255,255,255,.55), 0 0 90px rgba(45,212,191,.28) !important;
+}
+
+/* زر الرموز العلمية العائم */
+#sci-fab{
+  background:linear-gradient(135deg,rgba(94,234,212,.85),rgba(11,110,93,.88)) !important;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,.65) !important;
+  box-shadow:0 18px 40px rgba(2,26,22,.45), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+#sci-panel{
+  background:linear-gradient(150deg,rgba(7,51,44,.78),rgba(15,23,42,.78)) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%); backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.30) !important; border-radius:24px !important;
+}
+
+
+/* طبقة خلفية ثابتة منفصلة حتى لا يعاد رسم التدرجات مع التمرير */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(720px 520px at 88% -8%, rgba(45,212,191,.85), transparent 62%),
+    radial-gradient(640px 480px at -12% 22%, rgba(56,189,248,.70), transparent 60%),
+    radial-gradient(760px 560px at 108% 88%, rgba(230,200,120,.75), transparent 60%),
+    radial-gradient(560px 440px at 18% 112%, rgba(167,139,250,.65), transparent 62%),
+    linear-gradient(150deg,#07332c 0%,#0b4a3e 38%,#0d3a52 72%,#1b2a5e 115%);
+}
+@media (max-width:1024px){
+  #editor-panel > div, #questions-editor-list > div{
+    -webkit-backdrop-filter:blur(8px) saturate(150%); backdrop-filter:blur(8px) saturate(150%);
+    background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.60)) !important;
+  }
+  header{-webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%)}
+}
+
+
+/* وضع خفيف تلقائي للأجهزة الضعيفة: زجاج أخف أو بدون تمويه */
+.lite-glass #editor-panel > div, .lite-glass #questions-editor-list > div{
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  background:linear-gradient(150deg,rgba(255,255,255,.90),rgba(255,255,255,.82)) !important;
+}
+.lite-glass header{
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  background:linear-gradient(120deg,rgba(4,35,29,.94),rgba(7,51,44,.92) 55%,rgba(15,23,42,.94)) !important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #editor-panel > div, #questions-editor-list > div{background:rgba(255,255,255,.94) !important}
+  header{background:linear-gradient(120deg,#04231d,#07332c 55%,#0f172a) !important}
+}
+@media (prefers-reduced-transparency: reduce){
+  #editor-panel > div, #questions-editor-list > div{
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+    background:rgba(255,255,255,.96) !important;
+  }
+  header{-webkit-backdrop-filter:none !important; backdrop-filter:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+  header button, header a, #editor-panel button{transition:none !important}
+  header button:hover, header a:hover, #editor-panel button:hover{transform:none}
+}
+
+@media print{
+  html,body{background:#fff !important}
+  .exam-sheet{border-radius:0 !important; box-shadow:none !important}
+}
+</style>
+
+
+<script>
+/* كشف جهاز ضعيف وتفعيل الوضع الزجاجي الخفيف تلقائياً */
+try{
+  var cores = navigator.hardwareConcurrency || 8;
+  var mem = navigator.deviceMemory || 8;
+  if (cores <= 4 || mem <= 2) document.documentElement.classList.add('lite-glass');
+}catch(e){}
+</script>
 </html>
