@@ -77,6 +77,10 @@
         }
 
         .exam-sheet {
+            --sheet-pad-x: 26px;
+            --sheet-pad-y: 26px;
+            --sheet-inner-pad-x: 16px;
+            --sheet-inner-pad-y: 14px;
             width: 794px;
             min-width: 794px;
             max-width: 794px;
@@ -84,7 +88,7 @@
             flex-shrink: 0;
             background-color: #ffffff;
             color: #000000;
-            padding: 36px 42px;
+            padding: var(--sheet-pad-y) var(--sheet-pad-x);
             box-sizing: border-box;
             box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
             display: flex;
@@ -102,12 +106,30 @@
             font-family: 'Segoe UI', 'Calibri', 'Arial', sans-serif;
         }
 
+        .exam-sheet.margins-narrow {
+            --sheet-pad-x: 26px;
+            --sheet-pad-y: 26px;
+            --sheet-inner-pad-x: 16px;
+            --sheet-inner-pad-y: 14px;
+        }
+        .exam-sheet.margins-normal {
+            --sheet-pad-x: 38px;
+            --sheet-pad-y: 32px;
+            --sheet-inner-pad-x: 22px;
+            --sheet-inner-pad-y: 18px;
+        }
+        .exam-sheet.margins-wide {
+            --sheet-pad-x: 52px;
+            --sheet-pad-y: 42px;
+            --sheet-inner-pad-x: 28px;
+            --sheet-inner-pad-y: 24px;
+        }
+
         .exam-sheet.size-a4-compact {
             width: 794px;
             min-width: 794px;
             max-width: 794px;
             min-height: 820px;
-            padding: 28px 38px;
         }
 
         .exam-sheet.size-a5 {
@@ -115,8 +137,10 @@
             min-width: 559px;
             max-width: 559px;
             min-height: 794px;
-            padding: 24px 28px;
         }
+        .exam-sheet.size-a5.margins-narrow { --sheet-pad-x: 20px; --sheet-pad-y: 20px; }
+        .exam-sheet.size-a5.margins-normal { --sheet-pad-x: 28px; --sheet-pad-y: 24px; }
+        .exam-sheet.size-a5.margins-wide { --sheet-pad-x: 38px; --sheet-pad-y: 32px; }
 
         .sheet-inner {
             flex: 1;
@@ -127,14 +151,14 @@
 
         .sheet-inner.with-border-simple {
             border: 1.5px solid #000000;
-            padding: 22px 26px;
+            padding: var(--sheet-inner-pad-y) var(--sheet-inner-pad-x);
         }
 
         .sheet-inner.with-border-double {
             border: 3px double #000000;
             outline: 1px solid #000000;
             outline-offset: 3px;
-            padding: 22px 26px;
+            padding: var(--sheet-inner-pad-y) var(--sheet-inner-pad-x);
         }
 
         /* إطارات مزخرفة للورقة */
@@ -142,7 +166,7 @@
             border: 2.5px solid #0f172a;
             outline: 1px solid #0f172a;
             outline-offset: 4px;
-            padding: 26px 30px;
+            padding: calc(var(--sheet-inner-pad-y) + 4px) calc(var(--sheet-inner-pad-x) + 4px);
             position: relative;
         }
         .sheet-inner.with-border-ornate-classic::before,
@@ -170,7 +194,7 @@
             border: 10px solid transparent;
             border-image: repeating-linear-gradient(45deg, #0f172a 0, #0f172a 4px, #ffffff 4px, #ffffff 8px, #0f172a 8px, #0f172a 10px, #ffffff 10px, #ffffff 14px) 10;
             box-shadow: inset 0 0 0 1.5px #0f172a;
-            padding: 22px 26px;
+            padding: var(--sheet-inner-pad-y) var(--sheet-inner-pad-x);
             position: relative;
         }
 
@@ -523,6 +547,52 @@
             line-height: 1.1;
         }
 
+        /* قوالب الرابع الابتدائي الإضافية (جدول مراتب + أشرطة كسور + مستقيم أعداد + قياس) */
+        .prim-place-table {
+            border-collapse: collapse;
+            margin: 6px auto;
+            direction: rtl;
+            font-weight: 700;
+            background: #ffffff;
+        }
+        .prim-place-table th,
+        .prim-place-table td {
+            border: 1.5px solid #000000;
+            min-width: 42px;
+            height: 27px;
+            padding: 2px 5px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .prim-place-table th { background: #f1f5f9; font-weight: 800; }
+        .prim-place-table .prim-place-group { background: #e2e8f0; }
+        .prim-place-table .prim-place-op { min-width: 34px; font-size: 1.15em; font-weight: 800; }
+        .prim-frac-bars { width: min(560px, 96%); margin: 8px auto; direction: rtl; }
+        .prim-frac-bar-row { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+        .prim-frac-bar { display: flex; flex: 1; direction: ltr; border: 1.7px solid #000000; height: 30px; background: #ffffff; }
+        .prim-frac-cell { flex: 1; border-left: 1.2px solid #000000; background: #ffffff; }
+        .prim-frac-cell:first-child { border-left: 0; }
+        .prim-frac-cell.shaded { background: #334155; }
+        .prim-decimal-bar { display: flex; width: min(560px, 96%); margin: 8px auto; direction: ltr; border: 1.7px solid #000000; height: 28px; background: #ffffff; }
+        .prim-decimal-cell { flex: 1; border-left: 1px solid #000000; background: #ffffff; }
+        .prim-decimal-cell:first-child { border-left: 0; }
+        .prim-decimal-cell.shaded { background: #facc15; }
+        .prim-number-line { width: min(560px, 96%); margin: 10px auto 4px; direction: ltr; }
+        .prim-number-line svg { width: 100%; height: 72px; display: block; overflow: visible; }
+        .prim-shape-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 34px; margin: 8px 0; direction: rtl; }
+        .prim-shape-box { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; }
+        .prim-shape { border: 2px solid #000000; background: #e0f2fe; box-sizing: border-box; }
+        .prim-shape.square { width: 92px; height: 92px; background: #ede9fe; }
+        .prim-shape.rectangle { width: 150px; height: 82px; background: #fee2e2; }
+        .prim-unit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 28px; width: min(640px, 98%); margin: 8px auto; direction: rtl; font-weight: 700; }
+        .prim-unit-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+        @media (max-width: 640px) { .prim-unit-grid { grid-template-columns: 1fr; } }
+
+        .prim-mixed-num { display: inline-flex; align-items: center; gap: 3px; direction: rtl; vertical-align: middle; }
+        .prim-mixed-whole { font-weight: 800; }
+        .prim-frac-compare-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 10px 28px; margin: 8px 0; direction: rtl; }
+        .prim-frac-compare-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+
         /* سماكة خط النقاط لوضوح الطباعة والاستنساخ */
         .exam-sheet.pt-weight-normal .exam-points-list {
             font-weight: 400;
@@ -536,14 +606,14 @@
 
         /* وضع ضغط المسافات لاحتواء الأسئلة الطويلة داخل ورقة A4 واحدة */
         .exam-sheet.compact-spacing {
-            padding: 22px 32px !important;
+            padding: calc(var(--sheet-pad-y) * 0.72) calc(var(--sheet-pad-x) * 0.78) !important;
             line-height: 1.42 !important;
         }
         .exam-sheet.compact-spacing .sheet-inner.with-border-simple,
         .exam-sheet.compact-spacing .sheet-inner.with-border-double,
         .exam-sheet.compact-spacing .sheet-inner.with-border-ornate-classic,
         .exam-sheet.compact-spacing .sheet-inner.with-border-ornate-islamic {
-            padding: 14px 18px !important;
+            padding: calc(var(--sheet-inner-pad-y) * 0.72) calc(var(--sheet-inner-pad-x) * 0.78) !important;
         }
         .exam-sheet.compact-spacing .exam-q-block {
             padding-top: 6px !important;
@@ -558,6 +628,22 @@
         .exam-sheet.compact-spacing .exam-points-list > div {
             margin-top: 2px !important;
         }
+        .exam-sheet.compact-spacing .prim-angles-grid,
+        .exam-sheet.compact-spacing .prim-frac-bars,
+        .exam-sheet.compact-spacing .prim-frac-compare-grid,
+        .exam-sheet.compact-spacing .prim-shape-wrap,
+        .exam-sheet.compact-spacing .prim-unit-grid {
+            margin-top: 3px !important;
+            margin-bottom: 3px !important;
+            gap: 5px 16px !important;
+        }
+        .exam-sheet.compact-spacing .prim-angle-line { height: 9px !important; margin-top: 3px !important; }
+        .exam-sheet.compact-spacing .prim-place-table th,
+        .exam-sheet.compact-spacing .prim-place-table td { height: 22px !important; }
+        .exam-sheet.compact-spacing .prim-frac-bar { height: 24px !important; }
+        .exam-sheet.compact-spacing .prim-decimal-bar { height: 22px !important; }
+        .exam-sheet.compact-spacing .prim-number-line { margin-top: 4px !important; }
+        .exam-sheet.compact-spacing .prim-number-line svg { height: 58px !important; }
 
         .exam-q-block {
             break-inside: avoid;
@@ -729,12 +815,16 @@
 
             #exam-sheet {
                 transform: none !important;
-                margin: 0 auto !important;
+                margin: 0 !important;
                 box-shadow: none !important;
                 width: 210mm !important;
                 min-width: 210mm !important;
                 max-width: 210mm !important;
                 min-height: 297mm !important;
+                padding: var(--sheet-pad-y) var(--sheet-pad-x) !important;
+            }
+            #exam-sheet.compact-spacing {
+                padding: calc(var(--sheet-pad-y) * 0.72) calc(var(--sheet-pad-x) * 0.78) !important;
             }
 
             #exam-sheet.size-a5 {
@@ -959,11 +1049,22 @@
                     </label>
 
                     <label class="flex items-center justify-between bg-teal-50/70 px-3 py-2 rounded-xl border border-teal-200 cursor-pointer">
-                        <span class="text-xs font-bold text-teal-950">📄 ضغط المسافات لورقة واحدة</span>
+                        <span class="text-xs font-bold text-teal-950">📄 توسعة الورقة لأسئلة أكثر (ضغط المسافات)</span>
                         <input type="checkbox" id="set-compactSpacing" onchange="updateSetting('compactSpacing', this.checked)"
                             class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
                     </label>
+
+                    <label class="flex items-center justify-between bg-indigo-50/70 px-3 py-2 rounded-xl border border-indigo-200 cursor-pointer">
+                        <span class="text-xs font-bold text-indigo-950">📏 هوامش الورقة</span>
+                        <select id="set-pageMargins" onchange="updateSetting('pageMargins', this.value)"
+                            class="rounded-lg border border-indigo-300 bg-white px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none">
+                            <option value="narrow">ضيقة (موصى بها للطباعة)</option>
+                            <option value="normal">عادية</option>
+                            <option value="wide">واسعة</option>
+                        </select>
+                    </label>
                 </div>
+                <p class="text-[11px] font-semibold text-slate-500 pt-1">للطباعة: اختر الحجم الفعلي 100% ومو «ملاءمة للصفحة»، والهوامش «بدون / None» إذا توفرت، حتى لا تصغّر الطابعة الورقة وتكبر الفراغات الجانبية.</p>
             </div>
 
             <!-- ب) الكليشة العلوية -->
@@ -1054,6 +1155,9 @@
                         class="flex-1 min-w-[210px] rounded-xl border border-indigo-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر مادة لتحميل هيكلها الرسمي فوراً --</option>
                         <option value="math_primary">📐 رياضيات المرحلة الابتدائية (شامل: عمليات عمودية + كسور متعددة + زوايا + قسمة طويلة...)</option>
+                        <option value="math_primary4_full">📐 رياضيات الرابع الابتدائي — هيكل كامل (6 أسئلة، الإجابة عن 5)</option>
+                        <option value="math_primary4_chapters">📐 رياضيات الرابع الابتدائي — هيكل الكسور والهندسة والقياس (6 أسئلة)</option>
+                        <option value="math_primary6_full">📐 رياضيات السادس الابتدائي — هيكل كامل (أعداد صحيحة + كسور + تناسب)</option>
                         <option value="english_primary5">🇬🇧 إنكليزي الخامس الابتدائي (شامل: قطعة Yes/No + اختيارات + مطابقة + أعلام دول + صندوق كلمات + تنقيط)</option>
                         <option value="english">🇬🇧 اللغة الإنكليزية (Q1–Q5 متوسط / إعدادي — يقلب الورقة تلقائياً)</option>
                         <option value="arabic">📖 اللغة العربية (قواعد، أدب ونصوص، إنشاء)</option>
@@ -1084,9 +1188,15 @@
                             class="footer-input w-full rounded-xl border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">اسم مدرس المادة</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">اسم معلم / مدرس المادة</label>
                         <input type="text" data-footer="teacherName" placeholder="مثال: بشير باسم عبد الله"
                             class="footer-input w-full rounded-xl border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <select data-footer="teacherTitle" aria-label="لقب معلم أو مدرس المادة"
+                            class="footer-input mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="">اللقب: مدرس المادة</option>
+                            <option value="معلم المادة">اللقب: معلم المادة</option>
+                            <option value="none">بدون لقب (الاسم فقط)</option>
+                        </select>
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-600 mb-1">عبارة التمني (الوسط)</label>
@@ -1534,18 +1644,17 @@
 
             prim_multi_fracs: {
                 category: 'ابتدائية',
-                title: 'عمليات على عدة كسور (2 إلى 8 كسور معاً: + / − / × / ÷)',
+                title: 'عمليات على عدة كسور وأعداد كسرية (عدد صحيح + كسر)',
                 badge: 'ابتدائية',
                 defaults: {
                     fracs: [
-                        { num: '1', den: '2', op: '+' },
-                        { num: '2', den: '3', op: '×' },
-                        { num: '4', den: '5', op: '÷' },
-                        { num: '5', den: '6', op: '' }
+                        { whole: '17', num: '1', den: '3', op: '×' },
+                        { whole: '', num: '9', den: '22', op: '÷' },
+                        { whole: '1', num: '1', den: '2', op: '' }
                     ]
                 },
                 fields: [
-                    { key: 'fracs', label: 'الكسور والعمليات بينها (يمكنك إضافة أكثر من 4 كسور بضغطة زر)', type: 'frac_list', full: true }
+                    { key: 'fracs', label: 'الكسور والأعداد الكسرية والعمليات بينها (اترك العدد الصحيح فارغاً للكسر الاعتيادي)', type: 'frac_list', full: true }
                 ]
             },
             prim_angles: {
@@ -1583,6 +1692,137 @@
                     { key: 'v2', label: 'القسمة 2 — المقسوم عليه (اختياري)', placeholder: '3', dir: 'ltr' },
                     { key: 'd3', label: 'القسمة 3 — المقسوم (اختياري)', placeholder: '9000', dir: 'ltr' },
                     { key: 'v3', label: 'القسمة 3 — المقسوم عليه (اختياري)', placeholder: '9', dir: 'ltr' }
+                ]
+            },
+
+            prim_place_table_ops: {
+                category: 'ابتدائية',
+                title: 'جدول القيمة المكانية (جمع / طرح ضمن الملايين)',
+                badge: 'ابتدائية',
+                defaults: { top: '456108', op: '+', bot: '68701' },
+                fields: [
+                    { key: 'top', label: 'العدد العلوي', placeholder: '456108', dir: 'ltr' },
+                    { key: 'op', label: 'العملية', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }] },
+                    { key: 'bot', label: 'العدد السفلي', placeholder: '68701', dir: 'ltr', full: true }
+                ]
+            },
+            prim_fraction_bars: {
+                category: 'ابتدائية',
+                title: 'الكسور المتكافئة بالأشرطة المظللة',
+                badge: 'ابتدائية',
+                defaults: { num1: '2', den1: '4', num2: '4', den2: '8' },
+                fields: [
+                    { key: 'num1', label: 'الشريط الأول — البسط (الأجزاء المظللة)', placeholder: '2', dir: 'ltr' },
+                    { key: 'den1', label: 'الشريط الأول — المقام (كل الأجزاء)', placeholder: '4', dir: 'ltr' },
+                    { key: 'num2', label: 'الشريط الثاني — البسط (الأجزاء المظللة)', placeholder: '4', dir: 'ltr' },
+                    { key: 'den2', label: 'الشريط الثاني — المقام (كل الأجزاء)', placeholder: '8', dir: 'ltr' }
+                ]
+            },
+            prim_fraction_number_line: {
+                category: 'ابتدائية',
+                title: 'تمثيل الكسر على مستقيم الأعداد',
+                badge: 'ابتدائية',
+                defaults: { num: '3', den: '5' },
+                fields: [
+                    { key: 'num', label: 'بسط الكسر (موضع النقطة)', placeholder: '3', dir: 'ltr' },
+                    { key: 'den', label: 'مقام الكسر (عدد الأقسام)', placeholder: '5', dir: 'ltr' }
+                ]
+            },
+            prim_decimal_bar: {
+                category: 'ابتدائية',
+                title: 'الجزء المظلل بصورة الكسر العشري (أعشار / أجزاء من مئة)',
+                badge: 'ابتدائية',
+                defaults: { shaded: '5', total: '10' },
+                fields: [
+                    { key: 'shaded', label: 'عدد الأجزاء المظللة', placeholder: '5', dir: 'ltr' },
+                    { key: 'total', label: 'عدد الأجزاء الكلي', type: 'select', options: [{ v: '10', t: '10 (أعشار)' }, { v: '100', t: '100 (أجزاء من مئة)' }] }
+                ]
+            },
+            prim_perimeter_area: {
+                category: 'ابتدائية',
+                title: 'محيط ومساحة المربع والمستطيل باستعمال القانون',
+                badge: 'ابتدائية',
+                defaults: { shape: 'rectangle', length: '12', width: '6', ask: 'both' },
+                fields: [
+                    { key: 'shape', label: 'الشكل', type: 'select', options: [{ v: 'rectangle', t: 'مستطيل' }, { v: 'square', t: 'مربع' }] },
+                    { key: 'ask', label: 'المطلوب', type: 'select', options: [{ v: 'both', t: 'المحيط والمساحة' }, { v: 'perimeter', t: 'المحيط فقط' }, { v: 'area', t: 'المساحة فقط' }] },
+                    { key: 'length', label: 'الطول / طول ضلع المربع (سم)', placeholder: '12', dir: 'ltr' },
+                    { key: 'width', label: 'العرض للمستطيل (سم)', placeholder: '6', dir: 'ltr' }
+                ]
+            },
+            prim_unit_conversions: {
+                category: 'ابتدائية',
+                title: 'تحويل وحدات القياس (طول / كتلة / سعة)',
+                badge: 'ابتدائية',
+                defaults: { rows: '12 كم = □ م\n400 دسم = □ سم\n7 كغم = □ غم\n6000 غم = □ كغم\n9 ل = □ مل\n5000 مل = □ ل' },
+                fields: [
+                    { key: 'rows', label: 'فقرات التحويل (كل فقرة بسطر، واستعمل □ لمكان الإجابة)', type: 'textarea', placeholder: '12 كم = □ م', dir: 'rtl', full: true }
+                ]
+            },
+
+            prim_fraction_compare: {
+                category: 'ابتدائية',
+                title: 'المقارنة بين كسرين أو عددين كسريين (دائرة / مربع)',
+                badge: 'ابتدائية',
+                defaults: {
+                    shape: 'circle',
+                    w1a: '', n1a: '7', d1a: '12', w1b: '', n1b: '7', d1b: '18',
+                    w2a: '2', n2a: '1', d2a: '3', w2b: '2', n2b: '1', d2b: '4',
+                    w3a: '', n3a: '', d3a: '', w3b: '', n3b: '', d3b: ''
+                },
+                fields: [
+                    { key: 'shape', label: 'شكل مكان علامة المقارنة', type: 'select', full: true, options: [{ v: 'circle', t: 'دائرة ◯' }, { v: 'box', t: 'مربع □' }] },
+                    { key: 'w1a', label: 'المقارنة 1 — العدد الصحيح الأول (اختياري)', placeholder: 'فارغ = كسر فقط', dir: 'ltr' },
+                    { key: 'n1a', label: 'المقارنة 1 — بسط الكسر الأول', placeholder: '7', dir: 'ltr' },
+                    { key: 'd1a', label: 'المقارنة 1 — مقام الكسر الأول', placeholder: '12', dir: 'ltr' },
+                    { key: 'w1b', label: 'المقارنة 1 — العدد الصحيح الثاني (اختياري)', placeholder: 'فارغ = كسر فقط', dir: 'ltr' },
+                    { key: 'n1b', label: 'المقارنة 1 — بسط الكسر الثاني', placeholder: '7', dir: 'ltr' },
+                    { key: 'd1b', label: 'المقارنة 1 — مقام الكسر الثاني', placeholder: '18', dir: 'ltr' },
+                    { key: 'w2a', label: 'المقارنة 2 — العدد الصحيح الأول (اختياري)', placeholder: '2', dir: 'ltr' },
+                    { key: 'n2a', label: 'المقارنة 2 — بسط الكسر الأول', placeholder: '1', dir: 'ltr' },
+                    { key: 'd2a', label: 'المقارنة 2 — مقام الكسر الأول', placeholder: '3', dir: 'ltr' },
+                    { key: 'w2b', label: 'المقارنة 2 — العدد الصحيح الثاني (اختياري)', placeholder: '2', dir: 'ltr' },
+                    { key: 'n2b', label: 'المقارنة 2 — بسط الكسر الثاني', placeholder: '1', dir: 'ltr' },
+                    { key: 'd2b', label: 'المقارنة 2 — مقام الكسر الثاني', placeholder: '4', dir: 'ltr' },
+                    { key: 'w3a', label: 'المقارنة 3 — العدد الصحيح الأول (اختياري)', placeholder: 'اتركها فارغة لإخفائها', dir: 'ltr' },
+                    { key: 'n3a', label: 'المقارنة 3 — بسط الكسر الأول', placeholder: '', dir: 'ltr' },
+                    { key: 'd3a', label: 'المقارنة 3 — مقام الكسر الأول', placeholder: '', dir: 'ltr' },
+                    { key: 'w3b', label: 'المقارنة 3 — العدد الصحيح الثاني (اختياري)', placeholder: '', dir: 'ltr' },
+                    { key: 'n3b', label: 'المقارنة 3 — بسط الكسر الثاني', placeholder: '', dir: 'ltr' },
+                    { key: 'd3b', label: 'المقارنة 3 — مقام الكسر الثاني', placeholder: '', dir: 'ltr' }
+                ]
+            },
+            prim_mixed_convert: {
+                category: 'ابتدائية',
+                title: 'التحويل بين العدد الكسري والكسر غير الاعتيادي',
+                badge: 'ابتدائية',
+                defaults: { mode: 'mixed_to_improper', whole: '17', num: '1', den: '2', improperNum: '35', improperDen: '2' },
+                fields: [
+                    { key: 'mode', label: 'صيغة السؤال', type: 'select', full: true, options: [
+                        { v: 'mixed_to_improper', t: 'حوّل العدد الكسري إلى كسر غير اعتيادي' },
+                        { v: 'improper_to_mixed', t: 'حوّل الكسر غير الاعتيادي إلى عدد كسري' }
+                    ]},
+                    { key: 'whole', label: 'العدد الصحيح', placeholder: '17', dir: 'ltr' },
+                    { key: 'num', label: 'بسط الكسر', placeholder: '1', dir: 'ltr' },
+                    { key: 'den', label: 'مقام الكسر', placeholder: '2', dir: 'ltr' },
+                    { key: 'improperNum', label: 'بسط الكسر غير الاعتيادي', placeholder: '35', dir: 'ltr' },
+                    { key: 'improperDen', label: 'مقام الكسر غير الاعتيادي', placeholder: '2', dir: 'ltr' }
+                ]
+            },
+            prim_proportion_fracs: {
+                category: 'ابتدائية',
+                title: 'التناسب باستعمال الكسور المتكافئة (مجهول ك / م)',
+                badge: 'ابتدائية',
+                defaults: { n1: '5', d1: '8', n2: '35', d2: 'ك', n3: '30', d3: '45', n4: 'م', d4: '9' },
+                fields: [
+                    { key: 'n1', label: 'التناسب 1 — بسط الكسر الأول', placeholder: '5', dir: 'ltr' },
+                    { key: 'd1', label: 'التناسب 1 — مقام الكسر الأول', placeholder: '8', dir: 'ltr' },
+                    { key: 'n2', label: 'التناسب 1 — بسط الكسر الثاني', placeholder: '35', dir: 'ltr' },
+                    { key: 'd2', label: 'التناسب 1 — مقام الكسر الثاني (أو ك)', placeholder: 'ك', dir: 'rtl' },
+                    { key: 'n3', label: 'التناسب 2 — بسط الكسر الأول (اختياري)', placeholder: '30', dir: 'ltr' },
+                    { key: 'd3', label: 'التناسب 2 — مقام الكسر الأول', placeholder: '45', dir: 'ltr' },
+                    { key: 'n4', label: 'التناسب 2 — بسط الكسر الثاني (أو م)', placeholder: 'م', dir: 'rtl' },
+                    { key: 'd4', label: 'التناسب 2 — مقام الكسر الثاني', placeholder: '9', dir: 'ltr' }
                 ]
             },
 
@@ -1812,7 +2052,7 @@
                     subject: '', grade: '', time: '', date: '', note: ''
                 },
                 footer: {
-                    principalName: '', teacherName: '', wish: ''
+                    principalName: '', teacherName: '', teacherTitle: '', wish: ''
                 },
                 settings: {
                     examLang: 'ar',
@@ -1825,7 +2065,8 @@
                     mathStyle: 'en',
                     splitMode: 'none',
                     pointWeight: 'semibold',
-                    compactSpacing: false
+                    compactSpacing: false,
+                    pageMargins: 'narrow'
                 },
                 freeEditMode: false,
                 freeEditHtml: '',
@@ -2501,7 +2742,7 @@
             if (blk.data.fracs.length > 0 && !blk.data.fracs[blk.data.fracs.length - 1].op) {
                 blk.data.fracs[blk.data.fracs.length - 1].op = '+';
             }
-            blk.data.fracs.push({ num: '1', den: '2', op: '' });
+            blk.data.fracs.push({ whole: '', num: '1', den: '2', op: '' });
             saveState();
             renderEditor();
             renderSheet();
@@ -2602,15 +2843,18 @@
             }
 
             if (t === 'prim_multi_fracs') {
-                const fracs = Array.isArray(d.fracs) ? d.fracs.filter(f => (f.num || '').trim() || (f.den || '').trim()) : [];
+                const fracs = Array.isArray(d.fracs) ? d.fracs.filter(f => (f.whole || '').trim() || (f.num || '').trim() || (f.den || '').trim()) : [];
                 if (fracs.length === 0) return '';
                 const partsHtml = fracs.map((f, idx) => {
+                    const whole = escapeHtml(pFmt((f.whole || '').trim()));
                     const num = escapeHtml(pFmt((f.num || '').trim() || '١'));
                     const den = escapeHtml(pFmt((f.den || '').trim() || '٢'));
                     const opHtml = (idx < fracs.length - 1)
                         ? `<span class="mx-1 font-extrabold">${escapeHtml(f.op || '+')}</span>`
                         : '';
-                    return `<span class="ar-frac"><span class="ar-frac-num">${num}</span><span class="ar-frac-den">${den}</span></span>${opHtml}`;
+                    const fracHtml = `<span class="ar-frac"><span class="ar-frac-num">${num}</span><span class="ar-frac-den">${den}</span></span>`;
+                    const valueHtml = whole ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${whole}</span>${fracHtml}</span>` : fracHtml;
+                    return `${valueHtml}${opHtml}`;
                 }).join('');
                 return `<div class="my-2.5 text-center" dir="rtl" style="font-size: ${pointFontPx}px;"><span class="ar-math-wrap flex-wrap" style="gap:6px;">${partsHtml}</span></div>`;
             }
@@ -2818,6 +3062,164 @@
                         <div>${numsHtml}</div>
                         ${d.showLines !== 'no' ? `<div class="pt-1">${linesHtml}</div>` : ''}
                     </div>`;
+            }
+
+            if (t === 'prim_place_table_ops') {
+                const cleanNum = (v) => String(v || '').replace(/[^0-9٠-٩]/g, '');
+                const top = cleanNum(d.top);
+                const bot = cleanNum(d.bot);
+                if (!top && !bot) return '';
+                const labels = ['آحاد', 'عشرات', 'مئات', 'آحاد', 'عشرات', 'مئات', 'آحاد'];
+                const digitRow = (num, withOp) => {
+                    const chars = Array.from(pFmt(num.padStart(7, ' ')));
+                    const cells = labels.map((_, i) => `<td>${escapeHtml(chars[6 - i] || '')}</td>`).join('');
+                    return `<tr>${cells}<td class="prim-place-op">${withOp ? escapeHtml(d.op || '+') : ''}</td></tr>`;
+                };
+                return `
+                    <div class="my-2 overflow-x-auto" dir="rtl" style="font-size: ${Math.max(13, pointFontPx - 1)}px;">
+                        <table class="prim-place-table">
+                            <thead>
+                                <tr><th colspan="3" class="prim-place-group">الوحدات</th><th colspan="3" class="prim-place-group">الألوف</th><th class="prim-place-group">الملايين</th><th></th></tr>
+                                <tr>${labels.map(x => `<th>${x}</th>`).join('')}<th></th></tr>
+                            </thead>
+                            <tbody>
+                                ${digitRow(top, false)}
+                                ${digitRow(bot, true)}
+                                <tr>${labels.map(() => '<td></td>').join('')}<td class="prim-place-op">=</td></tr>
+                            </tbody>
+                        </table>
+                    </div>`;
+            }
+
+            if (t === 'prim_fraction_bars') {
+                const toInt = (v, fallback) => {
+                    const n = parseInt(String(v || '').replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))), 10);
+                    return isNaN(n) ? fallback : n;
+                };
+                const bar = (numRaw, denRaw) => {
+                    const den = Math.min(20, Math.max(1, toInt(denRaw, 4)));
+                    const num = Math.min(den, Math.max(0, toInt(numRaw, 0)));
+                    const cells = Array.from({ length: den }, (_, i) => `<span class="prim-frac-cell${i < num ? ' shaded' : ''}"></span>`).join('');
+                    return `<div class="prim-frac-bar-row"><span class="ar-frac"><span class="ar-frac-num">${escapeHtml(pFmt(num))}</span><span class="ar-frac-den">${escapeHtml(pFmt(den))}</span></span><div class="prim-frac-bar">${cells}</div></div>`;
+                };
+                return `<div class="prim-frac-bars" style="font-size: ${pointFontPx}px;">${bar(d.num1, d.den1)}${bar(d.num2, d.den2)}</div>`;
+            }
+
+            if (t === 'prim_fraction_number_line') {
+                const toInt = (v, fallback) => {
+                    const n = parseInt(String(v || '').replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))), 10);
+                    return isNaN(n) ? fallback : n;
+                };
+                const den = Math.min(20, Math.max(1, toInt(d.den, 5)));
+                const num = Math.min(den, Math.max(0, toInt(d.num, 0)));
+                const x0 = 45, x1 = 555, y = 38;
+                const ticks = Array.from({ length: den + 1 }, (_, i) => {
+                    const x = x0 + (x1 - x0) * i / den;
+                    return `<line x1="${x}" y1="${y - 8}" x2="${x}" y2="${y + 8}" stroke="#000" stroke-width="2"/>`;
+                }).join('');
+                const px = x0 + (x1 - x0) * num / den;
+                return `
+                    <div class="prim-number-line" style="font-size: ${pointFontPx}px;">
+                        <svg viewBox="0 0 600 78" role="img" aria-label="مستقيم أعداد">
+                            <line x1="25" y1="${y}" x2="575" y2="${y}" stroke="#000" stroke-width="2.5"/>
+                            <path d="M575 ${y} l-12 -6 v12 z" fill="#000"/>
+                            <path d="M25 ${y} l12 -6 v12 z" fill="#000"/>
+                            ${ticks}
+                            <circle cx="${px}" cy="${y}" r="7" fill="#dc2626" stroke="#000" stroke-width="1.5"/>
+                            <text x="${x0}" y="70" text-anchor="middle" font-size="20" font-weight="700">${escapeHtml(pFmt(0))}</text>
+                            <text x="${x1}" y="70" text-anchor="middle" font-size="20" font-weight="700">${escapeHtml(pFmt(1))}</text>
+                            <text x="${px}" y="18" text-anchor="middle" font-size="20" font-weight="800">م</text>
+                        </svg>
+                    </div>`;
+            }
+
+            if (t === 'prim_decimal_bar') {
+                const toInt = (v, fallback) => {
+                    const n = parseInt(String(v || '').replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))), 10);
+                    return isNaN(n) ? fallback : n;
+                };
+                const total = toInt(d.total, 10) === 100 ? 100 : 10;
+                const shaded = Math.min(total, Math.max(0, toInt(d.shaded, 0)));
+                const cells = Array.from({ length: total }, (_, i) => `<span class="prim-decimal-cell${i < shaded ? ' shaded' : ''}"></span>`).join('');
+                return `<div class="my-2" dir="rtl" style="font-size: ${pointFontPx}px;"><div class="prim-decimal-bar">${cells}</div><div class="text-center font-bold mt-1">الجزء المظلل = <span class="prim-box" style="min-width:90px;"></span></div></div>`;
+            }
+
+            if (t === 'prim_perimeter_area') {
+                const isSquare = d.shape === 'square';
+                const len = escapeHtml(pFmt((d.length || '').trim()));
+                const wid = escapeHtml(pFmt((d.width || '').trim()));
+                const ask = d.ask || 'both';
+                const answers = [];
+                if (ask === 'both' || ask === 'perimeter') answers.push(`المحيط = <span class="prim-box" style="min-width:82px;"></span> سم`);
+                if (ask === 'both' || ask === 'area') answers.push(`المساحة = <span class="prim-box" style="min-width:82px;"></span> سم²`);
+                return `
+                    <div class="prim-shape-wrap" style="font-size: ${pointFontPx}px;">
+                        <div class="prim-shape-box">
+                            <div>${len} سم</div>
+                            <div class="prim-shape ${isSquare ? 'square' : 'rectangle'}"></div>
+                            ${isSquare ? '' : `<div>العرض ${wid} سم</div>`}
+                        </div>
+                        <div class="font-bold" style="line-height:2.1;">${answers.join('<br>')}</div>
+                    </div>`;
+            }
+
+            if (t === 'prim_unit_conversions') {
+                const rows = (d.rows || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                if (rows.length === 0) return '';
+                const items = rows.map((row, idx) => {
+                    const html = escapeHtml(pFmt(row)).replace(/□/g, '<span class="prim-box" style="min-width:76px;"></span>');
+                    return `<div class="prim-unit-item"><span class="font-extrabold">${pFmt(idx + 1)}-</span><span>${html}</span></div>`;
+                }).join('');
+                return `<div class="prim-unit-grid" style="font-size: ${pointFontPx}px;">${items}</div>`;
+            }
+
+            if (t === 'prim_fraction_compare') {
+                const mixedHtml = (whole, num, den) => {
+                    const w = escapeHtml(pFmt((whole || '').trim()));
+                    const frac = `<span class="ar-frac"><span class="ar-frac-num">${escapeHtml(pFmt((num || '').trim()))}</span><span class="ar-frac-den">${escapeHtml(pFmt((den || '').trim()))}</span></span>`;
+                    return w ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${w}</span>${frac}</span>` : frac;
+                };
+                const items = [];
+                for (let k = 1; k <= 3; k++) {
+                    const vals = [d['w' + k + 'a'], d['n' + k + 'a'], d['d' + k + 'a'], d['w' + k + 'b'], d['n' + k + 'b'], d['d' + k + 'b']];
+                    if (vals.some(v => (v || '').trim())) items.push(vals);
+                }
+                if (items.length === 0) return '';
+                const middle = d.shape === 'box'
+                    ? '<span class="prim-box" style="min-width:34px; height:34px;"></span>'
+                    : '<span class="prim-circle" style="width:34px; height:34px; margin:0;"></span>';
+                const html = items.map((v, idx) => `
+                    <span class="prim-frac-compare-item">
+                        ${items.length > 1 ? `<span class="font-extrabold">${pFmt(idx + 1)}-</span>` : ''}
+                        ${mixedHtml(v[0], v[1], v[2])}
+                        ${middle}
+                        ${mixedHtml(v[3], v[4], v[5])}
+                    </span>`).join('');
+                return `<div class="prim-frac-compare-grid" style="font-size: ${pointFontPx}px;">${html}</div>`;
+            }
+
+            if (t === 'prim_mixed_convert') {
+                const mixed = `<span class="prim-mixed-num"><span class="prim-mixed-whole">${escapeHtml(pFmt((d.whole || '').trim()))}</span><span class="ar-frac"><span class="ar-frac-num">${escapeHtml(pFmt((d.num || '').trim()))}</span><span class="ar-frac-den">${escapeHtml(pFmt((d.den || '').trim()))}</span></span></span>`;
+                const improper = `<span class="ar-frac"><span class="ar-frac-num">${escapeHtml(pFmt((d.improperNum || '').trim()))}</span><span class="ar-frac-den">${escapeHtml(pFmt((d.improperDen || '').trim()))}</span></span>`;
+                const answerBox = '<span class="prim-box" style="min-width:92px; height:42px;"></span>';
+                const body = d.mode === 'improper_to_mixed'
+                    ? `${improper}<span class="font-extrabold">=</span>${answerBox}`
+                    : `${mixed}<span class="font-extrabold">=</span>${answerBox}`;
+                return `<div class="my-2.5 text-center" dir="rtl" style="font-size: ${pointFontPx}px;"><span class="ar-math-wrap" style="gap:10px;">${body}</span></div>`;
+            }
+
+            if (t === 'prim_proportion_fracs') {
+                const fracHtml = (num, den) => `<span class="ar-frac"><span class="ar-frac-num">${escapeHtml(pFmt((num || '').trim()))}</span><span class="ar-frac-den">${escapeHtml(pFmt((den || '').trim()))}</span></span>`;
+                const rows = [];
+                if ([d.n1, d.d1, d.n2, d.d2].some(v => (v || '').trim())) rows.push([d.n1, d.d1, d.n2, d.d2]);
+                if ([d.n3, d.d3, d.n4, d.d4].some(v => (v || '').trim())) rows.push([d.n3, d.d3, d.n4, d.d4]);
+                if (rows.length === 0) return '';
+                const html = rows.map((r, idx) => `
+                    <div class="flex items-center justify-center gap-3 my-1.5">
+                        ${rows.length > 1 ? `<span class="font-extrabold">${pFmt(idx + 1)}-</span>` : ''}
+                        ${fracHtml(r[0], r[1])}<span class="font-extrabold">=</span>${fracHtml(r[2], r[3])}
+                    </div>`).join('');
+                return `<div class="my-2 text-center" dir="rtl" style="font-size: ${pointFontPx}px;">${html}</div>`;
             }
 
             // عرض المصفوفات التسعة (عربي أو إنكليزي)
@@ -3050,6 +3452,7 @@
             if (document.getElementById('set-splitMode')) document.getElementById('set-splitMode').value = s.splitMode || 'none';
             if (document.getElementById('set-pointWeight')) document.getElementById('set-pointWeight').value = s.pointWeight || 'semibold';
             if (document.getElementById('set-compactSpacing')) document.getElementById('set-compactSpacing').checked = !!s.compactSpacing;
+            if (document.getElementById('set-pageMargins')) document.getElementById('set-pageMargins').value = ['narrow', 'normal', 'wide'].includes(s.pageMargins) ? s.pageMargins : 'narrow';
 
             document.querySelectorAll('.fontsize-btn').forEach(btn => {
                 const active = btn.dataset.fontsize === s.fontSize;
@@ -3411,6 +3814,10 @@
                                             ${fracs.map((fr, fIdx) => `
                                                 <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-lg border border-slate-200">
                                                     <span class="text-[11px] font-extrabold text-teal-800 px-1">كسر ${fIdx + 1}:</span>
+                                                    <input type="text" dir="ltr" value="${escapeHtml(fr.whole || '')}" placeholder="عدد صحيح"
+                                                        title="العدد الصحيح للعدد الكسري (اختياري)"
+                                                        oninput="updateFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx}, 'whole', this.value)"
+                                                        class="w-20 text-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-1 text-xs font-bold" />
                                                     <input type="text" dir="ltr" value="${escapeHtml(fr.num || '')}" placeholder="بسط"
                                                         oninput="updateFracItem('${qId}', ${brArg}, '${blk.id}', ${fIdx}, 'num', this.value)"
                                                         class="w-14 text-center rounded-md border border-slate-300 px-1.5 py-1 text-xs font-bold" />
@@ -3695,9 +4102,9 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
-                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (12 قالباً جاهزاً)">
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (21 قالباً جاهزاً)">
                             <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — بميزانية مراتب دقيقة)</option>
-                            <option value="prim_multi_fracs">2. عمليات على عدة كسور (2 إلى 8 كسور معاً: + / − / × / ÷)</option>
+                            <option value="prim_multi_fracs">2. عمليات على كسور وأعداد كسرية (عدد صحيح + كسر)</option>
                             <option value="prim_angles">3. تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)</option>
                             <option value="prim_long_div">4. القسمة الطويلة العراقية (1 إلى 3 بصف واحد)</option>
                             <option value="prim_open_sentence">5. الجملة العددية المفتوحة (مربع فارغ □)</option>
@@ -3708,6 +4115,15 @@
                             <option value="prim_round_digital">10. التقريب (≈ □) أو الصورة الرقمية (= □)</option>
                             <option value="prim_pattern_rows">11. نمط الجمع / الطرح بالصفوف ([ ] + [ ] = [ ])</option>
                             <option value="prim_order_nums">12. ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)</option>
+                            <option value="prim_place_table_ops">13. جدول القيمة المكانية (جمع / طرح ضمن الملايين)</option>
+                            <option value="prim_fraction_bars">14. الكسور المتكافئة بالأشرطة المظللة</option>
+                            <option value="prim_fraction_number_line">15. تمثيل الكسر على مستقيم الأعداد</option>
+                            <option value="prim_decimal_bar">16. الجزء المظلل بصورة الكسر العشري</option>
+                            <option value="prim_perimeter_area">17. محيط ومساحة المربع والمستطيل</option>
+                            <option value="prim_unit_conversions">18. تحويل وحدات القياس (طول / كتلة / سعة)</option>
+                            <option value="prim_fraction_compare">19. المقارنة بين كسرين أو عددين كسريين (دائرة / مربع)</option>
+                            <option value="prim_mixed_convert">20. التحويل بين العدد الكسري والكسر غير الاعتيادي</option>
+                            <option value="prim_proportion_fracs">21. التناسب باستعمال الكسور المتكافئة (ك / م)</option>
                         </optgroup>
                         <optgroup label="🇬🇧 اللغة الإنكليزية (أعلام الدول / مطابقة / صندوق كلمات)">
                             <option value="en_flags_missing">1. أعلام الدول العربية والعالمية + الحروف الناقصة</option>
@@ -4014,6 +4430,7 @@
             else if (s.paperSize === 'a5') sheet.classList.add('size-a5');
 
             sheet.classList.add('pt-weight-' + (s.pointWeight || 'semibold'));
+            sheet.classList.add('margins-' + (['narrow', 'normal', 'wide'].includes(s.pageMargins) ? s.pageMargins : 'narrow'));
             if (s.compactSpacing) sheet.classList.add('compact-spacing');
 
             const fontClassMap = {
@@ -4191,7 +4608,7 @@
             const questionsHtml = `<div class="flex-1 ${dividerClass}">${visibleBlocks.join('')}</div>`;
 
             const principalTitle = en ? 'Headmaster' : 'مدير المدرسة';
-            const teacherTitle = en ? 'Subject Teacher' : 'مدرس المادة';
+            const teacherTitle = en ? 'Subject Teacher' : (f.teacherTitle === 'none' ? '' : (f.teacherTitle || 'مدرس المادة'));
             const fStartAlign = en ? 'text-left' : 'text-right';
             const fEndAlign = en ? 'text-right' : 'text-left';
 
@@ -4209,7 +4626,7 @@
                     <div class="${fEndAlign}">
                         ${f.teacherName.trim() ? `
                             <div class="inline-block text-center">
-                                <div>${teacherTitle}</div>
+                                ${teacherTitle ? `<div>${escapeHtml(teacherTitle)}</div>` : ''}
                                 <div class="mt-1 font-semibold inline-edit" contenteditable="true" data-edit-kind="footer" data-field="teacherName">${escapeHtml(f.teacherName)}</div>
                             </div>
                         ` : ''}
@@ -4627,6 +5044,108 @@
                                 })] })
                             ]
                         })
+                    ]
+                };
+            }
+
+            if (key === 'math_primary4_full') {
+                return {
+                    lang: 'ar', mathStyle: 'ar', subject: 'الرياضيات', grade: 'الرابع الابتدائي',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'رياضيات الرابع الابتدائي — هيكل كامل (6 أسئلة)',
+                    questions: [
+                        mkQ({ branches: [
+                            mkBr({ text: 'اكتب كل عدد بالصورة الرقمية:', marks: '10', blocks: [mkBlk('prim_round_digital', { sign: '=', items: 'ثلاثة ملايين\nثمانية ملايين ومئتا ألف' })] }),
+                            mkBr({ text: 'اكتب اسم مرتبة الرقم الذي تحته خط وحدد قيمته المكانية:', marks: '10', blocks: [mkBlk('prim_place_value', { num: '5610212', posFromRight: '7', mode: 'both' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'استعمل جدول القيمة المكانية وأجد ناتج الجمع:', marks: '10', blocks: [mkBlk('prim_place_table_ops', { top: '456108', op: '+', bot: '68701' })] }),
+                            mkBr({ text: 'جد ناتج الطرح والضرب:', marks: '10', blocks: [mkBlk('prim_vertical_ops', { top1: '9000000', op1: '−', bot1: '6949035', top2: '96', op2: '×', bot2: '8', top3: '', op3: '×', bot3: '' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'حل الجملة العددية المفتوحة بإيجاد العدد المجهول:', marks: '10', blocks: [mkBlk('prim_open_sentence', { num1: '8000', op: '−', num2: '', result: '5000' })] }),
+                            mkBr({ text: 'قارن بين العددين مستعملاً ( > ، < ، = ):', marks: '10', blocks: [mkBlk('prim_compare', { a1: '17061', b1: '18016', a2: '918855', b2: '918855' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'أكمل النمط وصفه:', marks: '10', blocks: [mkBlk('prim_pattern_table', { cells: '30000 ,  , 50000 ,  , 70000 , ', desc: 'تزداد الأعداد بمقدار ............. في كل مرة' })] }),
+                            mkBr({ text: 'رتب الأعداد من الأصغر إلى الأكبر:', marks: '10', blocks: [mkBlk('prim_order_nums', { nums: '14769 , 14896 , 14894', showLines: 'yes' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'اكتب العدد بالصورة التحليلية:', marks: '10', blocks: [mkBlk('prim_expanded_form', { num: '5469151', boxes: '' })] }),
+                            mkBr({ text: 'قرّب كل عدد إلى أقرب ألف:', marks: '10', blocks: [mkBlk('prim_round_digital', { sign: '≈', items: '840421\n857901\n9657546' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'صنّف كلاً من الزوايا الآتية إلى (قائمة، حادة، منفرجة، مستقيمة):', marks: '10', blocks: [mkBlk('prim_angles', { a1: 'right', a2: 'acute', a3: 'obtuse', a4: 'straight', showLines: 'yes' })] }),
+                            mkBr({ text: 'حضر مباراة كرة القدم ١٩٤٣١ شخصاً من مشجعي الفريق الأول و١٧٤٣٢ شخصاً من مشجعي الفريق الثاني. ما عدد الأشخاص تقريباً الذين حضروا إلى الملعب؟', marks: '10' })
+                        ] })
+                    ]
+                };
+            }
+
+            if (key === 'math_primary4_chapters') {
+                return {
+                    lang: 'ar', mathStyle: 'ar', subject: 'الرياضيات', grade: 'الرابع الابتدائي',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'رياضيات الرابع الابتدائي — الكسور والهندسة والقياس (6 أسئلة)',
+                    questions: [
+                        mkQ({ branches: [
+                            mkBr({ text: 'ما الكسر الذي تمثله النقطة (م) على مستقيم الأعداد؟', marks: '10', blocks: [mkBlk('prim_fraction_number_line', { num: '3', den: '5' })] }),
+                            mkBr({ text: 'استعمل الشكل لأكتب كسرين متكافئين:', marks: '10', blocks: [mkBlk('prim_fraction_bars', { num1: '2', den1: '4', num2: '4', den2: '8' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'جد ناتج جمع الكسور بأبسط صورة:', marks: '10', blocks: [mkBlk('prim_multi_fracs', { fracs: [{ num: '7', den: '15', op: '+' }, { num: '7', den: '30', op: '' }] })] }),
+                            mkBr({ text: 'رتب الكسور من الأصغر إلى الأكبر:', marks: '10', points: [mkPt('٥/٨ ، ٣/٨ ، ٧/٨'), mkPt('قارن بين الكسرين مستعملاً ( > ، < ، = ): ٧/١٢ ◯ ٧/١٨')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'اكتب الجزء المظلل بصورة الكسر العشري:', marks: '10', blocks: [mkBlk('prim_decimal_bar', { shaded: '5', total: '10' })] }),
+                            mkBr({ text: 'اكتب كلاً مما يأتي على صورة كسر اعتيادي وكسر عشري:', marks: '10', points: [mkPt('سبعة وثلاثون جزءاً من مئة'), mkPt('ثمانية وتسعون جزءاً من مئة')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'أجد محيط ومساحة الشكل التالي باستعمال القانون:', marks: '10', blocks: [mkBlk('prim_perimeter_area', { shape: 'rectangle', length: '12', width: '6', ask: 'both' })] }),
+                            mkBr({ qType: 'truefalse', text: 'ضع علامة (صح) أو (خطأ) أمام كل عبارة:', marks: '10', points: [mkPt('أضلاع المربع جميعها متساوية وزواياه قوائم.'), mkPt('أقطار المستطيل متساوية.'), mkPt('أضلاع المستطيل جميعها متساوية.')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'جد ناتج القسمة:', marks: '10', blocks: [mkBlk('prim_long_div', { d1: '125', v1: '5', d2: '612', v2: '3', d3: '9000', v3: '9' })] }),
+                            mkBr({ text: 'أجب عما يأتي:', marks: '10', points: [mkPt('حوّط الأعداد التي تقبل القسمة على ٢: ١٠٩ ، ٢٠٧ ، ٨٩١ ، ٦٣٥ ، ٤٣٢ ، ٩٠'), mkPt('أجد عوامل العدد ٩.'), mkPt('أجد خمسة مضاعفات للعدد ٤.')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'املأ الفراغات التالية:', marks: '10', blocks: [mkBlk('prim_unit_conversions', {})] }),
+                            mkBr({ text: 'أرض زراعية مستطيلة الشكل طولها ٧٥ م وعرضها ٣٥ م. ما مساحتها؟', marks: '10' })
+                        ] })
+                    ]
+                };
+            }
+
+            if (key === 'math_primary6_full') {
+                return {
+                    lang: 'ar', mathStyle: 'ar', subject: 'الرياضيات', grade: 'السادس الابتدائي',
+                    note: 'ملاحظة: الإجابة عن خمسة أسئلة فقط، ولكل سؤال ( 20 درجة ) .',
+                    label: 'رياضيات السادس الابتدائي — هيكل كامل (6 أسئلة)',
+                    questions: [
+                        mkQ({ branches: [
+                            mkBr({ text: 'اكتب عدداً صحيحاً (لخمس فقط) مما يأتي:', marks: '10', points: [mkPt('درجة الحرارة (١٣) فوق الصفر .................'), mkPt('(١٥٠٠) دينار خسارة .................'), mkPt('بمستوى سطح البحر .................'), mkPt('ربح (٤٠٠٠) دينار .................'), mkPt('درجة الحرارة (١٥) تحت الصفر .................'), mkPt('بعمق (٧٣) متراً تحت سطح البحر .................')] }),
+                            mkBr({ text: 'جد ناتج الضرب والقسمة لكل مما يأتي:', marks: '10', points: [mkPt('(-١٧٣) × (-١٠)'), mkPt('(-٧٨) ÷ (٠)')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'حل كل تناسب مما يأتي باستعمال الكسور المتكافئة:', marks: '10', blocks: [mkBlk('prim_proportion_fracs', {})] }),
+                            mkBr({ text: 'رتب الأعداد من الأكبر إلى الأصغر (تنازلياً):', marks: '10', blocks: [mkBlk('prim_order_nums', { nums: '19 , -15 , 15 , -19', showLines: 'yes' })] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'جد ناتج كل مما يأتي باستعمال ترتيب العمليات:', marks: '10', blocks: [mkBlk('prim_multi_fracs', { fracs: [{ whole: '17', num: '1', den: '3', op: '×' }, { whole: '', num: '9', den: '22', op: '÷' }, { whole: '1', num: '1', den: '2', op: '' }] })] }),
+                            mkBr({ text: 'تفكر علياء في ثلاثة أعداد مختلفة من (١) إلى (٦) مجموعها (١٢). ما هذه الأعداد؟', marks: '10' })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'غواصة طولها (١٢٠) متراً رسمت صورة لها بمقياس ١/٥٠٠. ما طول الغواصة في الصورة؟', marks: '10' }),
+                            mkBr({ text: 'اكتب عبارة جبرية تمثل (لاثنين فقط) مما يأتي:', marks: '10', points: [mkPt('١٢ مضروباً في ك'), mkPt('أقل من م بعشرين'), mkPt('(ص + ٢٤) مقسوماً على ١٤')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'وزع مزارع ١٧ ١/٢ لتر من الحليب على علب بالتساوي، فاحتوت كل منها على ١/٤ لتر. ما عدد هذه العلب؟', marks: '10', blocks: [mkBlk('prim_multi_fracs', { fracs: [{ whole: '17', num: '1', den: '2', op: '÷' }, { whole: '', num: '1', den: '4', op: '' }] })] }),
+                            mkBr({ text: 'حل المعادلات التالية باستعمال العلاقة بين الجمع والطرح:', marks: '10', points: [mkPt('٤٧ + ب = ١٥٦'), mkPt('٧٦ - ج = ٥٠')] })
+                        ] }),
+                        mkQ({ branches: [
+                            mkBr({ text: 'استعمل الأنماط لإيجاد ناتج القسمة (لاثنين فقط):', marks: '10', points: [mkPt('٩٥٦٫٠ ÷ ١٠'), mkPt('٩٥٦٫٠ ÷ ١٠٠'), mkPt('٩٥٦٫٠ ÷ ١٠٠٠')] }),
+                            mkBr({ text: 'اكتب كل كسر عشري على صورة نسبة مئوية:', marks: '10', points: [mkPt('٠٫٩ = ........'), mkPt('٤٫٣ = ........')] })
+                        ] })
                     ]
                 };
             }
