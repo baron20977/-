@@ -6120,3 +6120,42 @@ try{
 }catch(e){}
 </script>
 </html>
+
+    <!-- عدّاد استخدام مجهول (GoatCounter): يحسب فتحات التطبيق والطباعة والتصدير فقط،
+         بدون أسماء وبدون أي محتوى من الأسئلة. العدّاد غير مفعّل حتى يُدخل كود موقع صاحب التطبيق. -->
+    <script>
+    (function () {
+        var GOATCOUNTER_CODE = 'basheer';
+        if (!GOATCOUNTER_CODE) return;
+        if (!/^https?:$/.test(location.protocol)) return;
+        if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+        window.goatcounter = {
+            path: '/question-creator',
+            title: 'منشئ الأسئلة',
+            referrer: ''
+        };
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://gc.zgo.at/count.js';
+        s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
+        document.head.appendChild(s);
+
+        function trackEvent(name) {
+            try {
+                if (window.goatcounter && window.goatcounter.count) {
+                    window.goatcounter.count({ path: name, title: name, event: true, no_session: true, referrer: '' });
+                }
+            } catch (e) { /* العدّاد لا يجب أن يعطّل التطبيق أبداً */ }
+        }
+        ['exportPDF', 'exportPNG', 'printSheet'].forEach(function (fn) {
+            if (typeof window[fn] === 'function') {
+                var original = window[fn];
+                window[fn] = function () {
+                    trackEvent(fn === 'printSheet' ? 'print' : fn === 'exportPDF' ? 'export-pdf' : 'export-png');
+                    return original.apply(this, arguments);
+                };
+            }
+        });
+    })();
+    </script>
