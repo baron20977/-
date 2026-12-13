@@ -156,6 +156,21 @@
       outline: 2px solid #dc2626;
     }
 
+    .all-class-title {
+      background-color: var(--tbl-header-bg);
+      border: 1.5px solid var(--tbl-border);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 10px;
+      margin-bottom: 5px;
+      color: var(--tbl-accent);
+      border-radius: 6px;
+    }
+    @media print {
+      .all-class-block { break-inside: avoid; page-break-inside: avoid; }
+    }
+
     .sched-footer {
       display: flex;
       justify-content: space-between;
@@ -228,6 +243,7 @@
       <div class="flex flex-wrap items-center gap-1.5">
         <button onclick="switchView('class')" id="view-btn-class" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white transition">🏫 جدول الشعبة</button>
         <button onclick="switchView('teacher')" id="view-btn-teacher" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">👨‍🏫 جدول المدرس</button>
+        <button onclick="switchView('all')" id="view-btn-all" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">👥 جدول الكادر الكامل</button>
         <button onclick="openSetupModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">⚙️ إدارة المدرسين والشعب</button>
         <button onclick="autoGenerateTimetable()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition">⚡ توزيع تلقائي ذكي</button>
       </div>
@@ -269,12 +285,13 @@
 
         <div class="sched-banner" id="sched-title-banner">الجدول الأسبوعي للدروس</div>
 
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <div id="single-table-wrap" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
           <table class="sched-table" id="main-sched-table">
             <thead id="sched-thead"></thead>
             <tbody id="sched-tbody"></tbody>
           </table>
         </div>
+        <div id="all-classes-wrap" style="display:none; flex-direction:column; gap:14px;"></div>
 
         <div class="sched-footer">
           <div>تنظيم الجدول: <span id="hdr-organizer" class="editable-inline" contenteditable="true" oninput="saveHeaderInfo()">الأستاذ بشير باسم عبدالله</span></div>
@@ -461,7 +478,10 @@
 
     function renderFilterSelect() {
       const sel = document.getElementById('active-filter-select');
-      if (currentView === 'class') {
+      if (currentView === 'all') {
+        sel.innerHTML = `<option value="all">كل الشعب (${state.classes.length})</option>`;
+        sel.value = 'all';
+      } else if (currentView === 'class') {
         sel.innerHTML = state.classes.map(c => `<option value="${c.id}">شعبة: ${c.name}</option>`).join('');
         if (!state.classes.some(c => c.id === activeFilterId) && state.classes.length) activeFilterId = state.classes[0].id;
       } else {
@@ -487,6 +507,36 @@
       }
       headHtml += `</tr>`;
       thead.innerHTML = headHtml;
+
+      const singleWrap = document.getElementById('single-table-wrap');
+      const allWrap = document.getElementById('all-classes-wrap');
+      if (currentView === 'all') {
+        banner.textContent = 'الجدول الأسبوعي للكادر — كل الشعب';
+        singleWrap.style.display = 'none';
+        allWrap.style.display = 'flex';
+        let allHtml = '';
+        for (const cls of state.classes) {
+          allHtml += `<div class="all-class-block"><div class="all-class-title">${cls.name}</div><table class="sched-table"><thead>${headHtml}</thead><tbody>`;
+          for (let d = 0; d < DAYS.length; d++) {
+            allHtml += `<tr><td class="day-cell">${DAYS[d]}</td>`;
+            for (let pp = 0; pp < pCount; pp++) {
+              const slot = getSlot(cls.id, d, pp);
+              const teacher = slot ? state.teachers.find(t => t.id === slot.teacherId) : null;
+              const conflictCls = slot ? findTeacherConflict(slot.teacherId, d, pp, cls.id) : null;
+              allHtml += `<td class="slot-cell ${conflictCls ? 'slot-conflict' : ''}" onclick="openSlotModal('${cls.id}', ${d}, ${pp})">${teacher ? `<div class="slot-subject">${slot.subject}</div><div class="slot-teacher">${teacher.name}</div>` : `<span class="text-slate-300 text-[10px] no-print">+ إضافة</span>`}</td>`;
+            }
+            if (showYard) {
+              allHtml += `<td class="yard-col"><div class="yard-input" contenteditable="true" oninput="updateYardMonitor(${d}, this.innerText)">${state.yardMonitors[d] || ''}</div></td>`;
+            }
+            allHtml += `</tr>`;
+          }
+          allHtml += `</tbody></table></div>`;
+        }
+        allWrap.innerHTML = allHtml || '<div style="text-align:center;font-weight:800;padding:20px;">لا توجد شعب بعد — أضف الشعب من إدارة المدرسين والشعب</div>';
+        return;
+      }
+      singleWrap.style.display = 'flex';
+      allWrap.style.display = 'none';
 
       let bodyHtml = '';
       if (currentView === 'class') {
@@ -654,6 +704,9 @@
         ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white transition'
         : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       document.getElementById('view-btn-teacher').className = view === 'teacher'
+        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white transition'
+        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      document.getElementById('view-btn-all').className = view === 'all'
         ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white transition'
         : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       renderFilterSelect();
