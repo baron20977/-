@@ -671,24 +671,36 @@
       }
       const pCount = state.periodsCount || 6;
       state.timetable = {};
+      let filledSlots = 0;
+      let emptySlots = 0;
 
       for (let d = 0; d < DAYS.length; d++) {
         for (let p = 0; p < pCount; p++) {
           const usedTeachersInSlot = new Set();
-          for (const cls of state.classes) {
+          // Rotate which class is served first each slot, so when there are
+          // fewer teachers than classes the empty slots are shared fairly
+          // instead of one class taking every teacher and the rest staying empty.
+          const offset = state.classes.length ? (d * pCount + p) % state.classes.length : 0;
+          const orderedClasses = state.classes.slice(offset).concat(state.classes.slice(0, offset));
+          for (const cls of orderedClasses) {
             const available = state.teachers.filter(t => !usedTeachersInSlot.has(t.id));
-            if (available.length === 0) continue;
+            if (available.length === 0) { emptySlots++; continue; }
             const shuffled = [...available].sort(() => Math.random() - 0.5);
             const chosen = shuffled[0];
             const subj = chosen.subjects[Math.floor(Math.random() * chosen.subjects.length)] || '';
             setSlot(cls.id, d, p, { teacherId: chosen.id, subject: subj });
             usedTeachersInSlot.add(chosen.id);
+            filledSlots++;
           }
         }
       }
       saveState();
       renderTable();
-      showToast('⚡ تم التوزيع التلقائي لجميع الشعب بدون أي تعارض!', 'success');
+      if (emptySlots > 0) {
+        showToast(`⚠️ تم التوزيع بدون تعارض، لكن بقيت ${emptySlots} حصة فارغة لأن عدد المدرسين (${state.teachers.length}) أقل من عدد الشعب (${state.classes.length})، والمدرس الواحد ما يكدر يدرّس شعبتين بنفس الحصة. أضف مدرسين أكثر حتى تمتلئ كل الحصص.`, 'error');
+      } else {
+        showToast('⚡ تم التوزيع التلقائي لجميع الشعب بدون أي تعارض!', 'success');
+      }
     }
 
     function clearCurrentSchedule() {
