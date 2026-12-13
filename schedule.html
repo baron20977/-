@@ -333,7 +333,7 @@
           <h3 class="text-sm font-extrabold text-slate-900 border-b pb-1.5">👨‍🏫 الكادر التدريسي والمواد</h3>
           <div class="grid grid-cols-2 gap-2">
             <input id="new-teacher-name" type="text" placeholder="اسم المدرس (مثلاً: أ. بشير)" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold" />
-            <input id="new-teacher-subject" type="text" placeholder="المادة (مثلاً: الأحياء)" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold" onkeydown="if(event.key==='Enter') addTeacher()" />
+            <input id="new-teacher-subject" type="text" placeholder="المواد (مثلاً: الأحياء، العلوم)" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold" onkeydown="if(event.key==='Enter') addTeacher()" />
           </div>
           <button onclick="addTeacher()" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">+ إضافة مدرس</button>
           <div id="teachers-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
@@ -368,12 +368,12 @@
         { id: 'c3', name: 'الثاني المتوسط أ' }
       ],
       teachers: [
-        { id: 't1', name: 'أ. بشير باسم', subject: 'الأحياء' },
-        { id: 't2', name: 'أ. علي حسن', subject: 'الرياضيات' },
-        { id: 't3', name: 'أ. محمد جاسم', subject: 'اللغة العربية' },
-        { id: 't4', name: 'أ. عمر خالد', subject: 'الإنكليزية' },
-        { id: 't5', name: 'أ. سعد كريم', subject: 'الاجتماعيات' },
-        { id: 't6', name: 'أ. أحمد طارق', subject: 'الإسلامية' }
+        { id: 't1', name: 'أ. بشير باسم', subjects: ['الأحياء'] },
+        { id: 't2', name: 'أ. علي حسن', subjects: ['الرياضيات'] },
+        { id: 't3', name: 'أ. محمد جاسم', subjects: ['اللغة العربية'] },
+        { id: 't4', name: 'أ. عمر خالد', subjects: ['الإنكليزية'] },
+        { id: 't5', name: 'أ. سعد كريم', subjects: ['الاجتماعيات'] },
+        { id: 't6', name: 'أ. أحمد طارق', subjects: ['الإسلامية'] }
       ],
       timetable: {}
     };
@@ -409,6 +409,23 @@
       if (!Array.isArray(state.yardMonitors) || state.yardMonitors.length < 5) {
         state.yardMonitors = ['', '', '', '', ''];
       }
+      // ترحيل البيانات القديمة: مادة واحدة -> قائمة مواد، وخانة قديمة (معرف مدرس) -> {teacherId, subject}
+      state.teachers = (state.teachers || []).map(t => ({
+        id: t.id,
+        name: t.name,
+        subjects: Array.isArray(t.subjects) && t.subjects.length ? t.subjects : (t.subject ? [t.subject] : [])
+      }));
+      for (const cid of Object.keys(state.timetable || {})) {
+        for (const d of Object.keys(state.timetable[cid] || {})) {
+          for (const pp of Object.keys(state.timetable[cid][d] || {})) {
+            const v = state.timetable[cid][d][pp];
+            if (typeof v === 'string') {
+              const t = state.teachers.find(x => x.id === v);
+              state.timetable[cid][d][pp] = t ? { teacherId: v, subject: t.subjects[0] || '' } : null;
+            }
+          }
+        }
+      }
       if (state.classes.length > 0) activeFilterId = state.classes[0].id;
     }
 
@@ -427,17 +444,17 @@
       return state.timetable?.[classId]?.[d]?.[p] || null;
     }
 
-    function setSlot(classId, d, p, teacherId) {
+    function setSlot(classId, d, p, slot) {
       if (!state.timetable[classId]) state.timetable[classId] = {};
       if (!state.timetable[classId][d]) state.timetable[classId][d] = {};
-      state.timetable[classId][d][p] = teacherId || null;
+      state.timetable[classId][d][p] = slot || null;
     }
 
     function findTeacherConflict(teacherId, dayIdx, periodIdx, excludeClassId = null) {
       if (!teacherId) return null;
       for (const cls of state.classes) {
         if (cls.id === excludeClassId) continue;
-        if (getSlot(cls.id, dayIdx, periodIdx) === teacherId) return cls;
+        if (getSlot(cls.id, dayIdx, periodIdx)?.teacherId === teacherId) return cls;
       }
       return null;
     }
@@ -448,7 +465,7 @@
         sel.innerHTML = state.classes.map(c => `<option value="${c.id}">شعبة: ${c.name}</option>`).join('');
         if (!state.classes.some(c => c.id === activeFilterId) && state.classes.length) activeFilterId = state.classes[0].id;
       } else {
-        sel.innerHTML = state.teachers.map(t => `<option value="${t.id}">${t.name} (${t.subject})</option>`).join('');
+        sel.innerHTML = state.teachers.map(t => `<option value="${t.id}">${t.name} (${t.subjects.join('، ')})</option>`).join('');
         if (!state.teachers.some(t => t.id === activeFilterId) && state.teachers.length) activeFilterId = state.teachers[0].id;
       }
       sel.value = activeFilterId;
@@ -479,13 +496,13 @@
         for (let d = 0; d < DAYS.length; d++) {
           bodyHtml += `<tr><td class="day-cell">${DAYS[d]}</td>`;
           for (let p = 0; p < pCount; p++) {
-            const tId = cls ? getSlot(cls.id, d, p) : null;
-            const teacher = state.teachers.find(t => t.id === tId);
-            const conflictCls = tId ? findTeacherConflict(tId, d, p, cls.id) : null;
+            const slot = cls ? getSlot(cls.id, d, p) : null;
+            const teacher = slot ? state.teachers.find(t => t.id === slot.teacherId) : null;
+            const conflictCls = slot ? findTeacherConflict(slot.teacherId, d, p, cls.id) : null;
             bodyHtml += `
               <td class="slot-cell ${conflictCls ? 'slot-conflict' : ''}" onclick="openSlotModal('${cls?.id}', ${d}, ${p})">
                 ${teacher ? `
-                  <div class="slot-subject">${teacher.subject}</div>
+                  <div class="slot-subject">${slot.subject}</div>
                   <div class="slot-teacher">${teacher.name}</div>
                 ` : `<span class="text-slate-300 text-[10px] no-print">+ إضافة</span>`}
               </td>`;
@@ -500,17 +517,20 @@
         }
       } else {
         const teacher = state.teachers.find(t => t.id === activeFilterId);
-        banner.textContent = teacher ? `جدول حصص المدرس: ${teacher.name} (${teacher.subject})` : 'جدول المدرس';
+        banner.textContent = teacher ? `جدول حصص المدرس: ${teacher.name} (${teacher.subjects.join('، ')})` : 'جدول المدرس';
 
         for (let d = 0; d < DAYS.length; d++) {
           bodyHtml += `<tr><td class="day-cell">${DAYS[d]}</td>`;
           for (let p = 0; p < pCount; p++) {
-            const assignedClasses = state.classes.filter(c => getSlot(c.id, d, p) === activeFilterId);
-            const hasConflict = assignedClasses.length > 1;
+            const assigned = state.classes
+              .map(c => ({ cls: c, slot: getSlot(c.id, d, p) }))
+              .filter(x => x.slot?.teacherId === activeFilterId);
+            const hasConflict = assigned.length > 1;
             bodyHtml += `
               <td class="slot-cell ${hasConflict ? 'slot-conflict' : ''}">
-                ${assignedClasses.length > 0 ? assignedClasses.map(c => `
-                  <div class="slot-subject">${c.name}</div>
+                ${assigned.length > 0 ? assigned.map(x => `
+                  <div class="slot-subject">${x.cls.name}</div>
+                  <div class="slot-teacher">${x.slot.subject}</div>
                 `).join('') : `<span class="text-slate-300 text-[10px]">فراغ</span>`}
               </td>`;
           }
@@ -533,13 +553,15 @@
       document.getElementById('slot-modal-sub').textContent = `${cls?.name} — يوم ${DAYS[dayIdx]} — الحصة ${PERIOD_NAMES[periodIdx]}`;
 
       const sel = document.getElementById('slot-teacher-select');
-      const curTId = getSlot(classId, dayIdx, periodIdx);
+      const curSlot = getSlot(classId, dayIdx, periodIdx);
       sel.innerHTML = `<option value="">-- بدون درس (فراغ) --</option>` +
-        state.teachers.map(t => {
+        state.teachers.flatMap(t => t.subjects.map(subj => {
           const busyIn = findTeacherConflict(t.id, dayIdx, periodIdx, classId);
           const tag = busyIn ? ` ⚠️ (مشغول في ${busyIn.name})` : '';
-          return `<option value="${t.id}" ${t.id === curTId ? 'selected' : ''}>${t.subject} — ${t.name}${tag}</option>`;
-        }).join('');
+          const val = `${t.id}|${subj}`;
+          const selAttr = (curSlot && curSlot.teacherId === t.id && curSlot.subject === subj) ? 'selected' : '';
+          return `<option value="${val}" ${selAttr}>${subj} — ${t.name}${tag}</option>`;
+        })).join('');
 
       checkSlotConflictPreview();
       const modal = document.getElementById('slot-modal');
@@ -549,7 +571,7 @@
 
     function checkSlotConflictPreview() {
       if (!editingSlot) return;
-      const tId = document.getElementById('slot-teacher-select').value;
+      const tId = document.getElementById('slot-teacher-select').value.split('|')[0];
       const warn = document.getElementById('slot-conflict-warning');
       const saveBtn = document.getElementById('slot-save-btn');
       const conflictCls = findTeacherConflict(tId, editingSlot.dayIdx, editingSlot.periodIdx, editingSlot.classId);
@@ -568,8 +590,9 @@
 
     function saveActiveSlot() {
       if (!editingSlot) return;
-      const tId = document.getElementById('slot-teacher-select').value;
-      setSlot(editingSlot.classId, editingSlot.dayIdx, editingSlot.periodIdx, tId || null);
+      const val = document.getElementById('slot-teacher-select').value;
+      const slot = val ? { teacherId: val.split('|')[0], subject: val.split('|').slice(1).join('|') } : null;
+      setSlot(editingSlot.classId, editingSlot.dayIdx, editingSlot.periodIdx, slot);
       saveState();
       closeSlotModal();
       renderTable();
@@ -607,7 +630,8 @@
             if (available.length === 0) continue;
             const shuffled = [...available].sort(() => Math.random() - 0.5);
             const chosen = shuffled[0];
-            setSlot(cls.id, d, p, chosen.id);
+            const subj = chosen.subjects[Math.floor(Math.random() * chosen.subjects.length)] || '';
+            setSlot(cls.id, d, p, { teacherId: chosen.id, subject: subj });
             usedTeachersInSlot.add(chosen.id);
           }
         }
@@ -685,7 +709,7 @@
 
       document.getElementById('teachers-list').innerHTML = state.teachers.map(t => `
         <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold">
-          <span>${t.name} <span class="text-indigo-700">(${t.subject})</span></span>
+          <span>${t.name} <span class="text-indigo-700">(${t.subjects.join('، ')})</span></span>
           <button onclick="deleteTeacher('${t.id}')" class="text-rose-600 hover:text-rose-800 font-extrabold px-1">حذف</button>
         </div>`).join('');
     }
@@ -711,9 +735,15 @@
       const nInp = document.getElementById('new-teacher-name');
       const sInp = document.getElementById('new-teacher-subject');
       const name = nInp.value.trim();
-      const subject = sInp.value.trim();
-      if (!name || !subject) return;
-      state.teachers.push({ id: 't_' + Date.now(), name, subject });
+      const subjects = sInp.value.split(/[،,\/]/).map(x => x.trim()).filter(Boolean);
+      if (!name || subjects.length === 0) return;
+      const existing = state.teachers.find(t => t.name === name);
+      if (existing) {
+        for (const subj of subjects) if (!existing.subjects.includes(subj)) existing.subjects.push(subj);
+        showToast('تمت إضافة المادة لنفس المدرس', 'success');
+      } else {
+        state.teachers.push({ id: 't_' + Date.now(), name, subjects });
+      }
       nInp.value = '';
       sInp.value = '';
       saveState();
