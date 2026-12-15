@@ -111,7 +111,7 @@ body {
 
 		
 <script>
-const WASM_PARTS = ["index.wasm.b64.part1", "index.wasm.b64.part2", "index.wasm.b64.part3", "index.wasm.b64.part4"];
+const WASM_PARTS = ["index.wasm.gz.b64.part1", "index.wasm.gz.b64.part2", "index.wasm.gz.b64.part3"];
 function b64ToBytes(b64) {
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
@@ -132,9 +132,11 @@ window.__gameFiles = (async () => {
     return bytes;
   }));
   const total = parts.reduce((a, b) => a + b.length, 0);
-  const wasm = new Uint8Array(total);
+  const gz = new Uint8Array(total);
   let off = 0;
-  for (const part of parts) { wasm.set(part, off); off += part.length; }
+  for (const part of parts) { gz.set(part, off); off += part.length; }
+  const wasmStream = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const wasm = new Uint8Array(await new Response(wasmStream).arrayBuffer());
   const pck = await fetchB64('index.pck.b64');
   return { wasm, pck };
 })();
