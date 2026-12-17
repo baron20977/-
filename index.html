@@ -651,6 +651,16 @@
             page-break-inside: avoid;
         }
 
+        /* ضغط إضافي خفيف يُفعَّل تلقائياً فقط إذا كان سيُدخل الورقة في صفحة واحدة */
+        .exam-sheet.auto-tight { line-height: 1.34 !important; }
+        .exam-sheet.auto-tight .exam-q-block { padding-top: 4px !important; padding-bottom: 4px !important; }
+        .exam-sheet.auto-tight .branch-item { margin-top: 4px !important; }
+        .exam-sheet.auto-tight .exam-points-list { margin-top: 1px !important; }
+        .exam-sheet.auto-tight .exam-points-list > div { margin-top: 1px !important; }
+        .exam-sheet.auto-tight .paper-header { padding-bottom: 6px !important; }
+        .exam-sheet.auto-tight .paper-note-wrap { padding-top: 4px !important; padding-bottom: 4px !important; }
+        .exam-sheet.auto-tight .paper-footer { padding-top: 8px !important; }
+
         /* ضبط معادلات KaTeX للوضوح والطباعة */
         .katex {
             font-size: 1.12em !important;
@@ -821,7 +831,7 @@
                 width: 210mm !important;
                 min-width: 210mm !important;
                 max-width: 210mm !important;
-                min-height: 297mm !important;
+                min-height: 296mm !important;
                 padding: var(--sheet-pad-y) var(--sheet-pad-x) !important;
             }
             #exam-sheet.compact-spacing {
@@ -832,7 +842,7 @@
                 width: 148mm !important;
                 min-width: 148mm !important;
                 max-width: 148mm !important;
-                min-height: 210mm !important;
+                min-height: 209mm !important;
             }
         }
 
@@ -2290,22 +2300,40 @@
 
         // عرض الكسور داخل نص المسألة نفسها بصورة مكدسة (بسط فوق مقام)
         // مثال: ١٧ ١/٢ يظهر عدداً كسرياً داخل الجملة، والعدد الصحيح بجهة اليسار
+        // تحويل أرقام النص المعروض حسب إعداد شكل الأرقام، مع حماية الصيغ الكيميائية
+        // والنص الإنجليزي: أي رقم ملتصق بحرف لاتيني (H2SO4, V5, 2H2O) يبقى كما هو،
+        // والأرقام السفلية (₂₃) لا تُمس أصلاً لأنها رموز مختلفة.
+        function fmtText(val) {
+            const s = String(val == null ? '' : val);
+            const toArabic = !isEnglish() && state.settings.numerals === 'arabic';
+            const digitRe = toArabic ? /[0-9]/ : /[٠-٩]/;
+            if (!digitRe.test(s)) return s;
+            return s.replace(/[0-9٠-٩]+/g, (run, offset, whole) => {
+                const before = offset > 0 ? whole[offset - 1] : '';
+                const after = whole[offset + run.length] || '';
+                if (/[A-Za-z]/.test(before) || /[A-Za-z]/.test(after)) return run;
+                return toArabic
+                    ? run.replace(/[0-9]/g, d => ARABIC_DIGITS[parseInt(d, 10)])
+                    : run.replace(/[٠-٩]/g, d => String(ARABIC_DIGITS.indexOf(d)));
+            });
+        }
+
         function renderTextWithFractions(text) {
             const raw = String(text || '');
-            if (isEnglish() || !raw.includes('/')) return escapeHtml(raw);
-            const fracHtml = (num, den) => `<span class="ar-frac inline-frac"><span class="ar-frac-num">${escapeHtml(num)}</span><span class="ar-frac-den">${escapeHtml(den)}</span></span>`;
+            if (isEnglish() || !raw.includes('/')) return escapeHtml(fmtText(raw));
+            const fracHtml = (num, den) => `<span class="ar-frac inline-frac"><span class="ar-frac-num">${escapeHtml(fmtText(num))}</span><span class="ar-frac-den">${escapeHtml(fmtText(den))}</span></span>`;
             const pattern = /(?<![0-9٠-٩\/])(?:([0-9٠-٩]+)\s+)?([0-9٠-٩]+)\s*\/\s*([0-9٠-٩]+)(?![0-9٠-٩]|\/[0-9٠-٩])/g;
             let out = '';
             let last = 0;
             let m;
             while ((m = pattern.exec(raw)) !== null) {
-                out += escapeHtml(raw.slice(last, m.index));
+                out += escapeHtml(fmtText(raw.slice(last, m.index)));
                 out += m[1]
-                    ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${escapeHtml(m[1])}</span>${fracHtml(m[2], m[3])}</span>`
+                    ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${escapeHtml(fmtText(m[1]))}</span>${fracHtml(m[2], m[3])}</span>`
                     : fracHtml(m[2], m[3]);
                 last = m.index + m[0].length;
             }
-            out += escapeHtml(raw.slice(last));
+            out += escapeHtml(fmtText(raw.slice(last)));
             return out;
         }
 
@@ -2647,11 +2675,11 @@
         }
 
         function renderArabicRootHtml(coef, rad, idx) {
-            const c = escapeHtml(toArabicDigitsStr((coef || '').trim()));
-            const r = escapeHtml(toArabicDigitsStr((rad || '').trim()));
-            if (!r && !c) return '١';
+            const c = escapeHtml(fmtText((coef || '').trim()));
+            const r = escapeHtml(fmtText((rad || '').trim()));
+            if (!r && !c) return fmtText('١');
             if (idx === '0' || !r) return c || r;
-            const idxHtml = idx === '3' ? '<span class="ar-root-idx">٣</span>' : '';
+            const idxHtml = idx === '3' ? `<span class="ar-root-idx">${fmtText('٣')}</span>` : '';
             return `<span class="ar-math-wrap" style="gap:2px;">${c ? `<span>${c}</span>` : ''}<span class="ar-root">${idxHtml}<span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">${r}</span></span></span>`;
         }
 
@@ -2896,7 +2924,7 @@
             const isArMath = state.settings.mathStyle === 'ar';
 
             // عرض قوالب رياضيات المرحلة الابتدائية العراقية (بأرقام عربية هندية واضحة)
-            const pFmt = (s) => isEnglish() ? String(s || '') : toArabicDigitsStr(s || '');
+            const pFmt = (s) => fmtText(s || '');
 
             if (t === 'prim_vertical_ops') {
                 const ops = [];
@@ -3326,11 +3354,11 @@
                     const cells = parsedRows.map(r => {
                         const padded = [...r];
                         while (padded.length < maxCols) padded.push('');
-                        return padded.map(c => `<span>${escapeHtml(toArabicDigitsStr(c))}</span>`).join('');
+                        return padded.map(c => `<span>${escapeHtml(fmtText(c))}</span>`).join('');
                     }).join('');
                     return `<div class="my-2 text-center" style="font-size: ${pointFontPx}px;">
                         <span class="ar-matrix-wrap">
-                            ${nm ? `<span>${escapeHtml(toArabicDigitsStr(nm))}</span>` : ''}
+                            ${nm ? `<span>${escapeHtml(fmtText(nm))}</span>` : ''}
                             <span class="ar-matrix-grid ${cls}" style="grid-template-columns: repeat(${maxCols}, minmax(22px, auto));">${cells}</span>
                         </span>
                     </div>`;
@@ -3344,10 +3372,10 @@
 
             if (t === 'math_frac') {
                 if (isArMath) {
-                    const bef = escapeHtml(toArabicDigitsStr((d.before || '').trim()));
-                    const num = escapeHtml(toArabicDigitsStr((d.num || 'أ').trim()));
-                    const den = escapeHtml(toArabicDigitsStr((d.den || 'ب').trim()));
-                    const aft = escapeHtml(toArabicDigitsStr((d.after || '').trim()));
+                    const bef = escapeHtml(fmtText((d.before || '').trim()));
+                    const num = escapeHtml(fmtText((d.num || 'أ').trim()));
+                    const den = escapeHtml(fmtText((d.den || 'ب').trim()));
+                    const aft = escapeHtml(fmtText((d.after || '').trim()));
                     return `<div class="my-2 text-center" style="font-size: ${pointFontPx}px;">
                         <span class="ar-math-wrap">
                             ${bef ? `<span>${bef}</span>` : ''}
@@ -3366,10 +3394,10 @@
 
             if (t === 'math_two_fracs') {
                 if (isArMath) {
-                    const n1 = escapeHtml(toArabicDigitsStr((d.num1 || '').trim()));
-                    const d1 = escapeHtml(toArabicDigitsStr((d.den1 || '').trim()));
-                    const n2 = escapeHtml(toArabicDigitsStr((d.num2 || '').trim()));
-                    const d2 = escapeHtml(toArabicDigitsStr((d.den2 || '').trim()));
+                    const n1 = escapeHtml(fmtText((d.num1 || '').trim()));
+                    const d1 = escapeHtml(fmtText((d.den1 || '').trim()));
+                    const n2 = escapeHtml(fmtText((d.num2 || '').trim()));
+                    const d2 = escapeHtml(fmtText((d.den2 || '').trim()));
                     return `<div class="my-2 text-center" style="font-size: ${pointFontPx}px;">
                         <span class="ar-math-wrap">
                             <span class="ar-frac"><span class="ar-frac-num">${n1}</span><span class="ar-frac-den">${d1}</span></span>
@@ -3412,7 +3440,7 @@
 
             if (t === 'math_quad') {
                 if (isArMath) {
-                    let arExpr = escapeHtml(toArabicDigitsStr((d.expr || '').trim()));
+                    let arExpr = escapeHtml(fmtText((d.expr || '').trim()));
                     arExpr = arExpr.replace(/\^([٠-٩a-zA-Z0-9+-]+)/g, '<sup>$1</sup>');
                     arExpr = arExpr.replace(/∛([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-idx">٣</span><span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">$1</span></span>');
                     arExpr = arExpr.replace(/√([٠-٩a-zA-Z0-9+-]+)/g, '<span class="ar-root"><span class="ar-root-sign"><svg viewBox="0 0 14 22" preserveAspectRatio="none"><path d="M13 13 L10 11 L7 20 L1 1.2 L0 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="ar-root-body">$1</span></span>');
@@ -4425,7 +4453,7 @@
                     const lbl = getPointLabel(idx, target.pointsNumbering);
                     return `<span class="inline-flex items-baseline gap-1 ${marginCls} mb-1">
                         ${lbl ? `<span class="font-bold">${lbl}</span>` : ''}
-                        <span class="inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(p.text)}</span>
+                        <span class="inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(fmtText(p.text))}</span>
                     </span>`;
                 }).join('');
                 return `<div class="exam-points-list ${padCls} mt-1.5 flex flex-wrap items-baseline" style="font-size: ${pointFontPx}px;">${items}</div>`;
@@ -4439,19 +4467,19 @@
                         .filter(o => o.text !== '');
 
                     const optsInline = nonEmptyOpts.length > 0
-                        ? ` <span class="font-semibold">( ${nonEmptyOpts.map(o => `${o.letter}- <span class="inline-edit" contenteditable="true" data-edit-kind="mcq-opt" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}" data-opt-idx="${o.oi}">${escapeHtml(o.text)}</span>`).join(' &nbsp;&nbsp; ')} )</span>`
+                        ? ` <span class="font-semibold">( ${nonEmptyOpts.map(o => `${o.letter}- <span class="inline-edit" contenteditable="true" data-edit-kind="mcq-opt" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}" data-opt-idx="${o.oi}">${escapeHtml(fmtText(o.text))}</span>`).join(' &nbsp;&nbsp; ')} )</span>`
                         : '';
 
                     const belowPad = en ? 'pl-5' : 'pr-5';
                     const optsBelow = nonEmptyOpts.length > 0
-                        ? `<div class="${belowPad} mt-0.5 flex flex-wrap gap-x-6 gap-y-0.5 font-semibold">${nonEmptyOpts.map(o => `<span>${o.letter}- <span class="inline-edit" contenteditable="true" data-edit-kind="mcq-opt" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}" data-opt-idx="${o.oi}">${escapeHtml(o.text)}</span></span>`).join('')}</div>`
+                        ? `<div class="${belowPad} mt-0.5 flex flex-wrap gap-x-6 gap-y-0.5 font-semibold">${nonEmptyOpts.map(o => `<span>${o.letter}- <span class="inline-edit" contenteditable="true" data-edit-kind="mcq-opt" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}" data-opt-idx="${o.oi}">${escapeHtml(fmtText(o.text))}</span></span>`).join('')}</div>`
                         : '';
 
                     return `
                         <div class="mt-1.5">
                             <div class="flex items-start gap-2">
                                 ${lbl ? `<span class="font-bold shrink-0">${lbl}</span>` : ''}
-                                <div class="flex-1 whitespace-pre-wrap break-words"><span class="inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(p.text)}</span>${target.mcqDisplay !== 'below' ? optsInline : ''}</div>
+                                <div class="flex-1 whitespace-pre-wrap break-words"><span class="inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(fmtText(p.text))}</span>${target.mcqDisplay !== 'below' ? optsInline : ''}</div>
                             </div>
                             ${target.mcqDisplay === 'below' ? optsBelow : ''}
                         </div>
@@ -4468,7 +4496,7 @@
                         <div class="flex items-start justify-between gap-4 mt-1.5">
                             <div class="flex items-start gap-2 flex-1">
                                 ${lbl ? `<span class="font-bold shrink-0">${lbl}</span>` : ''}
-                                <div class="flex-1 whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(p.text)}</div>
+                                <div class="flex-1 whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(fmtText(p.text))}</div>
                             </div>
                             ${showBrackets ? `<div class="font-bold shrink-0 whitespace-nowrap select-none">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</div>` : ''}
                         </div>
@@ -4482,7 +4510,7 @@
                 return `
                     <div class="flex items-start gap-2 mt-1.5">
                         ${lbl ? `<span class="font-bold shrink-0">${lbl}</span>` : ''}
-                        <div class="flex-1 whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(p.text)}</div>
+                        <div class="flex-1 whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="point" data-q-id="${qId}" ${brAttr} data-pt-id="${p.id}">${escapeHtml(fmtText(p.text))}</div>
                     </div>
                 `;
             }).join('');
@@ -4565,6 +4593,7 @@
                 } else {
                     content.removeAttribute('contenteditable');
                 }
+                fitSheetToOnePage();
                 applyStageScale();
                 return;
             }
@@ -4599,18 +4628,18 @@
             const lblDat = en ? 'Date: ' : 'التاريخ: ';
 
             const startCol = [
-                h.adminTitle.trim() ? `<div class="font-bold inline-edit" contenteditable="true" data-edit-kind="header" data-field="adminTitle">${escapeHtml(h.adminTitle)}</div>` : '',
-                h.school.trim() ? `<div class="font-bold inline-edit" contenteditable="true" data-edit-kind="header" data-field="school">${escapeHtml(h.school)}</div>` : ''
+                h.adminTitle.trim() ? `<div class="font-bold inline-edit" contenteditable="true" data-edit-kind="header" data-field="adminTitle">${escapeHtml(fmtText(h.adminTitle))}</div>` : '',
+                h.school.trim() ? `<div class="font-bold inline-edit" contenteditable="true" data-edit-kind="header" data-field="school">${escapeHtml(fmtText(h.school))}</div>` : ''
             ].filter(Boolean).join('');
 
             const centerCol = [
-                h.examTitle.trim() ? `<div class="font-extrabold text-[1.06em] inline-edit" contenteditable="true" data-edit-kind="header" data-field="examTitle">${escapeHtml(h.examTitle)}</div>` : '',
+                h.examTitle.trim() ? `<div class="font-extrabold text-[1.06em] inline-edit" contenteditable="true" data-edit-kind="header" data-field="examTitle">${escapeHtml(fmtText(h.examTitle))}</div>` : '',
                 h.academicYear.trim() ? `<div class="font-bold mt-0.5 inline-edit" contenteditable="true" data-edit-kind="header" data-field="academicYear">${escapeHtml(fmtNum(h.academicYear))}</div>` : ''
             ].filter(Boolean).join('');
 
             const endCol = [
-                h.subject.trim() ? `<div class="font-bold">${lblSub}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="subject">${escapeHtml(h.subject)}</span></div>` : '',
-                h.grade.trim() ? `<div class="font-bold">${lblGrd}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="grade">${escapeHtml(h.grade)}</span></div>` : '',
+                h.subject.trim() ? `<div class="font-bold">${lblSub}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="subject">${escapeHtml(fmtText(h.subject))}</span></div>` : '',
+                h.grade.trim() ? `<div class="font-bold">${lblGrd}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="grade">${escapeHtml(fmtText(h.grade))}</span></div>` : '',
                 h.time.trim() ? `<div class="font-semibold">${lblTim}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="time">${escapeHtml(fmtNum(h.time))}</span></div>` : '',
                 h.date.trim() ? `<div class="font-semibold">${lblDat}<span class="inline-edit" contenteditable="true" data-edit-kind="header" data-field="date">${escapeHtml(fmtNum(h.date))}</span></div>` : ''
             ].filter(Boolean).join('');
@@ -4625,8 +4654,8 @@
             ` : '';
 
             const noteHtml = h.note.trim() ? `
-                <div class="text-center font-bold py-2" style="font-size: ${sz.point}px;">
-                    <span class="paper-note border-b border-black/70 pb-0.5 px-2 inline-edit" contenteditable="true" data-edit-kind="header" data-field="note">${escapeHtml(fmtNum(h.note))}</span>
+                <div class="paper-note-wrap text-center font-bold py-2" style="font-size: ${sz.point}px;">
+                    <span class="paper-note border-b border-black/70 pb-0.5 px-2 inline-edit" contenteditable="true" data-edit-kind="header" data-field="note">${escapeHtml(fmtText(h.note))}</span>
                 </div>
             ` : '';
 
@@ -4663,7 +4692,7 @@
                                     <div class="flex-1 font-bold leading-snug">
                                         <span>${branchPrefix}</span>
                                         <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="text">${renderTextWithFractions(br.text)}</span>
-                                        ${br.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="instruction">${escapeHtml(br.instruction.trim())}</span> )</span>` : ''}
+                                        ${br.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="instruction">${escapeHtml(fmtText(br.instruction.trim()))}</span> )</span>` : ''}
                                     </div>
                                     ${brMarks ? `<div class="font-bold shrink-0 whitespace-nowrap inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-br-id="${br.id}" data-field="marks">${escapeHtml(brMarks)}</div>` : ''}
                                 </div>
@@ -4687,7 +4716,7 @@
                                 <div class="flex-1 font-bold leading-snug">
                                     <span>${qPrefix}${qNumStr} / </span>
                                     <span class="whitespace-pre-wrap break-words inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="text">${renderTextWithFractions(q.text)}</span>
-                                    ${q.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="instruction">${escapeHtml(q.instruction.trim())}</span> )</span>` : ''}
+                                    ${q.instruction.trim() ? `<span class="${instrMargin} font-bold">( <span class="inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="instruction">${escapeHtml(fmtText(q.instruction.trim()))}</span> )</span>` : ''}
                                 </div>
                                 ${qMarks ? `<div class="font-bold shrink-0 whitespace-nowrap inline-edit" contenteditable="true" data-edit-kind="target" data-q-id="${q.id}" data-field="marks">${escapeHtml(qMarks)}</div>` : ''}
                             </div>
@@ -4708,21 +4737,21 @@
             const fEndAlign = en ? 'text-right' : 'text-left';
 
             const footerHtml = hasFooter ? `
-                <div class="mt-auto pt-4 border-t-[1.5px] border-black grid grid-cols-3 gap-3 items-start text-center font-bold" style="font-size: ${sz.header}px;">
+                <div class="paper-footer mt-auto pt-4 border-t-[1.5px] border-black grid grid-cols-3 gap-3 items-start text-center font-bold" style="font-size: ${sz.header}px;">
                     <div class="${fStartAlign}">
                         ${f.principalName.trim() ? `
                             <div>${principalTitle}</div>
-                            <div class="mt-1 font-semibold inline-edit" contenteditable="true" data-edit-kind="footer" data-field="principalName">${escapeHtml(f.principalName)}</div>
+                            <div class="mt-1 font-semibold inline-edit" contenteditable="true" data-edit-kind="footer" data-field="principalName">${escapeHtml(fmtText(f.principalName))}</div>
                         ` : ''}
                     </div>
                     <div class="text-center self-center">
-                        ${f.wish.trim() ? `<div class="inline-edit" contenteditable="true" data-edit-kind="footer" data-field="wish">${escapeHtml(f.wish)}</div>` : ''}
+                        ${f.wish.trim() ? `<div class="inline-edit" contenteditable="true" data-edit-kind="footer" data-field="wish">${escapeHtml(fmtText(f.wish))}</div>` : ''}
                     </div>
                     <div class="${fEndAlign}">
                         ${f.teacherName.trim() ? `
                             <div class="inline-block text-center">
                                 ${teacherTitle ? `<div>${escapeHtml(teacherTitle)}</div>` : ''}
-                                <div class="mt-1 font-semibold inline-edit" contenteditable="true" data-edit-kind="footer" data-field="teacherName">${escapeHtml(f.teacherName)}</div>
+                                <div class="mt-1 font-semibold inline-edit" contenteditable="true" data-edit-kind="footer" data-field="teacherName">${escapeHtml(fmtText(f.teacherName))}</div>
                             </div>
                         ` : ''}
                     </div>
@@ -4746,7 +4775,39 @@
             } else {
                 content.innerHTML = fullBody;
             }
+            fitSheetToOnePage();
+            scheduleFitRetry();
             applyStageScale();
+        }
+
+        // إدخال الورقة في صفحة واحدة تلقائياً عند تجاوزها بقليل (ترويسة كاملة مثلاً):
+        // يُجرَّب ضغط المسافات الموجود أصلاً ثم ضغط إضافي خفيف، ولا يُبقى أيٌّ منهما
+        // إلا إذا حقق صفحة واحدة فعلاً، حتى لا تتغير أوراق طويلة تحتاج صفحتين أصلاً.
+        // بهذا يبقى التذييل ظاهراً أسفل الصفحة نفسها ولا ينزل سؤال أخير وحده لصفحة ثانية.
+        function fitSheetToOnePage() {
+            const sheet = document.getElementById('exam-sheet');
+            if (!sheet || sheet.offsetHeight === 0) return; // المعاينة مخفية (تبويب المحرر)
+            const s = state.settings;
+            if (s.paperSize === 'a4-compact' || (s.splitMode && s.splitMode !== 'none')) return;
+            const target = s.paperSize === 'a5' ? 794 : 1123;
+            sheet.classList.remove('auto-tight');
+            if (!s.compactSpacing) sheet.classList.remove('compact-spacing');
+            if (sheet.offsetHeight <= target + 2) return;
+            sheet.classList.add('compact-spacing');
+            if (sheet.offsetHeight <= target + 2) return;
+            sheet.classList.add('auto-tight');
+            if (sheet.offsetHeight <= target + 2) return;
+            // لم تدخل في صفحة واحدة حتى مع الضغط: أعد المسافات الأصلية كما اختارها المعلم
+            sheet.classList.remove('auto-tight');
+            if (!s.compactSpacing) sheet.classList.remove('compact-spacing');
+        }
+
+        // الخطوط وأنماط Tailwind قد تستقر بعد الرسم بقليل فيتغير الارتفاع،
+        // فأعد القياس مرة واحدة بعد استقرارها حتى لا يفوت الضبط.
+        let fitRetryTimer = null;
+        function scheduleFitRetry() {
+            if (fitRetryTimer) clearTimeout(fitRetryTimer);
+            fitRetryTimer = setTimeout(() => { fitSheetToOnePage(); applyStageScale(); }, 450);
         }
 
         // =========================================================
@@ -5003,10 +5064,10 @@
         }
 
         function printSheet() {
-            renderSheet();
             if (window.innerWidth < 1024) {
                 switchMobileTab('preview');
             }
+            renderSheet();
             // استدعاء مباشر بدون تأخير حتى لا يحجبه اختصار الشاشة الرئيسية في الآيفون
             try {
                 window.print();
@@ -5031,6 +5092,7 @@
                 pr.classList.add('flex');
                 prBtn.className = 'flex-1 py-2 text-xs font-bold rounded-xl bg-teal-600 text-white shadow transition';
                 edBtn.className = 'flex-1 py-2 text-xs font-bold rounded-xl bg-slate-700 text-slate-300 transition';
+                fitSheetToOnePage();
                 applyStageScale();
             } else {
                 pr.classList.add('hidden');
@@ -5982,7 +6044,13 @@
             bindStaticInputs();
             renderEditor();
             renderSheet();
+            // بعد وصول الخطوط قد يتغير ارتفاع الورقة، فأعد ضبط الصفحة الواحدة
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => { fitSheetToOnePage(); applyStageScale(); });
+            }
         });
+
+        window.addEventListener('beforeprint', () => { fitSheetToOnePage(); });
 
         window.addEventListener('resize', () => {
             if (window.innerWidth >= 1024) {
