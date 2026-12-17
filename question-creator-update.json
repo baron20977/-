@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "latestVersionCode": 2,
+  "latestVersionName": "1.1",
+  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.1.apk.b64",
+  "apkEncoding": "base64",
+  "apkSha256": "6f84ee4f8ed93928900cd1a7ef4583c87b2528101bcb4fe27b0a2468fc057f88",
+  "releaseNotes": "إضافة هياكل جاهزة: أحياء وكيمياء أول وثاني متوسط – نصف السنة، مع نظام تحديث تلقائي وهياكل جديدة تصل دون تثبيت جديد.",
+  "remoteSkeletons": []
+}
