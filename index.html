@@ -835,6 +835,22 @@
                 min-height: 210mm !important;
             }
         }
+
+        /* ===== ألوان الورقة والترويسات (نفس خاصية APK) ===== */
+        .exam-sheet { --paper-accent:#111827; --paper-soft:#f8fafc; --paper-line:#111827; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+        .exam-sheet.paper-theme-teal { --paper-accent:#0f766e; --paper-soft:#f0fdfa; --paper-line:#0f766e; }
+        .exam-sheet.paper-theme-indigo { --paper-accent:#4338ca; --paper-soft:#eef2ff; --paper-line:#4338ca; }
+        .exam-sheet.paper-theme-rose { --paper-accent:#be123c; --paper-soft:#fff1f2; --paper-line:#be123c; }
+        .exam-sheet.paper-theme-amber { --paper-accent:#b45309; --paper-soft:#fffbeb; --paper-line:#b45309; }
+        .exam-sheet.paper-theme-violet { --paper-accent:#7c3aed; --paper-soft:#f5f3ff; --paper-line:#7c3aed; }
+        .exam-sheet:not(.paper-theme-classic) .paper-header { border-bottom-color:var(--paper-line) !important; }
+        .exam-sheet:not(.paper-theme-classic) .paper-note { border-bottom-color:var(--paper-accent) !important; color:var(--paper-accent); }
+        .exam-sheet.header-style-banner .paper-header { background:var(--paper-accent); color:#fff; border-bottom:none !important; border-radius:12px; padding:12px 16px; margin-bottom:6px; }
+        .exam-sheet.header-style-banner .paper-header * { color:#fff !important; }
+        .exam-sheet.header-style-framed .paper-header { background:var(--paper-soft); border:2px solid var(--paper-accent); border-radius:12px; padding:12px 16px; margin-bottom:6px; }
+        .exam-sheet.header-style-minimal .paper-header { border-bottom:4px solid var(--paper-accent) !important; padding-bottom:8px; }
+        .exam-sheet:not(.paper-theme-classic) .sheet-inner.with-border-simple,
+        .exam-sheet:not(.paper-theme-classic) .sheet-inner.with-border-double { border-color:var(--paper-accent) !important; }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -1062,6 +1078,29 @@
                             <option value="narrow">ضيقة (موصى بها للطباعة)</option>
                             <option value="normal">عادية</option>
                             <option value="wide">واسعة</option>
+                        </select>
+                    </label>
+                    <label class="flex items-center justify-between bg-rose-50/70 px-3 py-2 rounded-xl border border-rose-200 cursor-pointer">
+                        <span class="text-xs font-bold text-rose-950">🎨 لون ورقة الأسئلة</span>
+                        <select id="set-paperTheme" onchange="updateSetting('paperTheme', this.value)"
+                            class="rounded-lg border border-rose-300 bg-white px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none">
+                            <option value="classic">كلاسيكي (أسود وأبيض)</option>
+                            <option value="teal">زمردي</option>
+                            <option value="indigo">نيلي</option>
+                            <option value="rose">وردي</option>
+                            <option value="amber">ذهبي</option>
+                            <option value="violet">بنفسجي</option>
+                        </select>
+                    </label>
+
+                    <label class="flex items-center justify-between bg-cyan-50/70 px-3 py-2 rounded-xl border border-cyan-200 cursor-pointer">
+                        <span class="text-xs font-bold text-cyan-950">🏷️ نمط ترويسة الورقة</span>
+                        <select id="set-headerStyle" onchange="updateSetting('headerStyle', this.value)"
+                            class="rounded-lg border border-cyan-300 bg-white px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none">
+                            <option value="classic">كلاسيكية (ثلاثة أعمدة)</option>
+                            <option value="banner">شريط ملوّن</option>
+                            <option value="framed">مؤطرة ملوّنة</option>
+                            <option value="minimal">بسيطة بخط ملوّن</option>
                         </select>
                     </label>
                 </div>
@@ -2071,7 +2110,9 @@
                     splitMode: 'none',
                     pointWeight: 'semibold',
                     compactSpacing: false,
-                    pageMargins: 'narrow'
+                    pageMargins: 'narrow',
+                    paperTheme: 'classic',
+                    headerStyle: 'classic'
                 },
                 freeEditMode: false,
                 freeEditHtml: '',
@@ -3503,6 +3544,8 @@
             if (document.getElementById('set-pointWeight')) document.getElementById('set-pointWeight').value = s.pointWeight || 'semibold';
             if (document.getElementById('set-compactSpacing')) document.getElementById('set-compactSpacing').checked = !!s.compactSpacing;
             if (document.getElementById('set-pageMargins')) document.getElementById('set-pageMargins').value = ['narrow', 'normal', 'wide'].includes(s.pageMargins) ? s.pageMargins : 'narrow';
+            if (document.getElementById('set-paperTheme')) document.getElementById('set-paperTheme').value = ['classic','teal','indigo','rose','amber','violet'].includes(s.paperTheme) ? s.paperTheme : 'classic';
+            if (document.getElementById('set-headerStyle')) document.getElementById('set-headerStyle').value = ['classic','banner','framed','minimal'].includes(s.headerStyle) ? s.headerStyle : 'classic';
 
             document.querySelectorAll('.fontsize-btn').forEach(btn => {
                 const active = btn.dataset.fontsize === s.fontSize;
@@ -4482,6 +4525,8 @@
             sheet.classList.add('pt-weight-' + (s.pointWeight || 'semibold'));
             sheet.classList.add('margins-' + (['narrow', 'normal', 'wide'].includes(s.pageMargins) ? s.pageMargins : 'narrow'));
             if (s.compactSpacing) sheet.classList.add('compact-spacing');
+            sheet.classList.add('paper-theme-' + (['classic','teal','indigo','rose','amber','violet'].includes(s.paperTheme) ? s.paperTheme : 'classic'));
+            sheet.classList.add('header-style-' + (['classic','banner','framed','minimal'].includes(s.headerStyle) ? s.headerStyle : 'classic'));
 
             const fontClassMap = {
                 'Amiri': 'font-amiri',
@@ -4572,7 +4617,7 @@
 
             const startAlign = en ? 'text-left' : 'text-right';
             const headerHtml = (startCol || centerCol || endCol) ? `
-                <div class="grid grid-cols-3 gap-3 items-start pb-2.5 border-b-[1.8px] border-black" style="font-size: ${sz.header}px;">
+                <div class="paper-header grid grid-cols-3 gap-3 items-start pb-2.5 border-b-[1.8px] border-black" style="font-size: ${sz.header}px;">
                     <div class="${startAlign} space-y-0.5 leading-snug">${startCol}</div>
                     <div class="text-center self-center leading-snug">${centerCol}</div>
                     <div class="${startAlign} justify-self-end space-y-0.5 leading-snug">${endCol}</div>
@@ -4581,7 +4626,7 @@
 
             const noteHtml = h.note.trim() ? `
                 <div class="text-center font-bold py-2" style="font-size: ${sz.point}px;">
-                    <span class="border-b border-black/70 pb-0.5 px-2 inline-edit" contenteditable="true" data-edit-kind="header" data-field="note">${escapeHtml(fmtNum(h.note))}</span>
+                    <span class="paper-note border-b border-black/70 pb-0.5 px-2 inline-edit" contenteditable="true" data-edit-kind="header" data-field="note">${escapeHtml(fmtNum(h.note))}</span>
                 </div>
             ` : '';
 
