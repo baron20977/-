@@ -588,6 +588,12 @@
         .prim-unit-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
         @media (max-width: 640px) { .prim-unit-grid { grid-template-columns: 1fr; } }
 
+
+        .prim-frac-brackets { display: inline-flex; align-items: center; gap: 7px; direction: rtl; vertical-align: middle; white-space: nowrap; }
+        .prim-frac-paren { display: inline-block; width: 0.42em; height: 2.35em; vertical-align: middle; }
+        .prim-frac-paren svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .prim-frac-bracket-op { font-weight: 800; }
+
         .prim-mixed-num { display: inline-flex; align-items: center; gap: 3px; direction: ltr; vertical-align: middle; }
         .inline-frac { font-size: 0.82em; line-height: 1.15; margin: 0 2px; }
         .prim-mixed-whole { font-weight: 800; }
@@ -1709,6 +1715,29 @@
                 },
                 fields: [
                     { key: 'fracs', label: 'الكسور والأعداد الكسرية والعمليات بينها (اترك العدد الصحيح فارغاً للكسر الاعتيادي)', type: 'frac_list', full: true }
+                ]
+            },
+            prim_frac_brackets: {
+                category: 'ابتدائية',
+                title: 'عملية كسرية بالأقواس (عدد كسري ± عدد كسري) × كسر',
+                badge: 'ابتدائية',
+                defaults: {
+                    w1: '4', n1: '1', d1: '6', innerOp: '−',
+                    w2: '2', n2: '2', d2: '8', outerOp: '×',
+                    w3: '', n3: '4', d3: '9'
+                },
+                fields: [
+                    { key: 'w1', label: 'داخل القوس — العدد الصحيح الأول (اختياري)', placeholder: 'فارغ = كسر فقط', dir: 'ltr' },
+                    { key: 'n1', label: 'داخل القوس — بسط الكسر الأول', placeholder: '1', dir: 'ltr' },
+                    { key: 'd1', label: 'داخل القوس — مقام الكسر الأول', placeholder: '6', dir: 'ltr' },
+                    { key: 'innerOp', label: 'العملية داخل القوس', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }, { v: '×', t: '× ضرب' }, { v: '÷', t: '÷ قسمة' }] },
+                    { key: 'w2', label: 'داخل القوس — العدد الصحيح الثاني (اختياري)', placeholder: 'فارغ = كسر فقط', dir: 'ltr' },
+                    { key: 'n2', label: 'داخل القوس — بسط الكسر الثاني', placeholder: '2', dir: 'ltr' },
+                    { key: 'd2', label: 'داخل القوس — مقام الكسر الثاني', placeholder: '8', dir: 'ltr' },
+                    { key: 'outerOp', label: 'العملية خارج القوس', type: 'select', options: [{ v: '×', t: '× ضرب' }, { v: '÷', t: '÷ قسمة' }, { v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }] },
+                    { key: 'w3', label: 'خارج القوس — العدد الصحيح (اختياري)', placeholder: 'فارغ = كسر فقط', dir: 'ltr' },
+                    { key: 'n3', label: 'خارج القوس — بسط الكسر', placeholder: '4', dir: 'ltr' },
+                    { key: 'd3', label: 'خارج القوس — مقام الكسر', placeholder: '9', dir: 'ltr' }
                 ]
             },
             prim_angles: {
@@ -2978,6 +3007,19 @@
                 return `<div class="my-2.5 text-center" dir="rtl" style="font-size: ${pointFontPx}px;"><span class="ar-math-wrap flex-wrap" style="gap:6px;">${partsHtml}</span></div>`;
             }
 
+            if (t === 'prim_frac_brackets') {
+                const valueHtml = (whole, num, den) => {
+                    const w = escapeHtml(pFmt((whole || '').trim()));
+                    const n = escapeHtml(pFmt((num || '').trim() || '١'));
+                    const dn = escapeHtml(pFmt((den || '').trim() || '٢'));
+                    const frac = `<span class="ar-frac"><span class="ar-frac-num">${n}</span><span class="ar-frac-den">${dn}</span></span>`;
+                    return w ? `<span class="prim-mixed-num"><span class="prim-mixed-whole">${w}</span>${frac}</span>` : frac;
+                };
+                const innerOp = ['+', '−', '×', '÷'].includes(d.innerOp) ? d.innerOp : '−';
+                const outerOp = ['+', '−', '×', '÷'].includes(d.outerOp) ? d.outerOp : '×';
+                return `<div class="my-2.5 text-center" dir="rtl" style="font-size: ${pointFontPx}px;"><span class="prim-frac-brackets"><span class="prim-frac-paren" aria-hidden="true"><svg viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M3 2 Q14 50 3 98" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>${valueHtml(d.w1, d.n1, d.d1)}<span class="prim-frac-bracket-op">${escapeHtml(innerOp)}</span>${valueHtml(d.w2, d.n2, d.d2)}<span class="prim-frac-paren" aria-hidden="true"><svg viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M11 2 Q0 50 11 98" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span><span class="prim-frac-bracket-op">${escapeHtml(outerOp)}</span>${valueHtml(d.w3, d.n3, d.d3)}</span></div>`;
+            }
+
             if (t === 'prim_angles') {
                 const slots = [d.a1, d.a2, d.a3, d.a4].filter(v => v && v !== 'none');
                 if (slots.length === 0) return '';
@@ -4223,7 +4265,7 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
-                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (21 قالباً جاهزاً)">
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (22 قالباً جاهزاً)">
                             <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — بميزانية مراتب دقيقة)</option>
                             <option value="prim_multi_fracs">2. عمليات على كسور وأعداد كسرية (عدد صحيح + كسر)</option>
                             <option value="prim_angles">3. تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)</option>
@@ -4245,6 +4287,7 @@
                             <option value="prim_fraction_compare">19. المقارنة بين كسرين أو عددين كسريين (دائرة / مربع)</option>
                             <option value="prim_mixed_convert">20. التحويل بين العدد الكسري والكسر غير الاعتيادي</option>
                             <option value="prim_proportion_fracs">21. التناسب باستعمال الكسور المتكافئة (ك / م)</option>
+                            <option value="prim_frac_brackets">22. عملية كسرية بالأقواس (عدد كسري ± عدد كسري) × كسر</option>
                         </optgroup>
                         <optgroup label="🇬🇧 اللغة الإنكليزية (أعلام الدول / مطابقة / صندوق كلمات)">
                             <option value="en_flags_missing">1. أعلام الدول العربية والعالمية + الحروف الناقصة</option>
