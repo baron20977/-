@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "latestVersionCode": 3,
-  "latestVersionName": "1.2",
-  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.2.apk.b64",
+  "latestVersionCode": 4,
+  "latestVersionName": "1.3",
+  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.3.apk.b64",
   "apkEncoding": "base64",
-  "apkSha256": "ed19cba0ba52736ebe0375670bfdf94c46f63f4a25af455b920757835558d461",
-  "releaseNotes": "إصلاح الطباعة: الورقة تدخل في صفحة واحدة مع ظهور تذييل الورقة أسفلها، وتحويل شكل الأرقام يشمل نص الأسئلة أيضاً.",
+  "apkSha256": "ca9b548fc31ab6ac76b29dccf4019e2d3e3ff1d5b7a8567236c83dca57fd5197",
+  "releaseNotes": "إضافة قالب «عملية كسرية بالأقواس» داخل السؤال والفرع: قوسان كبيران حول عملية بين عددين كسريين، مع إمكانية تغيير الأرقام والعمليتين داخل القوس وخارجه.",
   "remoteSkeletons": []
 }
