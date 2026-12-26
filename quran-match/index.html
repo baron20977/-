@@ -42,6 +42,8 @@ button.audio-btn:hover{background:var(--soft-hover)}
 button.audio-btn.playing{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 button.audio-btn.ctx-btn{padding:1px 10px;font-size:.85rem}
 .audio-err{color:var(--bad);font-size:.9rem;margin-inline-start:8px}
+#dl-progress{width:100%;height:18px;accent-color:var(--acc);margin-top:10px}
+#dl-status{color:var(--mut);font-size:.95rem;margin:6px 0 0}
 .score{color:var(--mut);font-size:.9rem}
 .qtext{font-size:1.4rem;line-height:2.15;font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;margin:6px 0}
 .qtext.ctx{font-size:1.15rem;color:var(--mut)}
@@ -118,6 +120,18 @@ details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:.95re
 </div>
 
 <div id="out" aria-live="polite"></div>
+
+<div class="card" id="dl-card">
+<b>صوت المنشاوي دون إنترنت</b>
+<p class="note" style="margin:6px 0">نزّل تلاوة محمد صديق المنشاوي كاملة آية-آية مرة واحدة (٦٢٣٦ ملفاً، الحجم التقريبي <b>١٫٦٦ غيغابايت</b>) وتُحفظ داخل التطبيق/المتصفح، وبعدها يشتغل الصوت دون إنترنت. يُفضَّل التنزيل على واي فاي والتأكد من وجود مساحة حرة كافية. يمكن الإيقاف والاستئناف، والمحفوظ مسبقاً يُتخطى.</p>
+<div class="row">
+<button type="button" id="dl-audio-btn">تنزيل صوت المنشاوي للعمل دون إنترنت</button>
+<button type="button" class="ghost" id="dl-audio-pause" style="display:none">إيقاف مؤقت</button>
+<button type="button" class="ghost" id="dl-audio-del" style="display:none">حذف الصوت المحفوظ</button>
+</div>
+<progress id="dl-progress" max="6236" value="0" style="display:none"></progress>
+<p id="dl-status" aria-live="polite"></p>
+</div>
 
 <footer>النص: Tanzil (Uthmani 1.1) — CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · الصوت: المنشاوي (EveryAyah)</footer>
 </div>
@@ -579,6 +593,21 @@ function audioFileName(s,a){return String(s).padStart(3,"0")+String(a).padStart(
 function audioLocalUrl(s,a){return "audio/"+audioFileName(s,a);}
 function audioUrl(s,a){return "https://everyayah.com/data/Minshawy_Murattal_128kbps/"+audioFileName(s,a);}
 function audioFallbackUrl(idx){return "https://cdn.islamic.network/quran/audio/128/ar.minshawi/"+(idx+1)+".mp3";}
+const AUDIO_CACHE="quran-match-minshawi-v1";
+/* قائمة التنزيل: كل الآيات، مع تخطي المحفوظ مسبقاً في التخزين المحلي */
+function audioDownloadPlan(verses,cachedUrls){
+  const have=new Set(cachedUrls||[]);
+  return verses.map(v=>({s:v[0],a:v[1],url:audioUrl(v[0],v[1])})).filter(x=>!have.has(x.url));
+}
+async function cachedAudioBlobUrl(s,a){
+  try{
+    if(typeof caches==="undefined")return null;
+    const c=await caches.open(AUDIO_CACHE);
+    const r=await c.match(audioUrl(s,a));
+    if(!r)return null;
+    return URL.createObjectURL(await r.blob());
+  }catch(e){return null;}
+}
 function audioBtnHtml(s,a,idx,ctx){
   return '<button type="button" class="audio-btn'+(ctx?" ctx-btn":"")+'" data-s="'+s+'" data-a="'+a+'" data-idx="'+idx
     +'" title="تشغيل الآية بصوت محمد صديق المنشاوي" aria-label="تشغيل سورة '+SURAHS[s-1]+' الآية '+a+' بصوت المنشاوي">▶ استمع بصوت المنشاوي</button>';
@@ -675,10 +704,11 @@ function download(name,content,type){
 if(typeof document!=="undefined"&&document.getElementById("go")){
   /* مشغّل واحد: تشغيل آية يوقف أي آية أخرى، والزر يعكس الحالة */
   const player=new Audio();player.preload="none";
-  let currentBtn=null,attempts=[],attemptIdx=0;
+  let currentBtn=null,attempts=[],attemptIdx=0,blobUrl=null;
   const resetBtn=()=>{
     if(currentBtn){currentBtn.textContent="▶ استمع بصوت المنشاوي";currentBtn.classList.remove("playing");}
     currentBtn=null;
+    if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
   };
   stopAudio=()=>{player.pause();player.removeAttribute("src");resetBtn();};
   const showAudioError=btn=>{
@@ -701,19 +731,100 @@ if(typeof document!=="undefined"&&document.getElementById("go")){
     }else showAudioError(currentBtn);
   };
   player.onerror=()=>{attemptId++;tryNext();};
-  document.getElementById("out").addEventListener("click",e=>{
+  document.getElementById("out").addEventListener("click",async e=>{
     const btn=e.target.closest(".audio-btn");if(!btn)return;
     if(btn===currentBtn){stopAudio();return;}
     stopAudio();
     currentBtn=btn;
-    /* أوفلاين أولاً (حزمة التطبيق)، ثم البث عند غياب الملف المحلي */
-    attempts=[audioLocalUrl(+btn.dataset.s,+btn.dataset.a),
-      audioUrl(+btn.dataset.s,+btn.dataset.a),
-      audioFallbackUrl(+btn.dataset.idx)];
-    attemptIdx=0;
     btn.textContent="⏳ جارٍ التحميل…";
+    /* المحفوظ محلياً أولاً (تنزيل أول مرة)، ثم ملف بجانب الأداة، ثم البث */
+    blobUrl=await cachedAudioBlobUrl(+btn.dataset.s,+btn.dataset.a);
+    if(currentBtn!==btn){if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}return;}
+    attempts=[blobUrl,audioLocalUrl(+btn.dataset.s,+btn.dataset.a),
+      audioUrl(+btn.dataset.s,+btn.dataset.a),
+      audioFallbackUrl(+btn.dataset.idx)].filter(Boolean);
+    attemptIdx=0;
     tryNext();
   });
+  /* تنزيل صوت المنشاوي أول مرة وحفظه محلياً (Cache Storage) للعمل دون إنترنت */
+  const dlBtn=document.getElementById("dl-audio-btn"),
+        dlPause=document.getElementById("dl-audio-pause"),
+        dlDel=document.getElementById("dl-audio-del"),
+        dlBar=document.getElementById("dl-progress"),
+        dlStatus=document.getElementById("dl-status");
+  let dlRunning=false,dlPaused=false;
+  const dlPaint=(done,total,msg)=>{
+    dlBar.style.display="";dlBar.max=total;dlBar.value=done;
+    const pct=total?Math.floor(done*100/total):100;
+    dlStatus.textContent=msg||("المحفوظ: "+done.toLocaleString("ar-EG")+" من "+total.toLocaleString("ar-EG")+" آية ("+pct+"٪)");
+  };
+  const dlRefresh=async()=>{
+    if(typeof caches==="undefined"){
+      dlStatus.textContent="الحفظ المحلي غير متاح في هذا المتصفح؛ الصوت يشتغل بالبث عند وجود إنترنت.";
+      dlBtn.disabled=true;return 0;
+    }
+    try{
+      const c=await caches.open(AUDIO_CACHE);
+      const n=(await c.keys()).length;
+      if(n>=VERSES.length){dlPaint(n,VERSES.length,"✓ اكتمل تنزيل الصوت — كل الآيات محفوظة وتشتغل دون إنترنت.");dlBtn.style.display="none";}
+      else if(n>0){dlPaint(n,VERSES.length);dlBtn.textContent="استئناف تنزيل صوت المنشاوي";}
+      dlDel.style.display=n>0?"":"none";
+      return n;
+    }catch(e){return 0;}
+  };
+  dlRefresh();
+  dlBtn.onclick=async()=>{
+    if(dlRunning)return;
+    if(typeof caches==="undefined"){dlStatus.textContent="الحفظ المحلي غير متاح هنا.";return;}
+    dlRunning=true;dlPaused=false;
+    dlBtn.disabled=true;dlPause.style.display="";dlPause.textContent="إيقاف مؤقت";
+    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
+    try{
+      const cache=await caches.open(AUDIO_CACHE);
+      const cached=(await cache.keys()).map(r=>r.url);
+      const plan=audioDownloadPlan(VERSES,cached);
+      let done=VERSES.length-plan.length,failed=0,next=0;
+      dlPaint(done,VERSES.length);
+      const worker=async()=>{
+        while(next<plan.length){
+          if(dlPaused)return;
+          const item=plan[next++];
+          let ok=false;
+          for(let t=0;t<2&&!ok;t++){
+            try{
+              const resp=await fetch(item.url);
+              if(resp.ok){await cache.put(item.url,resp);ok=true;}
+            }catch(e){}
+          }
+          if(ok)done++;else failed++;
+          if(done%10===0||done===VERSES.length)dlPaint(done,VERSES.length);
+        }
+      };
+      await Promise.all([worker(),worker(),worker(),worker()]);
+      if(dlPaused){
+        dlPaint(done,VERSES.length,"أُوقف مؤقتاً — المحفوظ "+done.toLocaleString("ar-EG")+" من "+VERSES.length.toLocaleString("ar-EG")+" آية. اضغط استئناف لإكمال الباقي.");
+        dlBtn.textContent="استئناف تنزيل صوت المنشاوي";
+      }else if(failed>0){
+        dlPaint(done,VERSES.length,"توقف التنزيل و"+failed.toLocaleString("ar-EG")+" آية لم تكتمل (تحقق من الإنترنت والمساحة) — اضغط استئناف لإعادة محاولة الناقص فقط.");
+        dlBtn.textContent="استئناف تنزيل صوت المنشاوي";
+      }else{
+        dlPaint(VERSES.length,VERSES.length,"✓ اكتمل تنزيل الصوت — كل الآيات محفوظة وتشتغل دون إنترنت.");
+        dlBtn.style.display="none";
+      }
+    }catch(e){
+      dlStatus.textContent="تعذر التنزيل — تحقق من الإنترنت والمساحة الحرة ثم حاول مرة ثانية.";
+    }
+    dlRunning=false;dlBtn.disabled=false;dlPause.style.display="none";
+    dlRefresh();
+  };
+  dlPause.onclick=()=>{dlPaused=true;dlPause.textContent="جارٍ الإيقاف…";};
+  dlDel.onclick=async()=>{
+    if(dlRunning)return;
+    try{await caches.delete(AUDIO_CACHE);}catch(e){}
+    dlBar.style.display="none";dlStatus.textContent="حُذف الصوت المحفوظ.";
+    dlBtn.style.display="";dlBtn.textContent="تنزيل صوت المنشاوي للعمل دون إنترنت";
+    dlDel.style.display="none";
+  };
   const themeBtn=document.getElementById("theme-toggle");
   const paintTheme=()=>{
     const dark=document.documentElement.dataset.theme==="dark";
@@ -773,7 +884,7 @@ if(typeof document!=="undefined"&&document.getElementById("go")){
     b.onclick=()=>renderTopic(t.name);tc.appendChild(b);
   });
 }
-if(typeof module!=="undefined")module.exports={analyze,analyzeIdeas,analyzeBatch,splitIdeas,topicVerses,buildReport,TOPICS,VERSES,SURAHS,normalize,stripIsnad,rootOf,audioUrl,audioLocalUrl,audioFallbackUrl,audioBtnHtml,verseHtml};
+if(typeof module!=="undefined")module.exports={analyze,analyzeIdeas,analyzeBatch,splitIdeas,topicVerses,buildReport,TOPICS,VERSES,SURAHS,normalize,stripIsnad,rootOf,audioUrl,audioLocalUrl,audioFallbackUrl,audioBtnHtml,audioDownloadPlan,verseHtml};
 </script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنزيل مطابق القرآن — تطبيق أندرويد</title>
+<style>body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#f5f1e6;color:#1d2a24;text-align:center;padding:48px 16px;line-height:1.9}
+button{cursor:pointer;border:0;border-radius:12px;padding:14px 34px;font-size:1.15rem;background:#0f6b4f;color:#fff;font-family:inherit}
+#st{color:#526157}</style>
+</head>
+<body>
+<h1>مطابق القرآن</h1>
+<p>تطبيق أندرويد خفيف (نحو ٣٢٢ كيلوبايت). صوت المنشاوي يُنزَّل داخل التطبيق أول مرة ثم يعمل دون إنترنت.</p>
+<button id="dl">تنزيل التطبيق APK</button>
+<p id="st">يبدأ التنزيل تلقائياً…</p>
+<script>
+async function go(){
+  const st=document.getElementById("st");
+  try{
+    st.textContent="جارٍ تجهيز الملف…";
+    const t=await (await fetch("quran-match-v1.1.apk.b64")).text();
+    const bin=atob(t.replace(/\s+/g,""));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
+    const a=document.createElement("a");a.href=url;a.download="quran-match-v1.1.apk";
+    document.body.appendChild(a);a.click();a.remove();
+    st.textContent="بدأ التنزيل. إذا لم يبدأ، اضغط الزر مرة ثانية.";
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){st.textContent="تعذر التجهيز — تحقق من الإنترنت واضغط الزر مرة ثانية.";}
+}
+document.getElementById("dl").onclick=go;
+go();
+</script>
+</body>
+</html>
