@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "latestVersionCode": 4,
-  "latestVersionName": "1.3",
-  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.3.apk.b64",
+  "latestVersionCode": 5,
+  "latestVersionName": "1.4",
+  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.4.apk.b64",
   "apkEncoding": "base64",
-  "apkSha256": "ca9b548fc31ab6ac76b29dccf4019e2d3e3ff1d5b7a8567236c83dca57fd5197",
-  "releaseNotes": "إضافة قالب «عملية كسرية بالأقواس» داخل السؤال والفرع: قوسان كبيران حول عملية بين عددين كسريين، مع إمكانية تغيير الأرقام والعمليتين داخل القوس وخارجه.",
+  "apkSha256": "a7eb2fae5fd7e9e86d8ec2ee5b513cce042096326c4a41f8b349ee3df81a0c51",
+  "releaseNotes": "إصلاح ظهور خطوط مائلة سوداء فوق الأسئلة عند حفظ PDF/الصورة مع الإطار المزخرف الهندسي، وإضافة قوالب رياضيات خامس ابتدائي: أنماط الضرب والقسمة، أكتب العدد المناسب في المربع، أكمل الجمل/أجد ناتج القسمة، قسمة طويلة بأعداد كبيرة، وأجد ناتج القسمة والباقي إن وُجد.",
   "remoteSkeletons": []
 }
