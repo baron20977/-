@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iraqi-exam-builder-offline-v3';
+const CACHE_NAME = 'iraqi-exam-builder-offline-v4';
 
 const LOCAL_ASSETS = [
     './',

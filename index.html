@@ -1713,6 +1713,49 @@
                     ]}
                 ]
             },
+            prim_missing_box: {
+                category: 'ابتدائية',
+                title: 'أكتب العدد المناسب في المربع □ (قسمة)',
+                badge: 'ابتدائية',
+                defaults: { op: '÷', numbered: 'yes', rows: '2500 , , 500\n1800 , 6 ,\n7200 , , 8\n6300 , 7 ,\n42000 , 60 ,' },
+                fields: [
+                    { key: 'op', label: 'العملية', type: 'select', options: [{ v: '÷', t: '÷ قسمة (مثل الكتاب)' }, { v: '×', t: '× ضرب' }] },
+                    { key: 'numbered', label: 'ترقيم الفقرات', type: 'select', options: [{ v: 'yes', t: 'مرقّمة ١- ٢- ٣- ...' }, { v: 'no', t: 'بدون ترقيم' }] },
+                    { key: 'rows', label: 'الفقرات (كل فقرة بسطر بصيغة: الأول , الثاني , الناتج — اترك العدد المطلوب فارغاً ليصبح مربعاً □)', type: 'textarea', placeholder: '2500 , , 500\n1800 , 6 ,\n7200 , , 8', dir: 'ltr', full: true }
+                ]
+            },
+            prim_div_sentences: {
+                category: 'ابتدائية',
+                title: 'أكمل الجمل التالية / أجد ناتج القسمة (......)',
+                badge: 'ابتدائية',
+                defaults: { numbered: 'yes', rows: ', 8 , 10\n800 , 80 ,\n4200 , 7 ,\n63000 , 90 ,\n320 , 8 ,\n4900 , 70 ,' },
+                fields: [
+                    { key: 'numbered', label: 'ترقيم الفقرات', type: 'select', options: [{ v: 'yes', t: 'مرقّمة ١- ٢- ٣- ...' }, { v: 'no', t: 'بدون ترقيم' }] },
+                    { key: 'rows', label: 'الجمل (كل جملة بسطر بصيغة: المقسوم , المقسوم عليه , الناتج — اترك المطلوب فارغاً ليصبح ......)', type: 'textarea', placeholder: ', 8 , 10\n800 , 80 ,\n4200 , 7 ,', dir: 'ltr', full: true }
+                ]
+            },
+            prim_long_div_big: {
+                category: 'ابتدائية',
+                title: 'أجد ناتج ما يأتي (قسمة طويلة بأعداد كبيرة = ......)',
+                badge: 'ابتدائية',
+                defaults: { numbered: 'yes', cols: '2', rows: '96007500 , 25\n43360 , 7\n1800 , 6\n7200 , 9' },
+                fields: [
+                    { key: 'numbered', label: 'ترقيم الفقرات', type: 'select', options: [{ v: 'yes', t: 'مرقّمة ١- ٢- ٣- ...' }, { v: 'no', t: 'بدون ترقيم' }] },
+                    { key: 'cols', label: 'ترتيب الفقرات على الورقة', type: 'select', options: [{ v: '2', t: 'عمودان (مثل الكتاب)' }, { v: '1', t: 'عمود واحد' }] },
+                    { key: 'rows', label: 'الفقرات (كل فقرة بسطر بصيغة: المقسوم , المقسوم عليه)', type: 'textarea', placeholder: '96007500 , 25\n43360 , 7', dir: 'ltr', full: true }
+                ]
+            },
+            prim_div_remainder: {
+                category: 'ابتدائية',
+                title: 'أجد ناتج القسمة والباقي إن وُجد (...... والباقي ......)',
+                badge: 'ابتدائية',
+                defaults: { numbered: 'yes', cols: '2', rows: '54343 , 6\n64500 , 5\n78850 , 15\n34600 , 60' },
+                fields: [
+                    { key: 'numbered', label: 'ترقيم الفقرات', type: 'select', options: [{ v: 'yes', t: 'مرقّمة ١- ٢- ٣- ...' }, { v: 'no', t: 'بدون ترقيم' }] },
+                    { key: 'cols', label: 'ترتيب الفقرات على الورقة', type: 'select', options: [{ v: '2', t: 'عمودان (مثل الكتاب)' }, { v: '1', t: 'عمود واحد' }] },
+                    { key: 'rows', label: 'الفقرات (كل فقرة بسطر بصيغة: المقسوم , المقسوم عليه)', type: 'textarea', placeholder: '54343 , 6\n64500 , 5', dir: 'ltr', full: true }
+                ]
+            },
             prim_order_nums: {
                 category: 'ابتدائية',
                 title: 'ترتيب الأعداد (تصاعدي / تنازلي مع خطوط إجابة)',
@@ -3283,6 +3326,72 @@
                 return `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
             }
 
+            if (t === 'prim_missing_box') {
+                const op = d.op === '×' ? '×' : '÷';
+                const lines = (d.rows || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                if (lines.length === 0) return '';
+                const part = (v) => v ? `<span class="font-bold" style="min-width:74px; text-align:center;">${escapeHtml(pFmt(v))}</span>` : `<span class="prim-box" style="min-width:74px;"></span>`;
+                const rowsHtml = lines.map((ln, idx) => {
+                    const p = ln.split(/[,،]/).map(x => (x || '').trim());
+                    return `
+                        <div class="flex items-center justify-center gap-2 my-1.5">
+                            ${d.numbered !== 'no' ? `<span class="font-extrabold" style="min-width:30px;">${pFmt(idx + 1)}-</span>` : ''}
+                            ${part(p[0] || '')}
+                            <span class="font-extrabold">${escapeHtml(op)}</span>
+                            ${part(p[1] || '')}
+                            <span class="font-extrabold">=</span>
+                            ${part(p[2] || '')}
+                        </div>`;
+                }).join('');
+                return `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
+            if (t === 'prim_div_sentences' || t === 'prim_long_div_big') {
+                const lines = (d.rows || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                if (lines.length === 0) return '';
+                const dots = `<span class="font-bold" style="min-width:74px; text-align:center; letter-spacing:2px;">......</span>`;
+                const part = (v) => v ? `<span class="font-bold" style="min-width:74px; text-align:center;">${escapeHtml(pFmt(v))}</span>` : dots;
+                const rowsHtml = lines.map((ln, idx) => {
+                    const p = ln.split(/[,،]/).map(x => (x || '').trim());
+                    const result = t === 'prim_long_div_big' ? '' : (p[2] || '');
+                    return `
+                        <div class="flex items-center justify-center gap-2 my-1.5">
+                            ${d.numbered !== 'no' ? `<span class="font-extrabold" style="min-width:30px;">${pFmt(idx + 1)}-</span>` : ''}
+                            ${part(p[0] || '')}
+                            <span class="font-extrabold">÷</span>
+                            ${part(p[1] || '')}
+                            <span class="font-extrabold">=</span>
+                            ${part(result)}
+                        </div>`;
+                }).join('');
+                const twoCols = t === 'prim_long_div_big' && d.cols !== '1';
+                return twoCols
+                    ? `<div class="my-2 grid grid-cols-2 gap-x-4" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`
+                    : `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
+            if (t === 'prim_div_remainder') {
+                const lines = (d.rows || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+                if (lines.length === 0) return '';
+                const rowsHtml = lines.map((ln, idx) => {
+                    const p = ln.split(/[,،]/).map(x => (x || '').trim());
+                    return `
+                        <div class="flex items-center justify-center gap-2 my-1.5 flex-wrap">
+                            ${d.numbered !== 'no' ? `<span class="font-extrabold" style="min-width:30px;">${pFmt(idx + 1)}-</span>` : ''}
+                            <span class="font-bold" style="min-width:74px; text-align:center;">${escapeHtml(pFmt(p[0] || ''))}</span>
+                            <span class="font-extrabold">÷</span>
+                            <span class="font-bold" style="min-width:52px; text-align:center;">${escapeHtml(pFmt(p[1] || ''))}</span>
+                            <span class="font-extrabold">=</span>
+                            <span class="font-bold" style="letter-spacing:2px;">......</span>
+                            <span class="font-bold">والباقي</span>
+                            <span class="font-bold" style="letter-spacing:2px;">......</span>
+                        </div>`;
+                }).join('');
+                return d.cols !== '1'
+                    ? `<div class="my-2 grid grid-cols-2 gap-x-4" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`
+                    : `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
             if (t === 'prim_order_nums') {
                 const items = (d.nums || '').split(/[,،]/).map(x => x.trim()).filter(Boolean);
                 if (items.length === 0) return '';
@@ -4338,7 +4447,7 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
-                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (23 قالباً جاهزاً)">
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (27 قالباً جاهزاً)">
                             <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — بميزانية مراتب دقيقة)</option>
                             <option value="prim_multi_fracs">2. عمليات على كسور وأعداد كسرية (عدد صحيح + كسر)</option>
                             <option value="prim_angles">3. تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)</option>
@@ -4362,6 +4471,10 @@
                             <option value="prim_proportion_fracs">21. التناسب باستعمال الكسور المتكافئة (ك / م)</option>
                             <option value="prim_frac_brackets">22. عملية كسرية بالأقواس (عدد كسري ± عدد كسري) × كسر</option>
                             <option value="prim_muldiv_patterns">23. أنماط الضرب والقسمة (٩×٦ ، ٩×٦٠ ... / ٤٥÷٥ ، ٤٥٠÷٥ ...)</option>
+                            <option value="prim_missing_box">24. أكتب العدد المناسب في المربع □ (٢٥٠٠÷□=٥٠٠ ، ١٨٠٠÷٦=□)</option>
+                            <option value="prim_div_sentences">25. أكمل الجمل التالية / أجد ناتج القسمة (......÷٨=١٠ ، ٤٢٠٠÷٧=......)</option>
+                            <option value="prim_long_div_big">26. أجد ناتج ما يأتي — قسمة طويلة بأعداد كبيرة (٩٦٠٠٧٥٠٠÷٢٥=......)</option>
+                            <option value="prim_div_remainder">27. أجد ناتج القسمة والباقي إن وُجد (٥٤٣٤٣÷٦=...... والباقي ......)</option>
                         </optgroup>
                         <optgroup label="🇬🇧 اللغة الإنكليزية (أعلام الدول / مطابقة / صندوق كلمات)">
                             <option value="en_flags_missing">1. أعلام الدول العربية والعالمية + الحروف الناقصة</option>
