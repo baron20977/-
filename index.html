@@ -192,7 +192,11 @@
 
         .sheet-inner.with-border-ornate-islamic {
             border: 10px solid transparent;
-            border-image: repeating-linear-gradient(45deg, #0f172a 0, #0f172a 4px, #ffffff 4px, #ffffff 8px, #0f172a 8px, #0f172a 10px, #ffffff 10px, #ffffff 14px) 10;
+            /* لا تستخدم border-image هنا: مكتبات حفظ PDF/الصورة ترسم تدرّجه على كامل الورقة
+               فتظهر خطوط مائلة سوداء فوق الأسئلة. الخلفية المقصوصة على صندوق الإطار
+               تبقي الزخرفة داخل الإطار فقط في المعاينة والطباعة والحفظ. */
+            background: linear-gradient(#ffffff, #ffffff) padding-box,
+                        repeating-linear-gradient(45deg, #0f172a 0, #0f172a 4px, #ffffff 4px, #ffffff 8px, #0f172a 8px, #0f172a 10px, #ffffff 10px, #ffffff 14px) border-box;
             box-shadow: inset 0 0 0 1.5px #0f172a;
             padding: var(--sheet-inner-pad-y) var(--sheet-inner-pad-x);
             position: relative;
@@ -1685,6 +1689,28 @@
                 fields: [
                     { key: 'op', label: 'العملية', type: 'select', options: [{ v: '+', t: '+ جمع' }, { v: '−', t: '− طرح' }, { v: '×', t: '× ضرب' }] },
                     { key: 'rows', label: 'الصفوف (كل صف بسطر بصيغة: الأول , الثاني — اتركه فارغاً لمربعات فارغة)', type: 'textarea', placeholder: '5000 , 7000\n5 , 7\n , \n , ', dir: 'ltr', full: true }
+                ]
+            },
+            prim_muldiv_patterns: {
+                category: 'ابتدائية',
+                title: 'أنماط الضرب والقسمة (الحقائق الأساسية ×١٠، ×١٠٠، ×١٠٠٠)',
+                badge: 'ابتدائية',
+                defaults: { op: '×', a: '9', b: '6', grow: 'second', rows: '4', answer: 'box', showFirst: 'no' },
+                fields: [
+                    { key: 'op', label: 'العملية', type: 'select', options: [{ v: '×', t: '× ضرب (أنماط الضرب)' }, { v: '÷', t: '÷ قسمة (أنماط القسمة)' }] },
+                    { key: 'a', label: 'العدد الأول (مثال الضرب: ٩ ، مثال القسمة: ٤٥)', placeholder: '9', dir: 'ltr' },
+                    { key: 'b', label: 'العدد الثاني (مثال الضرب: ٦ ، مثال القسمة: ٥)', placeholder: '6', dir: 'ltr' },
+                    { key: 'grow', label: 'العدد الذي تزداد أصفاره كل صف (×١٠ ثم ×١٠٠ ثم ×١٠٠٠)', type: 'select', full: true, options: [
+                        { v: 'second', t: 'الثاني: ٩×٦ ، ٩×٦٠ ، ٩×٦٠٠ ، ٩×٦٠٠٠' },
+                        { v: 'first', t: 'الأول: ٦×٩ ، ٦٠×٩ ، ٦٠٠×٩ ، ٦٠٠٠×٩ — وللقسمة: ٤٥÷٥ ، ٤٥٠÷٥ ...' },
+                        { v: 'both', t: 'العددان معاً (أنماط القسمة بالكتاب): ٨÷٤ ، ٨٠÷٤٠ ، ٨٠٠÷٤٠٠' }
+                    ]},
+                    { key: 'rows', label: 'عدد الصفوف', type: 'select', options: [{ v: '3', t: '٣ صفوف' }, { v: '4', t: '٤ صفوف (مثل الكتاب)' }, { v: '5', t: '٥ صفوف' }] },
+                    { key: 'answer', label: 'مكان إجابة الطالب', type: 'select', options: [{ v: 'box', t: 'مربع □' }, { v: 'line', t: 'خط ______ (مثل الكتاب)' }] },
+                    { key: 'showFirst', label: 'ناتج الصف الأول', type: 'select', full: true, options: [
+                        { v: 'no', t: 'فارغ ليحله الطالب' },
+                        { v: 'yes', t: 'محلول كمثال (الحقيقة الأساسية) وبقية الصفوف فارغة' }
+                    ]}
                 ]
             },
             prim_order_nums: {
@@ -3210,6 +3236,53 @@
                 return `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
             }
 
+            if (t === 'prim_muldiv_patterns') {
+                const op = d.op === '÷' ? '÷' : '×';
+                const growFirst = d.grow === 'first' || d.grow === 'both';
+                const growSecond = d.grow === 'second' || d.grow === 'both' || !d.grow;
+                const rowCount = [3, 4, 5].includes(parseInt(d.rows, 10)) ? parseInt(d.rows, 10) : 4;
+                const toNum = (v) => {
+                    const s = String(v || '').trim().replace(/[٠-٩]/g, c => String(ARABIC_DIGITS.indexOf(c))).replace(/٫/g, '.');
+                    const n = parseFloat(s);
+                    return isNaN(n) ? null : n;
+                };
+                const scaled = (v, k) => {
+                    const s = String(v || '').trim();
+                    if (!s) return '';
+                    if (/^[0-9٠-٩]+$/.test(s)) return s + '0'.repeat(k);
+                    const n = toNum(s);
+                    return n === null ? s : String(n * Math.pow(10, k));
+                };
+                const a0 = (d.a || '').trim(), b0 = (d.b || '').trim();
+                if (!a0 && !b0) return '';
+                let firstAnswer = '';
+                if (d.showFirst === 'yes') {
+                    const na = toNum(a0), nb = toNum(b0);
+                    if (na !== null && nb !== null && nb !== 0) {
+                        const r = op === '×' ? na * nb : na / nb;
+                        firstAnswer = String(Math.round(r * 1000) / 1000);
+                    }
+                }
+                const rowsHtml = Array.from({ length: rowCount }, (_, k) => {
+                    const av = growFirst ? scaled(a0, k) : a0;
+                    const bv = growSecond ? scaled(b0, k) : b0;
+                    const ans = (k === 0 && firstAnswer)
+                        ? `<span class="prim-box" style="min-width:84px;">${escapeHtml(pFmt(firstAnswer))}</span>`
+                        : (d.answer === 'line'
+                            ? `<span style="display:inline-block; min-width:84px; border-bottom:1.8px solid #000000; height:1em;"></span>`
+                            : `<span class="prim-box" style="min-width:84px;"></span>`);
+                    return `
+                        <div class="flex items-center justify-center gap-2 my-1.5">
+                            <span class="font-bold" style="min-width:74px; text-align:center;">${escapeHtml(pFmt(av))}</span>
+                            <span class="font-extrabold">${escapeHtml(op)}</span>
+                            <span class="font-bold" style="min-width:74px; text-align:center;">${escapeHtml(pFmt(bv))}</span>
+                            <span class="font-extrabold">=</span>
+                            ${ans}
+                        </div>`;
+                }).join('');
+                return `<div class="my-2 flex flex-col items-center" dir="rtl" style="font-size: ${pointFontPx}px;">${rowsHtml}</div>`;
+            }
+
             if (t === 'prim_order_nums') {
                 const items = (d.nums || '').split(/[,،]/).map(x => x.trim()).filter(Boolean);
                 if (items.length === 0) return '';
@@ -4265,7 +4338,7 @@
                     <select onchange="if(this.value){ addTemplateBlock('${qId}', ${brArg}, this.value); this.value=''; }"
                         class="flex-1 min-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
                         <option value="">-- اختر قالب (كسور / جذور / معادلات / دوائر كهربائية) --</option>
-                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (22 قالباً جاهزاً)">
+                        <optgroup label="✏️ رياضيات المرحلة الابتدائية (23 قالباً جاهزاً)">
                             <option value="prim_vertical_ops">1. عمليات عمودية (جمع / طرح / ضرب — بميزانية مراتب دقيقة)</option>
                             <option value="prim_multi_fracs">2. عمليات على كسور وأعداد كسرية (عدد صحيح + كسر)</option>
                             <option value="prim_angles">3. تصنيف الزوايا (قائمة / حادة / منفرجة / مستقيمة)</option>
@@ -4288,6 +4361,7 @@
                             <option value="prim_mixed_convert">20. التحويل بين العدد الكسري والكسر غير الاعتيادي</option>
                             <option value="prim_proportion_fracs">21. التناسب باستعمال الكسور المتكافئة (ك / م)</option>
                             <option value="prim_frac_brackets">22. عملية كسرية بالأقواس (عدد كسري ± عدد كسري) × كسر</option>
+                            <option value="prim_muldiv_patterns">23. أنماط الضرب والقسمة (٩×٦ ، ٩×٦٠ ... / ٤٥÷٥ ، ٤٥٠÷٥ ...)</option>
                         </optgroup>
                         <optgroup label="🇬🇧 اللغة الإنكليزية (أعلام الدول / مطابقة / صندوق كلمات)">
                             <option value="en_flags_missing">1. أعلام الدول العربية والعالمية + الحروف الناقصة</option>
@@ -4980,6 +5054,13 @@
                 }
 
                 // بديل احتياطي عبر html2canvas مع إصلاح تباعد الحروف العربية
+                // html2canvas لا يرسم خلفية الإطار المزخرف المقصوصة بصورة صحيحة،
+                // فنستبدله في نسخة التصدير فقط بإطار مزدوج نظيف حتى لا تتغطى الأسئلة.
+                clone.querySelectorAll('.sheet-inner.with-border-ornate-islamic').forEach(el => {
+                    el.style.background = '#ffffff';
+                    el.style.border = '3px double #0f172a';
+                    el.style.boxShadow = 'none'; // الظل الداخلي يرسمه html2canvas تعبئة سوداء كاملة
+                });
                 const canvas = await html2canvas(clone, {
                     scale: captureScale,
                     useCORS: true,
