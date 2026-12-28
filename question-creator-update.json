@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "latestVersionCode": 5,
-  "latestVersionName": "1.4",
-  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.4.apk.b64",
+  "latestVersionCode": 6,
+  "latestVersionName": "1.5",
+  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.5.apk.b64",
   "apkEncoding": "base64",
-  "apkSha256": "a7eb2fae5fd7e9e86d8ec2ee5b513cce042096326c4a41f8b349ee3df81a0c51",
-  "releaseNotes": "إصلاح ظهور خطوط مائلة سوداء فوق الأسئلة عند حفظ PDF/الصورة مع الإطار المزخرف الهندسي، وإضافة قوالب رياضيات خامس ابتدائي: أنماط الضرب والقسمة، أكتب العدد المناسب في المربع، أكمل الجمل/أجد ناتج القسمة، قسمة طويلة بأعداد كبيرة، وأجد ناتج القسمة والباقي إن وُجد.",
+  "apkSha256": "2e5ddf1de52c4effd525659d65538784f4f685ef0967b236bfc99ea07a17322f",
+  "releaseNotes": "نقل زر الرموز العلمية إلى شريط أدوات المعاينة قرب التعديل الحر والتكبير حتى لا يغطي الورقة، وإصلاح تباعد الأرقام في قوالب أنماط الضرب والقسمة الجديدة بحيث تظهر الأعداد بعرضها الطبيعي مثل الكتاب.",
   "remoteSkeletons": []
 }
