@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "latestVersionCode": 6,
-  "latestVersionName": "1.5",
-  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.5.apk.b64",
+  "latestVersionCode": 7,
+  "latestVersionName": "1.6",
+  "apkUrl": "https://baron20977.github.io/-/question-creator-v1.6.apk.b64",
   "apkEncoding": "base64",
-  "apkSha256": "2e5ddf1de52c4effd525659d65538784f4f685ef0967b236bfc99ea07a17322f",
-  "releaseNotes": "نقل زر الرموز العلمية إلى شريط أدوات المعاينة قرب التعديل الحر والتكبير حتى لا يغطي الورقة، وإصلاح تباعد الأرقام في قوالب أنماط الضرب والقسمة الجديدة بحيث تظهر الأعداد بعرضها الطبيعي مثل الكتاب.",
+  "apkSha256": "f51c368ea220340a0ffc5d4eba2c3de8552cda36b7b355c029de54d96ff8cb92",
+  "releaseNotes": "موازنة مربعات أنماط الضرب والقسمة والترقيم الأفقي في القوالب الجديدة على أعمدة ثابتة، بحيث تبقى المربعات وأرقام الفروع والمعادلات بمحاذاة واحدة مهما اختلف طول الأعداد.",
   "remoteSkeletons": []
 }
