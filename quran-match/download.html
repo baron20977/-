@@ -10,7 +10,7 @@ button{cursor:pointer;border:0;border-radius:12px;padding:14px 34px;font-size:1.
 </head>
 <body>
 <h1>مطابق القرآن</h1>
-<p>تطبيق أندرويد خفيف (نحو ٣٢٢ كيلوبايت). صوت المنشاوي يُنزَّل داخل التطبيق أول مرة ثم يعمل دون إنترنت.</p>
+<p>تطبيق أندرويد خفيف (نحو ٣٢٦ كيلوبايت). صوت المنشاوي يُنزَّل داخل التطبيق أول مرة ثم يعمل دون إنترنت.</p>
 <button id="dl">تنزيل التطبيق APK</button>
 <p id="st">يبدأ التنزيل تلقائياً…</p>
 <script>
@@ -18,12 +18,12 @@ async function go(){
   const st=document.getElementById("st");
   try{
     st.textContent="جارٍ تجهيز الملف…";
-    const t=await (await fetch("quran-match-v1.1.apk.b64")).text();
+    const t=await (await fetch("quran-match-v1.2.apk.b64")).text();
     const bin=atob(t.replace(/\s+/g,""));
     const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     const url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-    const a=document.createElement("a");a.href=url;a.download="quran-match-v1.1.apk";
+    const a=document.createElement("a");a.href=url;a.download="quran-match-v1.2.apk";
     document.body.appendChild(a);a.click();a.remove();
     st.textContent="بدأ التنزيل. إذا لم يبدأ، اضغط الزر مرة ثانية.";
     setTimeout(()=>URL.revokeObjectURL(url),60000);

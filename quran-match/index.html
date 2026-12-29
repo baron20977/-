@@ -12,7 +12,7 @@ document.documentElement.dataset.theme=t;}catch(e){document.documentElement.data
 </script>
 <style>
 :root{color-scheme:light;--bg:#f5f1e6;--bg2:#efe8d5;--card:#fffdf7;--ink:#1d2a24;--mut:#526157;--acc:#0f6b4f;--acc2:#0a4d38;--link:#0f6b4f;--on-acc:#fff;--line:#ddd3bd;--gold:#8a6508;--bad:#8a3324;--mid:#7a5c00;--diff:#5b4a8a;--field:#fff;--soft:#efe8d5;--soft-hover:#e6dcbf;--verse:#fff;--diff-bg:#faf8ff;--diff-line:#c9bfe6;--removed:#f3efe2;--idea:#fffef9;--lit-bg:#e2f2e9;--sem-bg:#fdf3d7;--none-bg:#fbe9e4;--shadow:rgba(60,50,20,.07)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121613;--bg2:#0c0f0d;--card:#1b211d;--ink:#eef2ec;--mut:#bcc8bd;--acc:#177a5b;--acc2:#8fd8b8;--link:#6fd3a7;--on-acc:#fff;--line:#3d4940;--gold:#e3ba55;--bad:#ffa08a;--mid:#eccd72;--diff:#cdbcf5;--field:#131814;--soft:#273129;--soft-hover:#323f35;--verse:#161c18;--diff-bg:#221e31;--diff-line:#5d508a;--removed:#242c25;--idea:#1e2620;--lit-bg:#143527;--sem-bg:#3b3114;--none-bg:#40231c;--shadow:rgba(0,0,0,.45)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b24;--bg2:#08141c;--card:#14262f;--ink:#eef2ec;--mut:#bcc8bd;--acc:#177a5b;--acc2:#8fd8b8;--link:#6fd3a7;--on-acc:#fff;--line:#35505c;--gold:#e3ba55;--bad:#ffa08a;--mid:#eccd72;--diff:#cdbcf5;--field:#0e1e28;--soft:#1d333d;--soft-hover:#27424e;--verse:#101f29;--diff-bg:#221e31;--diff-line:#5d508a;--removed:#1a2c35;--idea:#162a34;--lit-bg:#143527;--sem-bg:#3b3114;--none-bg:#40231c;--shadow:rgba(0,0,0,.45)}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 220px);color:var(--ink);line-height:1.8}
 .wrap{max-width:900px;margin:0 auto;padding:20px 14px 48px}
 h1{font-size:2.1rem;margin:.3em 0 .05em;color:var(--acc2)} .sub{color:var(--mut);margin-top:0}
@@ -66,9 +66,40 @@ th{background:var(--soft)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:.95rem}
 @media(max-width:600px){h1{font-size:1.7rem}.qtext{font-size:1.25rem}.verdict{font-size:1.15rem}button{padding:10px 16px}}
+
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.apk-btn{display:inline-flex;align-items:center;min-height:44px;padding:7px 16px;border:1.5px solid var(--gold);border-radius:12px;color:var(--gold);text-decoration:none;font-weight:700;font-size:.95rem;background:var(--card)}
+.apk-btn:hover{background:var(--soft)}
+.howto{border-inline-start:5px solid var(--gold)}
+.howto h2{margin:.1em 0 .3em;font-size:1.25rem;color:var(--acc2)}
+.howto .warn{font-weight:800;font-size:1.05rem;margin:.2em 0}
+.howto details{margin-top:8px}
+.howto summary{min-height:44px;display:flex;align-items:center;font-weight:700}
+.howto ul{margin:.4em 0;padding-inline-start:1.2em}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tabs button{min-height:76px;text-align:right;border-radius:14px;padding:12px 14px;line-height:1.5}
+.tabs button b{display:block;font-size:1.05rem}
+.tabs button span{display:block;font-size:.86rem;color:var(--mut);margin-top:2px}
+.tabs button.on span{color:var(--on-acc)}
+@media(max-width:640px){.tabs{grid-template-columns:1fr}.tabs button{min-height:60px}}
+button{min-height:48px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.examples button{margin:0;min-height:48px;text-align:right;border-radius:14px;line-height:1.45;max-width:100%}
+.examples .ex-t{display:block;font-size:.86rem;color:var(--mut)}
+.ex-tag{display:inline-block;border-radius:12px;padding:0 10px;font-size:.8rem;font-weight:800;margin-inline-end:6px}
+.tag-lit{background:var(--lit-bg);color:var(--acc2)} .tag-none{background:var(--none-bg);color:var(--bad)} .tag-mix{background:var(--sem-bg);color:var(--mid)}
+.field-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.9rem;margin-top:4px}
+.guidance{color:var(--mut);font-size:.92rem;margin:8px 0 0}
+#go,#go-batch{width:100%;font-size:1.2rem;font-weight:800;padding:14px 24px;border-radius:14px;margin-top:12px}
+#go:disabled,#go-batch:disabled{opacity:.65;cursor:wait}
+.status-line{min-height:1.6em;color:var(--mut);font-size:.95rem;margin:6px 0 0}
+.reason{font-size:1rem;margin:8px 0}
+#dl-card summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:1.05rem;color:var(--acc2)}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{font-size:.82rem;color:var(--mut)}
 @media print{
  :root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--bg2:#fff;--card:#fff;--ink:#111;--mut:#444;--acc:#0f6b4f;--acc2:#0a4d38;--link:#0a4d38;--line:#bbb;--field:#fff;--soft:#eee;--verse:#fff;--diff-bg:#fff;--removed:#eee;--idea:#fff;--lit-bg:#e2f2e9;--sem-bg:#fdf3d7;--none-bg:#fbe9e4;--shadow:transparent}
- body{background:#fff} .tabs,.examples,#theme-toggle,button{display:none!important}
+ body{background:#fff} .tabs,.examples,#theme-toggle,.head-actions,.howto details,#dl-card,button{display:none!important}
  .card,.verse{box-shadow:none;break-inside:avoid}
 }
 </style>
@@ -76,41 +107,64 @@ details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:.95re
 <body>
 <div class="wrap">
 <div class="topbar"><h1>مطابق القرآن</h1>
-<button type="button" class="ghost" id="theme-toggle" aria-pressed="false">الوضع الداكن</button></div>
-<p class="sub">الصق حديثاً أو أي نص، والأداة تبحث عن مقابله في <b>القرآن فقط</b> — لا ترجع إلى البخاري ولا غيره، ولا تحكم على السند.</p>
+<div class="head-actions">
+<a class="apk-btn" href="https://baron20977.github.io/-/quran-match/download.html">تحميل APK ‏v1.2</a>
+<button type="button" class="ghost" id="theme-toggle" aria-pressed="false">الوضع الداكن</button>
+</div></div>
+<p class="sub"><b>افحص أي نص مقابل القرآن فقط</b> — لا ترجع الأداة إلى البخاري ولا غيره، ولا تحكم على السند.</p>
+
+<div class="card howto">
+<h2>شلون تقرأ النتيجة؟</h2>
+<p class="warn">وجود مقابل قرآني لا يصحح حديثاً ولا يثبت أو ينفي حكماً.</p>
+<details>
+<summary>تفاصيل أنواع النتيجة والدرجة</summary>
+<ul>
+<li>النتيجة واحد من ثلاثة أنواع فقط: <b>تطابق حرفي</b>، أو <b>تطابق معنوي</b>، أو <b>لا تطابق مؤكد</b>.</li>
+<li>وصف مثل «قريب لفظياً» أو «اشتراك مفردات فقط» يشرح الدرجة والسبب، وهو ليس نوعاً رابعاً.</li>
+<li><b>قوة الدليل</b> درجة حسابية لقرب المفردات والعلاقة داخل الآية، وليست نسبة صحة للنص؛ وتغطية المفردات وحدها لا تعني تطابق معنى.</li>
+<li>الكلمات المشتركة وحدها ليست تطابقاً معنوياً؛ لا بد من علاقة ومفردات مميزة.</li>
+<li>المصدر القرآن فقط، والأداة لا تحكم على السند ولا على صحة النص أو ضعفه.</li>
+</ul>
+</details>
+</div>
 
 <div class="card">
 <div class="tabs" role="tablist">
-<button id="tab-single" class="on">فحص نص</button>
-<button id="tab-batch">عدة نصوص دفعة واحدة</button>
-<button id="tab-topic">بحث بالموضوع</button>
+<button id="tab-single" class="on" aria-selected="true"><b>فحص نص</b><span>نص واحد، والنص الطويل يُقسَّم إلى أفكار</span></button>
+<button id="tab-batch" aria-selected="false"><b>عدة نصوص دفعة واحدة</b><span>كل نص في سطر، مع تقرير قابل للتنزيل</span></button>
+<button id="tab-topic" aria-selected="false"><b>بحث بالموضوع</b><span>آيات موضوع تختاره من القرآن فقط</span></button>
 </div>
 
 <div id="pane-single">
 <label for="inp"><b>النص المراد فحصه</b> <span class="note">(النص الطويل يُقسَّم تلقائياً إلى أفكار وتُفحص كل فكرة وحدها)</span></label>
-<textarea id="inp" placeholder="مثال: إنما الأعمال بالنيات"></textarea>
-<div class="examples" style="margin:10px 0">
-<span class="note">أمثلة جاهزة:</span><br>
-<button data-ex="إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم">نص من آية</button>
-<button data-ex="قال رسول الله صلى الله عليه وسلم: إنما الأعمال بالنيات">إنما الأعمال بالنيات</button>
-<button data-ex="لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه">حب لأخيك</button>
-<button data-ex="صلاة الظهر أربع ركعات">عدد ركعات الظهر</button>
-<button data-ex="حد شارب الخمر أربعون جلدة">حد شارب الخمر</button>
-<button data-ex="الطهور شطر الإيمان. والحمد لله تملأ الميزان. وسبحان الله والحمد لله تملآن ما بين السماوات والأرض. والصلاة نور، والصدقة برهان، والصبر ضياء">نص طويل متعدد الأفكار</button>
+<textarea id="inp" maxlength="4000" placeholder="مثال: إنما الأعمال بالنيات" aria-describedby="inp-meta inp-guide"></textarea>
+<div class="field-meta" id="inp-meta"><span>النص يبقى بجهازك — الفحص يجري محلياً ولا يُرسل لأي خادم.</span><span><span id="inp-count">0</span> / 4000 حرف · النتيجة عادة خلال ثوانٍ</span></div>
+<p class="guidance" id="inp-guide">التشكيل غير لازم، واختلاف الإملاء البسيط مقبول. الاقتباس الجزئي أو إعادة الصياغة قد يغيّران النتيجة، فجرّب النص كاملاً كما هو.</p>
+<div class="note">أمثلة جاهزة — النقر يعبّي النص فقط، ثم اضغط زر الفحص:</div>
+<div class="examples">
+<button type="button" data-ex="إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم"><span class="ex-tag tag-lit">المتوقع: حرفي</span>نص من آية<span class="ex-t">إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم</span></button>
+<button type="button" data-ex="قال رسول الله صلى الله عليه وسلم: إنما الأعمال بالنيات"><span class="ex-tag tag-none">المتوقع: لا تطابق مؤكد</span>إنما الأعمال بالنيات<span class="ex-t">قال رسول الله صلى الله عليه وسلم: إنما الأعمال بالنيات</span></button>
+<button type="button" data-ex="لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"><span class="ex-tag tag-none">المتوقع: لا تطابق مؤكد</span>حب لأخيك<span class="ex-t">لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه</span></button>
+<button type="button" data-ex="صلاة الظهر أربع ركعات"><span class="ex-tag tag-none">المتوقع: لا تطابق مؤكد</span>عدد ركعات الظهر<span class="ex-t">صلاة الظهر أربع ركعات</span></button>
+<button type="button" data-ex="حد شارب الخمر أربعون جلدة"><span class="ex-tag tag-none">المتوقع: لا تطابق مؤكد</span>حد شارب الخمر<span class="ex-t">حد شارب الخمر أربعون جلدة</span></button>
+<button type="button" data-ex="الطهور شطر الإيمان. والحمد لله تملأ الميزان. وسبحان الله والحمد لله تملآن ما بين السماوات والأرض. والصلاة نور، والصدقة برهان، والصبر ضياء"><span class="ex-tag tag-mix">المتوقع: أفكار متعددة</span>نص طويل متعدد الأفكار<span class="ex-t">الطهور شطر الإيمان. والحمد لله تملأ الميزان…</span></button>
 </div>
-<button id="go">افحص مقابل القرآن</button>
+<button id="go" type="button">افحص مقابل القرآن</button>
+<p class="status-line" id="go-status" role="status" aria-live="polite"></p>
 </div>
 
 <div id="pane-batch" style="display:none">
 <label for="inp-batch"><b>عدة نصوص</b> <span class="note">(كل نص في سطر مستقل)</span></label>
-<textarea id="inp-batch" placeholder="إنما الأعمال بالنيات&#10;صلاة الظهر أربع ركعات&#10;حد شارب الخمر أربعون جلدة"></textarea>
+<textarea id="inp-batch" maxlength="12000" aria-describedby="batch-meta" placeholder="إنما الأعمال بالنيات&#10;صلاة الظهر أربع ركعات&#10;حد شارب الخمر أربعون جلدة"></textarea>
+<div class="field-meta" id="batch-meta"><span>النصوص تبقى بجهازك — الفحص محلي.</span><span><span id="batch-count">0</span> / 12000 حرف · كلما كثرت النصوص طال الانتظار قليلاً</span></div>
 <div class="row">
-<button id="go-batch">افحص الكل</button>
+<button id="go-batch" type="button">افحص الكل</button>
 <button class="ghost" id="exp-txt">تنزيل تقرير نصي</button>
 <button class="ghost" id="exp-csv">تنزيل CSV</button>
 <button class="ghost" id="exp-html">تنزيل تقرير HTML</button>
 <button class="ghost" id="copy-report">نسخ التقرير</button>
 </div>
+<p class="status-line" id="batch-status" role="status" aria-live="polite"></p>
 </div>
 
 <div id="pane-topic" style="display:none">
@@ -121,8 +175,8 @@ details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:.95re
 
 <div id="out" aria-live="polite"></div>
 
-<div class="card" id="dl-card">
-<b>صوت المنشاوي دون إنترنت</b>
+<details class="card" id="dl-card">
+<summary>صوت المنشاوي دون إنترنت — تنزيل اختياري (١٫٦٦ غيغابايت)</summary>
 <p class="note" style="margin:6px 0">نزّل تلاوة محمد صديق المنشاوي كاملة آية-آية مرة واحدة (٦٢٣٦ ملفاً، الحجم التقريبي <b>١٫٦٦ غيغابايت</b>) وتُحفظ داخل التطبيق/المتصفح، وبعدها يشتغل الصوت دون إنترنت. يُفضَّل التنزيل على واي فاي والتأكد من وجود مساحة حرة كافية. يمكن الإيقاف والاستئناف، والمحفوظ مسبقاً يُتخطى.</p>
 <div class="row">
 <button type="button" id="dl-audio-btn">تنزيل صوت المنشاوي للعمل دون إنترنت</button>
@@ -131,9 +185,9 @@ details{margin-top:6px} summary{cursor:pointer;color:var(--link);font-size:.95re
 </div>
 <progress id="dl-progress" max="6236" value="0" style="display:none"></progress>
 <p id="dl-status" aria-live="polite"></p>
-</div>
+</details>
 
-<footer>النص: Tanzil (Uthmani 1.1) — CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · الصوت: المنشاوي (EveryAyah)</footer>
+<footer>النص: Tanzil (Uthmani 1.1) — CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · الصوت: محمد صديق المنشاوي مرتلاً آية-آية من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a></footer>
 </div>
 <script>
 "use strict";
@@ -641,6 +695,10 @@ function resultHtml(r,heading){
   let h="";
   if(heading)h+='<h3>'+esc(heading)+'</h3>';
   h+='<div class="verdict '+names[r.verdict][0]+'">'+names[r.verdict][1]+'</div>';
+  const reasons={literal:"السبب ببساطة: وُجدت عبارة متتالية من النص نفسه في الآية أدناه.",
+    semantic:"السبب ببساطة: المفردات المميزة وعلاقتها في الآية تقابل معنى النص، لا مجرد كلمات مشتركة.",
+    none:"السبب ببساطة: لم تثبت علاقة معنوية مؤكدة؛ أقرب الآيات أدناه تشترك بالمفردات فقط."};
+  h+='<p class="reason">'+reasons[r.verdict]+'</p>';
   if(r.removed.length)h+='<div class="removed">حُذف من التحليل (عبارات إسناد): '+r.removed.map(x=>"«"+esc(x)+"»").join("، ")+'</div>';
   h+='<p class="note">الكلمات المفتاحية المحللة: '+(r.qContent.map(w=>'<span class="chip">'+esc(w)+'</span>').join("")||"—")+'</p>';
   if(r.verdict==="none")
@@ -856,13 +914,29 @@ if(typeof document!=="undefined"&&document.getElementById("go")){
       Object.keys(panes).forEach(j=>{
         document.getElementById(panes[j]).style.display=j===k?"":"none";
         document.getElementById("tab-"+j).classList.toggle("on",j===k);
+        document.getElementById("tab-"+j).setAttribute("aria-selected",j===k?"true":"false");
       });
     };
   });
-  document.getElementById("go").onclick=()=>render(document.getElementById("inp").value);
+  const counter=(taId,outId)=>{const ta=document.getElementById(taId),o=document.getElementById(outId);
+    const upd=()=>{o.textContent=ta.value.length;};ta.addEventListener("input",upd);upd();return upd;};
+  const updInp=counter("inp","inp-count");counter("inp-batch","batch-count");
+  const runWithStatus=(btnId,statusId,fn)=>()=>{
+    const btn=document.getElementById(btnId),st=document.getElementById(statusId);
+    btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الفحص…";
+    st.textContent="جارٍ الفحص مقابل القرآن، لحظات…";
+    setTimeout(()=>{try{fn();st.textContent="اكتمل الفحص، النتيجة أدناه.";}
+      catch(e){st.textContent="حدث خطأ أثناء الفحص — جرّب مرة ثانية أو قصّر النص.";
+        document.getElementById("out").innerHTML='<div class="card">تعذر إكمال الفحص. جرّب مرة ثانية، وإذا تكرر الخطأ قصّر النص.</div>';}
+      btn.disabled=false;btn.textContent=old;},30);};
+  document.getElementById("go").onclick=runWithStatus("go","go-status",
+    ()=>render(document.getElementById("inp").value));
   document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{
-    document.getElementById("inp").value=b.dataset.ex;render(b.dataset.ex);});
-  document.getElementById("go-batch").onclick=()=>renderBatch(document.getElementById("inp-batch").value);
+    const ta=document.getElementById("inp");ta.value=b.dataset.ex;updInp();
+    document.getElementById("go-status").textContent="عُبّئ المثال — اضغط «افحص مقابل القرآن» لتشغيل الفحص.";
+    document.getElementById("go").focus();});
+  document.getElementById("go-batch").onclick=runWithStatus("go-batch","batch-status",
+    ()=>renderBatch(document.getElementById("inp-batch").value));
   const needBatch=()=>{
     /* التصدير يتبع النص الحالي في الخانة، لا نتيجة قديمة بعد تعديلها */
     const raw=document.getElementById("inp-batch").value;
